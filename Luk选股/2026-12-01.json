@@ -2,6 +2,7 @@
  "date": "2026-12-01",
  "lists": {
   "strong": [
+   "SLGL",
    "LIND",
    "REPL",
    "SG",
@@ -28,7 +29,6 @@
    "NN",
    "LAES",
    "MPT",
-   "SLGL",
    "CBIO",
    "BLLN",
    "QNT"
@@ -119,8 +119,8 @@
   ]
  },
  "totals": {
-  "strong": 287,
+  "strong": 286,
   "gap": 47,
-  "leader": 519
+  "leader": 518
  }
 }
