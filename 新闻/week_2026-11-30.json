@@ -1,0 +1,66 @@
+[
+ {
+  "title": "ISM Manufacturing PMI",
+  "when": "2026-12-01T10:00:00-05:00",
+  "impact": "Medium",
+  "forecast": "55.0",
+  "previous": "55.5",
+  "actual": ""
+ },
+ {
+  "title": "JOLTS Job Openings",
+  "when": "2026-12-01T10:00:00-05:00",
+  "impact": "Medium",
+  "forecast": "7.44M",
+  "previous": "7.52M",
+  "actual": ""
+ },
+ {
+  "title": "ISM Services PMI",
+  "when": "2026-12-03T10:00:00-05:00",
+  "impact": "Medium",
+  "forecast": "54.6",
+  "previous": "54.5",
+  "actual": ""
+ },
+ {
+  "title": "Average Hourly Earnings m/m",
+  "when": "2026-12-04T08:30:00-05:00",
+  "impact": "High",
+  "forecast": "0.3%",
+  "previous": "0.4%",
+  "actual": ""
+ },
+ {
+  "title": "Non-Farm Employment Change",
+  "when": "2026-12-04T08:30:00-05:00",
+  "impact": "High",
+  "forecast": "94K",
+  "previous": "165K",
+  "actual": ""
+ },
+ {
+  "title": "Unemployment Rate",
+  "when": "2026-12-04T08:30:00-05:00",
+  "impact": "High",
+  "forecast": "4.1%",
+  "previous": "4.1%",
+  "actual": ""
+ },
+ {
+  "title": "Prelim UoM Consumer Sentiment",
+  "when": "2026-12-04T10:00:00-05:00",
+  "impact": "Medium",
+  "forecast": "53.4",
+  "previous": "51.0",
+  "actual": ""
+ },
+ {
+  "title": "Prelim UoM Inflation Expectations",
+  "when": "2026-12-04T10:00:00-05:00",
+  "impact": "Medium",
+  "forecast": "",
+  "previous": "4.3%",
+  "actual": ""
+ }
+]

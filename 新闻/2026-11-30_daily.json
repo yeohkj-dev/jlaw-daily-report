@@ -1,0 +1,875 @@
+{
+ "mode": "daily",
+ "generated": "2026-12-01T03:03:29.400781+00:00",
+ "window_start": "2026-11-30T03:03:29.400781+00:00",
+ "stories": [
+  {
+   "topic": "美联储 / 利率",
+   "title": "10-year Treasury yield steady on final November trading day as markets await jobs data",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBxUG1KVlh2UkduSjB5X0oxX1BkeUVibXota292a2FDY1Q3aEYtM3RFQkxCRkVvcHNaWmNZNlM2aWp0ZzRxSHFianBiY1h4WlMwaXc5UnhtZUZ5T0l4U1RzdjNkWnRTNGNZUWNTcXRxd9IBdEFVX3lxTE0tXy13MV9RR1RzUTJQN1lwbUh4eWxKT3lWdW5FaGYzNVhMNEZPb0FFYnlxOHhpSTdXbGNXNVY3djVoNjUwbU1FNy1RUkFzY3NDTVhQeEk5X0dfVXgxaGppa2htX2xZZzc5MTAxQTItd0d1bHE1?oc=5",
+   "source": "CNBC",
+   "sources": [
+    "Barron's",
+    "Bloomberg.com",
+    "CNBC",
+    "Seeking Alpha"
+   ],
+   "when": "2026-11-30T04:10:00+00:00",
+   "latest": "2026-12-01T01:36:44+00:00",
+   "desc": "Ueda pointed out that the producer price index in Japan has remained high at about 7%, due to AI-related demand, high oil prices, and yen depreciation.",
+   "n_sources": 4,
+   "score": 42
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Bond traders are betting on more Fed rate hikes beyond December",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZ2wtemxPcjdyUV9jTmhQSTNhTHJwSEtQRnhnOTVBV19PNHF0aDJCeXU2ZzhLM29UbnprSk5XZ0wxYU11UkdEQl9RWUliNFFzTVlENkVCajBvb2NJS0VGQjNFb2dmd2x6bUpqSndpWXdKQ1kwcHVpX0MzcEgyWTZTMk54cTVLT2RNc0t0SVhnak5KbEJOdWpzZk1nTkhBUGd1OVUtc1R0UTF5QQ?oc=5",
+   "source": "MarketWatch",
+   "sources": [
+    "Axios",
+    "MarketWatch",
+    "WSJ"
+   ],
+   "when": "2026-11-30T08:19:25+00:00",
+   "latest": "2026-12-01T01:06:00+00:00",
+   "desc": "",
+   "n_sources": 3,
+   "score": 30
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Timing of Trump’s Tariffs Tests Fed, Congress on Inflation Tolerance",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8xSEsycmdtNHdMakljUmFuSVU4dHE1bW5RVEhDWTJZcGZsdGxvd0pNUk1LSUU0eUhPYVVhajEzYkZUTXZrbUJTdGNXdzVWZDFKc0UwUnVLcC1Ib2poMVdwbU53OXZWODNsdmNjRFd1WnE2Q0pSX3l3ZWZycXpUUQ?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "when": "2026-11-30T12:00:01+00:00",
+   "latest": "2026-11-30T12:00:01+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 27
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "India’s economy expands 7.9%, making room for a central bank rate hike",
+   "link": "https://www.cnbc.com/2026/11/30/india-gdp-q2-growth-economy.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-11-30T11:06:32+00:00",
+   "latest": "2026-11-30T11:06:32+00:00",
+   "desc": "A strong economic growth print would give India's central bank more room to tighten the monetary policy to curb rising inflation.",
+   "n_sources": 1,
+   "score": 26
+  },
+  {
+   "topic": "地缘政治",
+   "title": "Oil Price Forecast: WTI and Brent Risk Deeper Losses as Exports Rise",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPLUMzOUxtWi1fSVhqWnVmTTFNUnI4Z0FYcUlhdE9rVVY2T2JQMFFFWklFN2xuN1ZYdGFicnpnMnIzRzBQNGtjVk9xR2IwYXBSV1lQTU5tZjlUR2dma0tudThJb2dhRy1uYTN2bjhISERPU2pLak44WWROOVZ5cTRIQTNMTUhQeE5BZDlxTlhETW5ZN2huZ3RfdEs4dzY1MXg0Qnlwc2trTUpZd250RTJOV0JFWXJNZkFjYUE?oc=5",
+   "source": "FXEmpire",
+   "sources": [
+    "Yahoo Finance UK"
+   ],
+   "when": "2026-11-30T06:30:00+00:00",
+   "latest": "2026-12-01T02:44:31+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 21
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Amid Market Volatility, Kamet Capital Deploys Index-Based Put-Writing Strategy",
+   "link": "https://finance.yahoo.com/markets/options/articles/amid-market-volatility-kamet-capital-010000821.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-01T01:00:00+00:00",
+   "latest": "2026-12-01T01:00:00+00:00",
+   "desc": "November's equity sell-off has brought market volatility back into focus amid concerns over elevated valuations, AI concentration and the outlook for interest rates. Against this backdrop, Singapore-based Kamet Capital continues to deploy its index-based put-w",
+   "n_sources": 1,
+   "score": 21
+  },
+  {
+   "topic": "经济数据",
+   "title": "Taiwan Semiconductor Manufacturing (TSM) is Officially the #6 Stock Among Hedge Funds",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaUk3aWxrRUsxMm9rZGZCV0dUeWFHaFFqOGZINmUxVWowNkluNk90a0pJSk9XSkVudDdJTVVjVGNPeWQ5RU90enF6MUJvQ0tEdmg3UUdPWV9MdmQxaFozTjAwbUV5a1FpS1VqSGJOU2NxTDNHOHdCMXQ4WWVGLUdkbGJUbjFKTFhsMWw3aG0teUZnalFnd1d5M2xpVlFxYm10SURKelhlcHZhNm13WWcwSEdudmM?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-11-30T22:40:53+00:00",
+   "latest": "2026-11-30T22:40:53+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 19
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Fed Rate Hike Expected December 9 As Inflation Stays High",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPV2YxNGt2Wnc2eW9XS19zS01FQlctTk44ZmMydmc3cW96RDg1V05WMFpZdF81RVM2dVFHcXdqQkxLM2xmTUlzbVhXaHJJbVJxMk1lV3VHWWM1d2FHQlpic1BHOHVnQi12NHlyWklsWERWMWxYa1JvTHpodUJ1ZmtZZC1CUkpVRWZFemFLZEhZUlVPcXQzeXNRVDdKQQ?oc=5",
+   "source": "Forbes",
+   "sources": [
+    "Forbes"
+   ],
+   "when": "2026-11-30T18:31:35+00:00",
+   "latest": "2026-11-30T18:31:35+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 19
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "China and Other Countries Face Higher U.S. Tariffs Over Industrial Subsidies",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOeU93UkxmWVRVMXpoeDk5S0tFbjAtRzZuZ3NVbUpyV0FaTUtCU2hTanFHM3lIU1kyMkxBZVFFNDlPQTFBVy1wQ0VZalpnLWJxRmtsckxjOVI3NGNXVGJCSGxEUHczYVJFQnY1TkJzXzNBMTg3QjRrRHJXZ3FNS2JMVlRoRjVldnZhOFpjRFNlSXRCVWZGM1dXUVp5TlZlbkNVUGswS2w4dmRJc1gzazluN3VYZ256OU5GRnpmSmt3?oc=5",
+   "source": "WSJ",
+   "sources": [
+    "WSJ"
+   ],
+   "when": "2026-11-30T21:32:00+00:00",
+   "latest": "2026-11-30T23:57:41+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "通胀",
+   "title": "Toy prices climb 13.2% in 10 months, three times overall inflation, amid high oil costs and shipping disruptions",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNa25TS0tUMWRpaXRycUFzMkxURmZlSEdIalhBa21MWTltMnEyRVpqSGNjSU1aR2FUcmlVQVgxZE1vaFFLLTRZOU5nSnhpMWZSUEVjLU96dWZHTnowMENOZGlzMEJBM1cyaXpFc2taMHpVLVA4N05wM0JxYUlKRTctWXF0M0xMUQ?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-11-30T23:00:00+00:00",
+   "latest": "2026-11-30T23:00:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Fed’s Bowman to Finalize Basel Plan Soon in Win for Wall Street",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbnB0MnFfOVVPeENrSEo3cm4tX2N5RXhvZUpQTU1JV25YbUNPN0o2T2MwVmROejFsYl9GU0VhVHpyN1dYbDBRb0J4MlR0SnFvRkJEa01XVHcyaUdnc1ZfYXBSV1NjeXk5eDNRWkg4R1AzQzhqcWRVYlp3a0lna2pISmFPckdJTTNzenZuY2J4WnNaSGtpLTE0ZDdjekNQam56bFFsSHltX2JJV2JkbkVuVjlfMEs?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "when": "2026-11-30T22:18:35+00:00",
+   "latest": "2026-11-30T22:18:35+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "地缘政治",
+   "title": "Oil prices post first monthly loss since June despite Iran war supply risks",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1EOWowaF9SS0lHeFlGOUZGamh5VUxaV1VZc19uWXE0ZzhvVC1CbkQyNkpCYXpqLUVnT0FQUmgtdVdiRi1jbG04el9QM3UtLVl0dWc?oc=5",
+   "source": "Iran International",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "when": "2026-11-30T13:21:57+00:00",
+   "latest": "2026-11-30T22:06:17+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Morgan Stanley’s Wilson Says Buy Stocks Before Fed Risks Clear",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQU3haMHYzRVpOT0xkeWMtT01XZUtSRjRiUjRrQWlVSkNQcXFPZG1pRnMwUjBhTHZEQUljaUlkV2F6d2dFSHhnY3dDemVxaUE4NGh5ZHFGN3ptMUMwV1BTM1JueVcwaFUtTVRFeVkxek12X1N6WEd6YVhucGtkV09OT3Q2Z1R0TUU1dTVnQTlRR2JSQVdWalRZYUdnU3ZLZGJxdmZoWFhOWC1TS2lybS1JUkNiTQ?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "when": "2026-11-30T15:05:43+00:00",
+   "latest": "2026-11-30T15:05:43+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "New Tariffs Test U.S.-China Trade Truce",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNV2haQkF1ckpZLXlDNElLZ1FXNHBYMENtWHJoRXc0c0EzX1hGSl80RkJOZ3ZyN0NUZHhSVUJqWHNCS3czV29id2xGbVRyS3NRaldQa3hXR3hDQmRsaDZHYnQtUldsX0JqUkkzbnVrNHFhc25fT2xBakJESnhiRmxLWXFIeXRWWFlWWHMybA?oc=5",
+   "source": "WSJ",
+   "sources": [
+    "WSJ"
+   ],
+   "when": "2026-11-30T11:56:00+00:00",
+   "latest": "2026-11-30T11:56:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "通胀",
+   "title": "Italy EU-harmonised CPI stable at 5.6% y/y in November, in line with forecasts",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOdkVrUlRqMUpaaHZoM093dnl6dzlqcXRKRTZvZnRQMXQ5a2xfQVlOdWluZHhqZlVKaE1pdTFxUlBjaHZWTjlRcVI4eWZycjRKNVlSQkxSdEJjdDAxWThvcTBxdklSZmpfaHhrbzBUUXlrWUtXU2tfMXk2bm5ScnYzeE1BN1NRdVVnb3JNNTJmT0dqUQ?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-11-30T10:28:15+00:00",
+   "latest": "2026-11-30T10:28:15+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "'Big Modi fan': Trump praises Indian prime minister for economy after calling it ‘dead’ last year",
+   "link": "https://www.cnbc.com/2026/11/30/trump-modi-india-growth-trade-deal.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-11-30T05:11:28+00:00",
+   "latest": "2026-11-30T05:11:28+00:00",
+   "desc": "In July last year, Trump had called the Indian economy 'dead' in a post on Truth Social and lifted tariffs on Indian goods to 50%.",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Law firm that beat Trump's 'liberation day' tariffs weighs suit against new proposed duties",
+   "link": "https://www.cnbc.com/2026/11/30/trump-tariffs-lawsuit-section-301.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC",
+    "Politico"
+   ],
+   "when": "2026-11-30T15:00:00+00:00",
+   "latest": "2026-12-01T01:45:00+00:00",
+   "desc": "\"We're looking seriously at a challenge\" of Trump's new tariff plans, Liberty Justice Center Chairman and CEO Sara Albrecht told CNBC.",
+   "n_sources": 2,
+   "score": 14
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Dow Jones Futures: Anthropic, Elon Musk-Led SpaceX, Tesla Rally; Nvidia's Jensen Huang Set To Testify",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPS2RzZHYyUTJpcnY5VHhDcEFFQXgwN2dSTG1kWkk4dUJmRUVBRVF6LXgtRWRFUDFkOWNYbVZ4bDJldlFRbjFlSno0cUtwN2dpdVF2XzJNZVM4U0NBS01xeGtnZURMb1g3VU9kSzJ5V0dob3k1Zkd6eDZIblZiZXp1dG5HS0Y3dFVQSUNKbk9uOExoQmVuQ1Y5cXZfS0RlMks1c1hNUjltdzZ2NDZBRmhxVllfNHNZSFloMUM4?oc=5",
+   "source": "Investor's Business Daily",
+   "sources": [
+    "Investor's Business Daily",
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-01T00:48:51+00:00",
+   "latest": "2026-12-01T01:24:00+00:00",
+   "desc": "",
+   "n_sources": 2,
+   "score": 14
+  },
+  {
+   "topic": "就业",
+   "title": "Week Ahead: Payrolls, Nvidia Hearing And MSCI Deletions",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZ2hDTGVZa3RUVnNTTThwTDBNd0piY0p3eGY3SjRzRmZaWlRld2Y3TnhjNUdEWVhWdGZ4VVc1bGFDZTBRdTcyVHhtbHRHeUM4UmpIYkpfSUNWVERYRk1CZlMxYm02Y2txZG5lT2R2NEM2V1RVS3RJeDI1QmZkT0IwaGoxb3FETEJUZTluel96OUJaMVQz?oc=5",
+   "source": "Seeking Alpha",
+   "sources": [
+    "Seeking Alpha"
+   ],
+   "when": "2026-11-30T18:58:00+00:00",
+   "latest": "2026-11-30T18:58:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 14
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "Union Tool (TSE:6278) Stock May Be Below Fair Value On Earnings",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOYk5DODlLVGU0a2hra3lJcVN2VF9LWmRHODlsSXN3RlNFYUhxbTU5VF9aM3hxT3FCN0paLTltanIzMjFtMzhLUFRXdTFIVVpCcHcxNk80dUJBSW9kVlpwdmptVm9wdHZKZ0czRXM5d0ZmRjRLNkh6bnY4eHhzNVpPdU92NWQ5Uzgyb29vV1hDaWZibGUz?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-01T00:17:00+00:00",
+   "latest": "2026-12-01T01:10:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 13
+  },
+  {
+   "topic": "地缘政治",
+   "title": "Why CrowdStrike Stock Rocketed Higher Today",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNdllMWFJfUUt2LXpRbHB6Zmt6V3dZYXlRZ3laM2dtWXI5TEtiNnFSYUdzbWwybW9xc1FlSEhrX2thRkk0QXcwRk5WbTZaRkk0bURucTV4NldZQTJnT3hsdVFRS1RqNjBMWlhTVW9yY3dHRXhfNGFMb2Zpd1c3MEZoeFNTd3pLeVBObFN4by05clNhRkJFaUMyQ21oWFBheXF3QzZlVQ?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-11-30T23:11:57+00:00",
+   "latest": "2026-12-01T00:48:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 12
+  },
+  {
+   "topic": "地缘政治",
+   "title": "Agricultural Bank Of China (SEHK:1288) Stock Still Looks Like A Bargain",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNVVhDZ1JVN0tRdnpEOXU4RHZBWEJ4QjZhOGhnYzBNN2E0WVl4WjF1QWFheVZtTkpmRTdCdlZnUC1La3VJYkZKbG1JVjVJMTJVbDRlakdLVnR6eE5PbUl5UzdodnVvSXV1U0kxSEpfajZYYUNSNlAyUVU1Qlg5MTRIV2xMa3J6eUJTWkt0SXA3WUJ2dWkzRUxzazNTbXN0Nlk?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-01T00:17:00+00:00",
+   "latest": "2026-12-01T00:17:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 12
+  },
+  {
+   "topic": "地缘政治",
+   "title": "U.S. warns new Chinese rules pose 'heightened risks' for businesses",
+   "link": "https://www.cnbc.com/2026/11/30/trump-china-business-risks-nvidia.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-11-30T22:02:52+00:00",
+   "latest": "2026-11-30T22:02:52+00:00",
+   "desc": "The warning came a day before scheduled testimony from Nvidia CEO Jensen Huang, whose recent turmoil has raised concerns about U.S. AI chip diversion to China.",
+   "n_sources": 1,
+   "score": 12
+  },
+  {
+   "topic": "地缘政治",
+   "title": "The U.S. shut a chip loophole. Could China’s AI momentum stall?",
+   "link": "https://www.cnbc.com/2026/11/30/us-chip-curbs-china-ai-models.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-11-30T15:09:23+00:00",
+   "latest": "2026-11-30T15:09:23+00:00",
+   "desc": "The restrictions, alongside efforts to curb model distillation, could widen the gap between leading U.S. and Chinese AI models through 2027.",
+   "n_sources": 1,
+   "score": 12
+  },
+  {
+   "topic": "能源 / 大宗",
+   "title": "UBS spots golden buying opportunity in an energy stock down 50%",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPX0VoUkpWbkNvVzk1SWZPTjBTOTd3eXdqcnFkZkdfRkRoT1JiYU85Q0ppZE9MLXlIVUNIQ1dBdjBWTjlESThRZUhrMHhxMW15aVp6bnZ6ZXFBN29vRmV4bWdNdnBORm1kbFNYV1dNRW40Q3FnWFNvdXBweldoUVNFTGExUm9pRHNJbk5Uc3BIMnRyc19sUlpJ?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-01T02:37:00+00:00",
+   "latest": "2026-12-01T02:37:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 11
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "D.R. Horton (DHI) Looks Fully Valued As Weaker Earnings Outlook Pressures Shares",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/d-r-horton-dhi-looks-010757643.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-01T01:07:57+00:00",
+   "latest": "2026-12-01T01:07:57+00:00",
+   "desc": "D.R. Horton (DHI) has come under pressure after the stock slipped 3.24% on a day the S&P 500 advanced, as analysts highlighted weaker expected earnings and revenue for the upcoming quarter. That 1-day drop sits against a share price of $151.72 and a recent pat",
+   "n_sources": 1,
+   "score": 11
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "Netlist (NLST) Stock Looks Fairly Valued After Nasdaq Uplisting News",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/netlist-nlst-stock-looks-fairly-001253139.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-01T00:12:00+00:00",
+   "latest": "2026-12-01T00:12:53+00:00",
+   "desc": "Netlist has logged a very large 1 year share price gain, which naturally puts the focus on whether that move lines up with what its earnings can support. With the memory specialist now in the spotlight, the question for you is how much of that share price stre",
+   "n_sources": 1,
+   "score": 11
+  },
+  {
+   "topic": "能源 / 大宗",
+   "title": "Faraday Copper (TSX:FDY) Stock May Still Look Pricey On Asset Backing",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxONFdTNlVsSXA1b2gxX3lyZjhUaEp2ZmVmQ3U3d044bnZMOU5BVjdVZWtjOTBOSTROWVV4RkJRR0RUamJpcXVObUZ2MXVCQVFtcGpLRS1UbjB1enNvUlhlZ0Mxc2FRUkxZUTFmeHNqUV9fQjFWWktiN1oxamJiSXQzaGZ6RFRUaXVRcmYzSlRQQW9KQkhZNWpnVw?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-01T00:11:00+00:00",
+   "latest": "2026-12-01T00:11:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 11
+  },
+  {
+   "topic": "能源 / 大宗",
+   "title": "In November, she nailed the market bottom; Now the former Goldman Sachs analyst has another gutsy call on stocks",
+   "link": "https://www.thestreet.com/investing/former-goldman-sachs-analyst-helene-meisler-has-another-gutsy-call-on-stocks?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-11-30T23:07:00+00:00",
+   "latest": "2026-11-30T23:07:00+00:00",
+   "desc": "Ex-Goldman Sachs technical analyst Helene Meisler has updated her stock market prediction.",
+   "n_sources": 1,
+   "score": 11
+  },
+  {
+   "topic": "能源 / 大宗",
+   "title": "Gulf markets rise as financial stocks and oil prices lift sentiment",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOWGFhREh3aFhKaTRMd28tam14V2hXSW1jT1lGRUt0R0haWUxxOXJxTVRtLWVMcllBRE12V2hQUC1wNnp0dU1KbnZKaUY1ZXd4OEx0UWJhSy1BRTNRck1CZU9IOFhuUFQyem5ZTF96amRzbzdTbVdIaXJHRTFzd3lacVZobFZ3cnpraFZzZWN3cmFtcklLMkxhX0FJOEhCWW9nc0s5aGNVdnh0NzVHOXY2Z2hqVWV6dw?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2026-11-30T13:45:06+00:00",
+   "latest": "2026-11-30T13:45:06+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 11
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Michael Burry Flags Nvidia Stock Risk After Report Of 40% Drop In AI Chip Rental Prices",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOWWhMbV9FOW1RV3RWVFpLa2ZYMUZTU0NUS1hGb2tjc3phVDc1SzZmWExwaVhJNm5YVHQ1YzJqd2xkQlpVbVhqZzUtUW5TUTI4eUVkZ2VaRUUzR1JjeERNeVd0WG1oMXFsd0RycnNJWDIzQ3VzQnlSVnhNY0poUWlPMGhXeE1uUkVJVlNnZGxuZ3NWdDZWQjNVXzUtcGdqQQ?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-01T02:41:00+00:00",
+   "latest": "2026-12-01T02:41:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Terawulf (WULF) Is Making Double-Digit Gains Look Easy",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/terawulf-wulf-making-double-digit-021635697.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-01T02:16:00+00:00",
+   "latest": "2026-12-01T02:16:35+00:00",
+   "desc": "TeraWulf Inc. (NASDAQ:WULF) is one of the 10 Stocks Delivering Eye-Popping Gains. Shares of TeraWulf jumped by 10.6 percent on Monday to finish at $11.91 apiece, mimicking the rally in technology stocks amid renewed optimism for artificial intelligence. The st",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Most Asian stocks rise as traders build on tech rebound",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/most-asian-stocks-rise-traders-021234556.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-01T02:12:00+00:00",
+   "latest": "2026-12-01T02:12:34+00:00",
+   "desc": "Tech firms were again on the front foot in Asian trade Tuesday as investors continue to pile back into artificial intelligence plays following an end-of-month rebound in November, though analysts questioned whether the rally had legs.For now, investors are hap",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "3 Software Stocks Riding AI Demand Beyond Nvidia Stock",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONXhFZDN6T3g1VXc2VUJocFoweG5IemZ0ZXBBRzN4MHpSTUhPNjdLUkFDeDBEY1Jmbi12c05KRTJQN2ZZdU9pWGVPcGRzdENFZTVqeHhqd2FhOTBIWG1zM3dsbF9ZNk8zM05WYUhMU0pZVWhWQzdLbDE0VmV5SEx2TUJ2ZTZTUG9TYlUtREs1cGk4Wkc2dlE?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-01T02:09:00+00:00",
+   "latest": "2026-12-01T02:09:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Jim Cramer Says Anthropic, Not Nvidia, Is ‘the Key to this Market’: ANT Stock Jumps Nearly 16% After Rocky IPO Start",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-says-anthropic-not-013136279.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-01T01:31:36+00:00",
+   "latest": "2026-12-01T01:31:36+00:00",
+   "desc": "Anthropic PBC‘s (NASDAQ:ANT) shares moved above $100 for the first time since its debut, and CNBC’s Jim Cramer believes the stock has become the key to the AI trade. In after-hours trading, the stock is down 1.89%. ANT ‘The Key to This Market’ “This stock, not",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Bloom Energy Rockets On Huge SpaceX AI Data Center Order",
+   "link": "https://finance.yahoo.com/m/f7616214-fafc-362b-b349-0f49be0e6c43/bloom-energy-rockets-on-huge.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-01T01:00:29+00:00",
+   "latest": "2026-12-01T01:00:29+00:00",
+   "desc": "Bloom Energy was Monday's top S&P 500 stock on news that SpaceX plans to use lots of its fuel cells for an AI data center project. Shares kept running after hours.",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "U.S. stock futures rise after Wall St logs deep Nov losses; Nvidia in focus",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-rise-wall-002633603.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-11-30T23:59:04+00:00",
+   "latest": "2026-12-01T00:26:33+00:00",
+   "desc": "Investing.com-- U.S. stock index futures rose on Monday evening, with Wall Street seen extending a rebound from deep losses logged in November.",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Gov't, industry to discuss U.S. tariffs targeting excess capacity",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZi1BdHRkVGl0Wks1YnVSbUF0Y1MwbXIyQzRJQklyRGlrV1NpVVdtc3VDRFhnbEhweF9xeFlNTzdodHRqcTdRLTFKSnJXMmluRUxaU2RxbjFVMmJncExoZjBVd0ZzbFJlcnA5OGtoX3NtZ0N2TU9OVldOOFJwTUJscGtWZmxhZG5feGRkSVI2dm41VEpJTnBCX3Rsblp1T1Z0Y2s3M0swci1VT29qQXlBNG9FTno?oc=5",
+   "source": "Korea JoongAng Daily",
+   "sources": [
+    "Yonhap News Agency"
+   ],
+   "when": "2026-11-30T21:00:01+00:00",
+   "latest": "2026-11-30T23:59:44+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Wall Street ends up, led by rebounding Alphabet, other AI stocks",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRlJmVlBoSVZOT3o1cWxPemdBdWhRWktXZWJLWDFXbTNTSXJvZUpteU93N0RSNmI4MURtUlBPVk1DX3p5dnRaV3oxM3ZrN25KRUpPMnhGWkFMbzVoQWVhTVliZTVmSEZtMGtlc3I2NEUxVTZXOUVNNWhOVXdocFdYVWxwM2NicU41LS1mM01OMTF3SzItYTJWWkFBRFFLclZOSXIyNGM0YngyTlloNlNR?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2026-11-30T22:30:35+00:00",
+   "latest": "2026-11-30T23:51:41+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "S&P 500, Nasdaq Gain As AI Trade Steams Ahead, But Drop For Second Straight Month — ANT, NVDA, HOOD, BE In Focus",
+   "link": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-gain-as-ai-trade-steams-ahead-but-drop-for-second-straight-month-ant-nvda-hood-be-in-focus/cNR4HyoR98L?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-11-30T16:19:21+00:00",
+   "latest": "2026-11-30T23:49:26+00:00",
+   "desc": "The S&P 500, Nasdaq and Dow Jones stock indices ended November in the red in a month in which all three benchmarks fell into correction territory.",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Jim Cramer says Anthropic's stock rebound 'changes everything' for the market",
+   "link": "https://www.cnbc.com/2026/11/30/jim-cramer-anthropic-stock-rebound-ai-market.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-11-30T23:27:29+00:00",
+   "latest": "2026-11-30T23:27:29+00:00",
+   "desc": "The rebound in Anthropic shares changes everything for the AI trade, CNBC's Jim Cramer said Monday.",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "US banks tap Fed repo facility for $65 billion as month-end funding pressure weighs",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNWDZpdXRxbzJRVnNXcVlUbGN0dnk5Q0xsSzhxZWlQTnRZZXBIWGwwckJvTXRLTFBxODA5OVllT0N5alk1WnZJUDdSWEZqSWI4enJmMk5EdTM3eWJTeVBWMUMzLVdjTEJWQzV3eHZXdHpiQTVKQXRFSlduZHp0ZEZlYU5QNFZNclJ1UV9OZXZyMVdob1gySUlwYk10czhOWHZVT1I2UF9LdWJOZGtyOVZKRm5OT3NVYUhSbGNrQzVSYTNHZXFWRU1N?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2026-11-30T22:53:32+00:00",
+   "latest": "2026-11-30T22:53:32+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "4 years after ChatGPT, Deutsche Bank sees 'warning signs' for AI stocks",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPcExJNUVUbktUYnRyak1XVVBtdE9abW1qX0x5eUNIVEkteWppWjRXTmN3SUVTYlAzU2FzSS1SRGF5MFN0dWpOMGZwT0h3enJ2ei1oaUZTV0RCbmpLTXdEWVdYODhEY3lSREc4bzNIS0M3cExLWGY4N05YVjIxN0c4ZXhZeGJHM0NNWDNGWHVidGNfSHEzeGlqN3BJVEJYRml6N3V6cl9KVkxtV2diU2Mzd29sOUFpQmU3bXFLT3N1TC1oNi02elEw?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-11-30T22:30:23+00:00",
+   "latest": "2026-11-30T22:30:23+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Stock Market Today, Nov. 30: AI Stocks Rebound, but S&P 500 and Nasdaq Post Worst November Since 2008",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQU3BMSF95eURaLVNOc1J0Q00waFQydFJZQ0ttNXlYQ0x6WjV2LTQwdnJXOXl6S19NOUpDdkVEOEM2QlRUbGZoTFhWYmoyeG5IRnpXNVJjdG1Hdy1RU2lhQTRndXNuR1NiTG5mcmRQTUh3TUkycGZ5b3J6YUdYS3A1aDFOaWFpRE56ekVPU3hCaXhDOFlI?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-11-30T21:58:05+00:00",
+   "latest": "2026-11-30T21:58:05+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Has AI cracked digital encryption? Cybersecurity stocks are soaring, but the situation isn’t so clear.",
+   "link": "https://www.marketwatch.com/story/has-ai-cracked-digital-encryption-cybersecurity-stocks-are-soaring-but-the-situation-isnt-so-clear-c38c4743?mod=mw_rss_topstories",
+   "source": "MarketWatch",
+   "sources": [
+    "MarketWatch"
+   ],
+   "when": "2026-11-30T21:50:00+00:00",
+   "latest": "2026-11-30T21:50:00+00:00",
+   "desc": "Rumors of a massive AI encryption breakthrough may be premature, analysts say, but there are other big drivers of Monday’s cybersecurity rally.",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Treasuries Fall as Traders Look Ahead to Jobs Data, Fed Meeting",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUHJXcGdZdF9aVFlIbzN4SkFpc1Nsb09FTmluNlFOWWFLeWlya05UdzVjZ19YWGhOOXB6ZkRKNjNqYnVqR0VQX3RwcXJIQVJoZ0NXalQ1U3FMTV9tSXdoSVV6YjVTVW9pREFVQ1QzVW5jLW9DaDlXVFJ1ZjhkODZFZ1NlWGtpdGl2TXR2anFQTm1CSmk4M1JUTjA0bHNIRFJFRkhDX0ZmcGlaall2ZGJXSHhCVQ?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "when": "2026-11-30T21:16:52+00:00",
+   "latest": "2026-11-30T21:16:52+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Thailand tightens short-selling rules as Asia moves to calm AI-driven selloff",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUTJYTHhGMW1HMThlTWgyRzNxNUlsdWZLaEFKVEh0dkFHbnZYbXQ0dmQ0M1FYXzg5Z3lMaVlIOGNZeHR1TTV4YUlsWTV5eVp4Mkp6cDNxd3ZjbkZ3VXhZTnVxU2pzbkVZSGo1TUl5c1lBaksya2FFNjBzQ3JBU3I5eE5kVkFUOElfYWdfbkVxSHBGdVkwTzk0cmxTdDNjUUdWU09lRFM1VHZZWUN0bWMxSWI1T0dyM1piSmFrcnl0Yw?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2026-11-30T19:32:53+00:00",
+   "latest": "2026-11-30T19:32:53+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "'Smart Money' Stock Market Indicator Says Don't Buy the Dip in AI Stocks yet",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOajRVWm1ucHNOSURucDl5TXhYR0lzOFVCM29hcUxUOHJMdlB1b3NLVm45ckU1azFGeGpxb2s4Umk1R0ZSLUoxdWU1S1l2RThrUWd1NUN4TE5Ca184NGdfamViX3ljYjNCb0NLdnhOdDYtWUpjdXByRDlaQlBWWnB6NEhsY3pQYWh4OEZKWS0wLUZJMkNIamhCb0JTR016QQ?oc=5",
+   "source": "Business Insider",
+   "sources": [
+    "Business Insider"
+   ],
+   "when": "2026-11-30T17:26:00+00:00",
+   "latest": "2026-11-30T17:26:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Nasdaq and S&P 500 Futures Advance as AI Stocks Recover Ahead of US Employment Data: Wall Street",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNXzltUnRpNlQtbFhrRXc0MnBLeUlMaEdsa3FNeXdnY1VTMTRoaTVpMjg5NmJSbUZBa0J6bVVFRnBBMnJObF80WWFiUDJXQXpQdjdDekZXUzlRN3RnUUg2TDhqUFBYVW1LSHNvRmtvZTJOTE9rYTdBQU1ORUpRRkVkcHdIZnc5WGUyLVFOOEZxdzBCWGJfTEZ3UA?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-11-30T11:41:14+00:00",
+   "latest": "2026-11-30T14:23:08+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "How The Fed's $1.1 Trillion Unrealized Loss Will Hinder Balance Sheet Reduction (NYSEARCA:SPY)",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZGQyRms5Zjc3bVlUaGpMRFBDQ3JFX0haSTVvUVZrZ3hSbFdmdktyOW8yMHVqUlkzaXFHLTBCcFByTjJxaXdBU0s2dlZmUG9kaTVuMFB4ZWx4ZVBUT1BHSWhJT0JEYm56LTd5S01iZ1pVU2Nsd3lFZ1JrS0RGN1dnWGc0eWhUYzl1ZGY5N3A5Z2Y2NEw4czNCS2h1Z1BRUlVoamhzdU9OSDc3bEVYWTY5VjlFWGl4S3pFQ0E?oc=5",
+   "source": "Seeking Alpha",
+   "sources": [
+    "Seeking Alpha"
+   ],
+   "when": "2026-11-30T14:00:00+00:00",
+   "latest": "2026-11-30T14:00:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Dow Jones Futures Rise After Big Market Rally. Tesla, SpaceX, Nvidia Are Early Movers.",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxORUw2UENCSElIblk0WmtuRDBlTTg4UE5OWWlHcmpWanQ4TFpyX0tRRWxSRnNyNHA4ZkhBOWlVWkFOeVFsNWRqOE5mUG1icVVEeF9YQ0RWN1FEMUtjYjBiSmJrSHQtUWpqNGFqdUhtd1l6eGpaZzU1YnNQY0VWcTNlelBCNlhrSFYzajloem02ODd2YXpmZFZWVmNtLXhoWFVQMnJnSF9FY2xKNzYwRWhxS1cwVHJPdFF5LVJxVjJIQ1VLMjlmclpXVERoQzY1VFI1NWNZ?oc=5",
+   "source": "Investor's Business Daily",
+   "sources": [
+    "Investor's Business Daily"
+   ],
+   "when": "2026-11-30T13:20:00+00:00",
+   "latest": "2026-11-30T13:20:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "The Fed's Next Hike Is Priced, The Dot Plot Is Not (OTCMKTS:TIPS)",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQSHdPa3JLbFJnZ3RqdV9TdE9xcF9ScmZveDd0R20tUU9hSjVRNmNzVzFUb2pDYkg3YXVzRF9ydGRIMk1RTi1jcGZQZXN4UE9ud2gxZzVKdDBWN1RaMkF4ZkNFcXdFUUtSSGswemg2aWU2QWlBUzFsLVBKY1U2QzR1cGtLN25TYVdwbnk1S0psSU54XzA?oc=5",
+   "source": "Seeking Alpha",
+   "sources": [
+    "Seeking Alpha"
+   ],
+   "when": "2026-11-30T12:17:12+00:00",
+   "latest": "2026-11-30T12:17:12+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "市场动态",
+   "title": "Bill Ackman sees a ‘bull run’ to end 2026",
+   "link": "https://www.cnbc.com/2026/11/30/bill-ackman-sees-a-bull-run-to-end-2026.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC",
+    "Yahoo Finance"
+   ],
+   "when": "2026-11-30T13:22:13+00:00",
+   "latest": "2026-11-30T13:39:19+00:00",
+   "desc": "Here's why Pershing Square's Bill Ackman sees a strong finish to end the year",
+   "n_sources": 2,
+   "score": 9
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "US Trade Team in India as New Tariffs Raise Stakes",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNTG9wM0FyU2o4NzYycVg0T21fMlBic2JRc2tId1VaYVp4NENvaFBvbWpKQzZPaEVDaHZKNm5DXzVJSmQ1VzhkYURURzBEUU1yNmJvRE9EbEVQZ1Q0TkNkM1hUeF9pU2d4QldSMkRvU0ZnbGlPcUZHbEFTRXNEaEtBZzNsVUdjbngzRXN5VVJKZFVjQQ?oc=5",
+   "source": "Briefs Finance",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "when": "2026-11-30T08:27:01+00:00",
+   "latest": "2026-11-30T22:58:44+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Australia Set to Approve FTA with Europe as US Adds to Tariffs",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNTUhGNkh6UUtCaDM1dTA4X3BiUENwcDJsVGlOWUN3Tzc5WjJpWmxBQk5xWG00RWFjVDJOdjdNUFVwVU8yeDNPVTNRMHBQTXBSd0V3dUphcW5RVzh0Qk5GMkVVX1M4Qlo5ME9DeUo3Z1lEc2FfMVpXMzFTTER2aHZsdTlPc2tib3ZCdFRId25oQVJNMnRLTzZEa1pkWGlFVnl1RFFNcGE0MS1GZ214RGVNNGJSUQ?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "when": "2026-11-30T22:50:31+00:00",
+   "latest": "2026-11-30T22:50:31+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Gartner® Names Thomson Reuters a Leader in Global Trade Compliance Solutions. Here’s What We Believe We Got Right, and Why It Matters When Tariffs Change",
+   "link": "https://news.google.com/rss/articles/CBMirAJBVV95cUxOSXNHVWhqdl9JZTFKeUVPV1FSQnRZREltQ3ZvVGtBN0JRSHYtdmtlenZiaGdjbkIzNWtjTUpmNEE2MWNSRkJqYll5SzVtdVltWmtDZkV4dnNEbmZpZ2lmSEtNZThNWXlCbGVaYkRjbkk4emx1T20yVlVhcDBqbVF1aDNPeU9BUG5UUWhKR2JoTzl2VGtRQjUyTGFXQjVkZkdpenA1Um5Kd19CblhrNWwwekZZbGZZVFlhS0lDb3pUUTIxRnBZYUJTQ1Q4SF9mbjczV0xhWVNQeUxYdnFUVTVjNnRpSTR5ZEtPLVNiSkQtUnl2clZTb0xCc2FpVUx2ZEFmVVl3cGJUMWlLLV9KNjJTTTlZZEM2d0duRHVFMFZYM0kyWk1sbElVdmN5ZS0?oc=5",
+   "source": "Thomson Reuters",
+   "sources": [
+    "Thomson Reuters"
+   ],
+   "when": "2026-11-30T21:43:50+00:00",
+   "latest": "2026-11-30T21:43:50+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "Oil Settles Mixed as Traders Assess OPEC+ Decision, Supply Outlook",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTDkwTDlhRmxQbU5fV3VxeFlnR0NlTEQwWlVLQ204UWNYTFlMQmY3NFB6dmJCLXZ4NFZmVjFFaTB0cFZyaWJWUVRxdUwxaHJtQWM0TmQyUDRuS1duS1FvR0lpbjJscmJtNXNhbUhfTDBwcmRRRFJ6TU1UMXJseHlSWFBqZ0RrNXhGOWlaNFFPQnQtVkt4eG5MalBlV0FiX01lSlB3eE5XUllTbHNkYUdFLQ?oc=5",
+   "source": "WSJ",
+   "sources": [
+    "WSJ"
+   ],
+   "when": "2026-11-30T21:12:00+00:00",
+   "latest": "2026-11-30T21:12:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "EU Inks Trade Deal With Indonesia to Cut Tariffs, Catalyze Investment",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMmw2LTRaWkhrekF4b0RUY0J3djVhQzk3V2REZkVTRHFEaWZVUk9scjBpb3lMU0JtNlE5d1NnNk1kbTd3TlUwNWJ1YUs0ZXI3WmZWblNpOWIxWmlFNzhmaTUxclVFYllJcDJjall3YlctdkNpWDBZZXNHNWpMZnlrOHBHcjViN0JpTGhyV1pJLU5peEpuZWttM3UwTDdhdE1BdzhfbnhGZTN1RVlidUpaeQ?oc=5",
+   "source": "WSJ",
+   "sources": [
+    "WSJ"
+   ],
+   "when": "2026-11-30T19:44:23+00:00",
+   "latest": "2026-11-30T19:44:23+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Obamacare subsidies could return in 2027 as Democrats take Congress",
+   "link": "https://www.cnbc.com/2026/11/30/obamacare-aca-subsidies-democrats-trump-republicans-2027.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-11-30T18:26:38+00:00",
+   "latest": "2026-11-30T18:26:38+00:00",
+   "desc": "Democratic party leaders have signaled that they want to restore enhanced Obamacare subsidies. Experts said they might succeed.",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Trump-backed World Liberty had a $105 million crypto pool that now leaves lenders with almost nothing",
+   "link": "https://www.cnbc.com/2026/11/30/world-liberty-crypto-pool-lender-withdrawal-crunch.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-11-30T15:26:52+00:00",
+   "latest": "2026-11-30T15:26:52+00:00",
+   "desc": "Lenders had less than $10 available to withdraw from a $105 million USD1 pool after World Liberty Financial’s WLFI token tumbled more than 50%.",
+   "n_sources": 1,
+   "score": 8
+  }
+ ],
+ "checks": [
+  {
+   "name": "新闻来源",
+   "ok": true,
+   "critical": false,
+   "detail": "16/16 个 RSS 成功"
+  },
+  {
+   "name": "新闻数量",
+   "ok": true,
+   "critical": false,
+   "detail": "窗口内 571 条标题，合并后 131 个事件"
+  },
+  {
+   "name": "多来源确认",
+   "ok": true,
+   "critical": false,
+   "detail": "5 个事件有 ≥2 家媒体报道"
+  }
+ ]
+}
