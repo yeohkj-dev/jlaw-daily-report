@@ -1,1 +1,132 @@
-[]
+[
+ {
+  "sym": "BTSG",
+  "ex": "NASDAQ",
+  "kind": "A0",
+  "sig": "2026-12-01",
+  "close": 66.08,
+  "high": 67.24,
+  "stop_pct": 0.08,
+  "hard_pct": 0.12,
+  "rs": 90
+ },
+ {
+  "sym": "ICLR",
+  "ex": "NASDAQ",
+  "kind": "A0",
+  "sig": "2026-12-01",
+  "close": 204.69,
+  "high": 207.4,
+  "stop_pct": 0.08,
+  "hard_pct": 0.12,
+  "rs": 92
+ },
+ {
+  "sym": "ORKA",
+  "ex": "NASDAQ",
+  "kind": "A0",
+  "sig": "2026-12-01",
+  "close": 104.5,
+  "high": 110.16,
+  "stop_pct": 0.08,
+  "hard_pct": 0.12,
+  "rs": 99
+ },
+ {
+  "sym": "SN",
+  "ex": "NYSE",
+  "kind": "BRK",
+  "sig": "2026-12-01",
+  "close": 240.42,
+  "high": 240.71,
+  "level": 238.99,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "wup": true,
+  "rs": 98
+ },
+ {
+  "sym": "KMB",
+  "ex": "NASDAQ",
+  "kind": "PRE",
+  "sig": "2026-12-01",
+  "close": 107.44,
+  "level": 112.91,
+  "avgv": 7657025,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 51
+ },
+ {
+  "sym": "LH",
+  "ex": "NYSE",
+  "kind": "PRE",
+  "sig": "2026-12-01",
+  "close": 371.84,
+  "level": 378.88,
+  "avgv": 668545,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 87
+ },
+ {
+  "sym": "LNG",
+  "ex": "NYSE",
+  "kind": "PRE",
+  "sig": "2026-12-01",
+  "close": 320.22,
+  "level": 330.73,
+  "avgv": 1953090,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 86
+ },
+ {
+  "sym": "PG",
+  "ex": "NYSE",
+  "kind": "PRE",
+  "sig": "2026-12-01",
+  "close": 172.02,
+  "level": 174.56,
+  "avgv": 9756265,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 75
+ },
+ {
+  "sym": "QGEN",
+  "ex": "NYSE",
+  "kind": "PRE",
+  "sig": "2026-12-01",
+  "close": 48.93,
+  "level": 50.97,
+  "avgv": 3149425,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 71
+ },
+ {
+  "sym": "STE",
+  "ex": "NYSE",
+  "kind": "PRE",
+  "sig": "2026-12-01",
+  "close": 255.17,
+  "level": 267.38,
+  "avgv": 911950,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 63
+ },
+ {
+  "sym": "VRNS",
+  "ex": "NASDAQ",
+  "kind": "PRE",
+  "sig": "2026-12-01",
+  "close": 49.66,
+  "level": 50.31,
+  "avgv": 3575720,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 94
+ }
+]
