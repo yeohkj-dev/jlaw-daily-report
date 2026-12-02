@@ -33,6 +33,30 @@
   "rs": 99
  },
  {
+  "sym": "RVTY",
+  "ex": "NYSE",
+  "kind": "A0",
+  "sig": "2026-12-02",
+  "close": 156.67,
+  "high": 158.22,
+  "stop_pct": 0.08,
+  "hard_pct": 0.12,
+  "rs": 92
+ },
+ {
+  "sym": "BOX",
+  "ex": "NYSE",
+  "kind": "BRK",
+  "sig": "2026-12-02",
+  "close": 49.54,
+  "high": 50.81,
+  "level": 47.58,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "wup": true,
+  "rs": 96
+ },
+ {
   "sym": "SN",
   "ex": "NYSE",
   "kind": "BRK",
@@ -50,95 +74,83 @@
   "ex": "NYSE",
   "kind": "PRE",
   "sig": "2026-12-02",
-  "close": 81.47,
+  "close": 81.48,
   "level": 83.91,
-  "avgv": 3374365,
+  "avgv": 3491965,
   "stop_pct": 0.15,
   "hard_pct": null,
-  "rs": 59
+  "rs": 60
  },
  {
-  "sym": "EVRG",
-  "ex": "NASDAQ",
+  "sym": "BALL",
+  "ex": "NYSE",
   "kind": "PRE",
   "sig": "2026-12-02",
-  "close": 88.5,
-  "level": 89.7,
-  "avgv": 2367039,
+  "close": 66.39,
+  "level": 69.58,
+  "avgv": 2009904,
   "stop_pct": 0.15,
   "hard_pct": null,
-  "rs": 61
+  "rs": 72
+ },
+ {
+  "sym": "EPAM",
+  "ex": "NYSE",
+  "kind": "PRE",
+  "sig": "2026-12-02",
+  "close": 165.55,
+  "level": 168.56,
+  "avgv": 1408206,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 88
  },
  {
   "sym": "ICE",
   "ex": "NYSE",
   "kind": "PRE",
   "sig": "2026-12-02",
-  "close": 180.68,
+  "close": 179.86,
   "level": 181.56,
-  "avgv": 2988773,
+  "avgv": 3062081,
   "stop_pct": 0.15,
   "hard_pct": null,
-  "rs": 72
+  "rs": 74
  },
  {
   "sym": "KMB",
   "ex": "NASDAQ",
   "kind": "PRE",
   "sig": "2026-12-02",
-  "close": 108.42,
+  "close": 109.27,
   "level": 112.91,
-  "avgv": 6735672,
+  "avgv": 6956572,
   "stop_pct": 0.15,
   "hard_pct": null,
-  "rs": 51
- },
- {
-  "sym": "LNG",
-  "ex": "NYSE",
-  "kind": "PRE",
-  "sig": "2026-12-02",
-  "close": 329.51,
-  "level": 330.73,
-  "avgv": 1887136,
-  "stop_pct": 0.15,
-  "hard_pct": null,
-  "rs": 86
- },
- {
-  "sym": "PG",
-  "ex": "NYSE",
-  "kind": "PRE",
-  "sig": "2026-12-02",
-  "close": 174.05,
-  "level": 174.56,
-  "avgv": 9398704,
-  "stop_pct": 0.15,
-  "hard_pct": null,
-  "rs": 75
+  "rs": 54
  },
  {
   "sym": "QGEN",
   "ex": "NYSE",
   "kind": "PRE",
   "sig": "2026-12-02",
-  "close": 49.06,
+  "close": 48.99,
   "level": 50.97,
-  "avgv": 2809046,
+  "avgv": 2843866,
   "stop_pct": 0.15,
   "hard_pct": null,
-  "rs": 71
+  "rs": 69
  },
  {
   "sym": "VRNS",
   "ex": "NASDAQ",
   "kind": "PRE",
   "sig": "2026-12-02",
-  "close": 49.44,
+  "close": 49.19,
   "level": 50.31,
-  "avgv": 3466078,
+  "avgv": 3673278,
   "stop_pct": 0.15,
   "hard_pct": null,
-  "rs": 94
+  "rs": 92
  }
 ]
