@@ -6,14 +6,21 @@ on:
     - cron: "30 22 * * 1-5"
     # 周末版：周日 UTC 23:30（= 马来西亚/香港时间周一早上 7:30；美东周日晚期货已开盘）：周末新闻 + 每周展望 + Telegram 周末版
     - cron: "30 23 * * 0"
+  # 外部定时器（cron-job.org）准时按「Run workflow」，带 source=timer；GitHub 自己的排程（上面）当后备。
+  # 2026-11-27 起 GitHub 排程常晚 5–13 小时、有时完全没触发（见 CLAUDE.md），所以改成外部定时器为主。
   workflow_dispatch:
+    inputs:
+      source:
+        description: "谁启动的（timer = 外部定时器；留空 = 手动）"
+        required: false
+        default: ""
 
 permissions:
   contents: write
 
 concurrency:
   group: daily-report
-  cancel-in-progress: true
+  cancel-in-progress: false      # 排队，不要取消正在跑的（晚到的 GitHub 排程会被下面的检查跳过）
 
 jobs:
   report:
@@ -21,12 +28,28 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main            # 永远用最新的 main（Re-run 旧的运行时 GitHub 默认用旧版本，推送会被拒）
+
+      # GitHub 自己的排程是后备：10 小时内已经更新过（外部定时器或手动跑过）就跳过，免得晚到的排程重跑一次
+      - name: 检查今天是否已经更新
+        id: skip
+        run: |
+          gen=$(grep -o 'data-gen="[0-9]*"' docs/index.html | head -1 | grep -o '[0-9]*' || echo 0)
+          age=$(( ($(date +%s) - ${gen:-0} / 1000) / 3600 ))
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$age" -lt 10 ]; then
+            echo "网站 $age 小时前已经更新过，这次 GitHub 排程跳过"; echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "上次更新是 $age 小时前，继续"; echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/setup-python@v5
+        if: steps.skip.outputs.run == 'true'
         with:
           python-version: "3.12"
 
       - name: 安装中文字体和 matplotlib（画图用）
+        if: steps.skip.outputs.run == 'true'
         timeout-minutes: 5
         run: |
           mkdir -p ~/.local/share/fonts
@@ -37,7 +60,7 @@ jobs:
 
       # 平日版：先等 Yahoo 日线更新到最新交易日（最多 60 分钟，之后照样继续）。2026-11-17 曾因 Yahoo 还没更新，全部模块用了前一天的数据
       - name: 等 Yahoo 日线更新
-        if: github.event.schedule != '30 23 * * 0'
+        if: steps.skip.outputs.run == 'true' && github.event.schedule != '30 23 * * 0'
         timeout-minutes: 65
         continue-on-error: true
         run: python tools/wait_data.py --max-min 60
@@ -45,6 +68,7 @@ jobs:
       # 量化系统：市场状态分 + 进出场信号 + 完整回测报告（docs/quant.html）
       # 个股数据（约 2,250 只 × 5 年）用 actions/cache 保存，平常每天只补最近几天
       - name: 恢复量化数据缓存
+        if: steps.skip.outputs.run == 'true'
         uses: actions/cache@v4
         with:
           path: 量化/data
@@ -52,6 +76,7 @@ jobs:
           restore-keys: quant-data-
 
       - name: 量化系统（失败不影响其他报告，网站沿用上一份）
+        if: steps.skip.outputs.run == 'true'
         continue-on-error: true
         timeout-minutes: 25
         run: |
@@ -60,6 +85,7 @@ jobs:
 
       # --strict：数据核对有严重问题时，这一步会失败、网站保留上一份报告，GitHub 会发邮件通知
       - name: 生成报告（大盘 / 选股 / 新闻 / 业绩估值 / 每周展望）
+        if: steps.skip.outputs.run == 'true'
         # 失败（多半是数据源一时取不到）就等 10 分钟自动再跑一次（2026-11-17 22:30 那次失败，2 小时后手动重跑就成功）
         run: |
           python tools/jlaw_daily_report.py . --no-open --publish docs --strict || {
@@ -69,6 +95,7 @@ jobs:
 
       # 早报发到 Telegram（只在报告成功发布后；同一份只发一次；发送失败不影响网站）
       - name: 发送早报到 Telegram
+        if: steps.skip.outputs.run == 'true'
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -77,6 +104,7 @@ jobs:
 
       # 周末版（只有周日晚的周末运行才会产生新的一份；同一份只发一次）
       - name: 发送周末版到 Telegram
+        if: steps.skip.outputs.run == 'true'
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -84,6 +112,7 @@ jobs:
         run: python tools/telegram_send.py . --weekend
 
       - name: 保存结果
+        if: steps.skip.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"

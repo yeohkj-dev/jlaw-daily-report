@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "0,20,40 12-14 * * 1-5"
   workflow_dispatch:
+    inputs:
+      source:
+        description: "谁启动的（timer = 外部定时器，按排程规则；留空 = 手动，强制发送）"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -21,19 +26,21 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: 整理盘前提醒
-        run: python tools/premarket_brief.py . ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+        run: python tools/premarket_brief.py . ${{ (github.event_name == 'workflow_dispatch' && inputs.source != 'timer') && '--force' || '' }}
 
       - name: 发送到 Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python tools/telegram_send.py . --premarket ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+        run: python tools/telegram_send.py . --premarket ${{ (github.event_name == 'workflow_dispatch' && inputs.source != 'timer') && '--force' || '' }}
 
       - name: 记录已发送（同一天不重复发）
         run: |

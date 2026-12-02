@@ -80,6 +80,9 @@
 
 - **量化系统**在 daily.yml 里先于报告运行（`continue-on-error`，失败时分页沿用网站上一份，页头数据核对显示「量化」的提醒，不会阻止报告发布）。个股数据约 2,250 只 × 5 年存在 `量化/data/`（不进仓库），靠 `actions/cache` 在每天之间保存；缓存不见了（7 天没用或被清）会整份重下，约多 5–10 分钟。
 
+### 接力定时器（2026-12-02 加入）
+GitHub 自己的定时触发（cron）2026-11-27 起常晚 5–13 小时、有时完全不触发，但「Run workflow」都是马上跑。所以 `.github/workflows/relay.yml` 一直接力：每一棒跑约 5 小时 40 分，每分钟看 `.github/relay.py` 的 `SCHEDULE`，到时间、而且那个工作流还没跑过，就用内建的 GITHUB_TOKEN 按它的 Run workflow（带 `source=timer`，工作流把它当成排程，不会像手动那样强制发送）；结束前按自己的 Run workflow 交棒。原本的 cron 保留当后备；relay.yml 的 cron（每 4 小时）只在接力断掉时重新起跑。不用外部服务、不用个人 token（用户不要 cron-job.org）。改排程时间要改 `SCHEDULE`（时区写在每一行，美股相关的用美东）。本机看会做什么：`python .github/relay.py --dry-run`。Actions 页面「接力定时器」应该一直有一个在跑；如果没有，按它的 Run workflow 重新起跑。
+
 ## 3. 用户的规则（一定要遵守）
 
 1. **改动先给用户看本地 HTML 预览，用户说「同意推送」才推送到 GitHub。** 每一次都要问，上一次的同意不算这次的。
