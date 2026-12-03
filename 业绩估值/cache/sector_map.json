@@ -3203,5 +3203,20 @@
 "Healthcare",
 "Biotechnology",
 "2026-12-01"
+],
+"SAIL": [
+"Technology",
+"Software - Infrastructure",
+"2026-12-03"
+],
+"NTSK": [
+"Technology",
+"Software - Infrastructure",
+"2026-12-03"
+],
+"QNT": [
+"Technology",
+"Software - Application",
+"2026-12-03"
 ]
 }
