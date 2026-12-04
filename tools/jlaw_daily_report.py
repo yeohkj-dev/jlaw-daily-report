@@ -293,13 +293,16 @@ WEEK_ZH = "一二三四五六日"
 
 
 def next_run(now):
-    """下一次排程（与 .github/workflows/daily.yml 一致）：UTC 周一至五 22:30 平日版、周日 23:00 周末版。"""
-    for i in range(8):
+    """下一次排程（与 .github/relay.py 的 SCHEDULE 一致）：UTC 周一至五 22:35（马来西亚周二至六 06:35）平日版、
+    周日 23:35（周一 07:35）周末版。这次是提早跑的（例如 GitHub 后备排程 05:43 就跑了），3 小时内的那一次排程会被跳过，
+    所以「下次」要从 3 小时后开始找，免得页头写着几十分钟后又要更新（用户 2026-12-04 发现）。"""
+    after = now + dt.timedelta(hours=3)
+    for i in range(9):
         d = (now + dt.timedelta(days=i)).date()
-        hm = (22, 30) if d.weekday() <= 4 else (23, 0) if d.weekday() == 6 else None
+        hm = (22, 35) if d.weekday() <= 4 else (23, 35) if d.weekday() == 6 else None
         if hm:
             t = dt.datetime(d.year, d.month, d.day, *hm, tzinfo=dt.timezone.utc)
-            if t > now:
+            if t > after:
                 return t
     return None
 
@@ -315,11 +318,12 @@ def update_html(now):
             f'🕒 更新于 <b style="color:#fff;">{gen:%m-%d %H:%M}</b>（GMT+8）<span id="ago"></span>'
             f' · 下次约 <b style="color:#fff;">{nxt_txt}</b></span>'
             '<details class="chk"><summary style="color:#555;">更新时间表</summary><ul>'
-            '<li>📅 <b>平日版</b>：每周二至周六早上 <b>06:30</b>（GMT+8），即美股周一至周五收盘后约 1.5 小时。'
+            '<li>📅 <b>平日版</b>：每周二至周六早上 <b>06:35</b>（GMT+8），即美股周一至周五收盘后约 1.5 小时。'
             '包含早报、大盘报告、每日选股、Luk 选股、今日新闻、业绩与估值、本周重大事件。</li>'
-            '<li>📅 <b>周末版</b>：每周一早上 <b>07:00</b>（GMT+8），即美东周日晚上。'
+            '<li>📅 <b>周末版</b>：每周一早上 <b>07:35</b>（GMT+8），即美东周日晚上。'
             '包含周末新闻、本周回顾、业绩与估值、每周展望。</li>'
-            '<li>⏳ GitHub 的排程常会晚 10–60 分钟才开始，跑完约需 2–5 分钟。</li>'
+            '<li>⏳ 由「接力定时器」准时启动（GitHub 自己的排程常晚好几小时，只当后备），跑完约需 5–10 分钟。'
+            'GitHub 后备排程有时会比预定时间早一点跑，那天就不会再跑一次。</li>'
             '<li>⚠ 数据核对有严重问题时，网站不会更新，会继续显示上一份报告。若超过下次更新时间 3 小时还没更新，页头会出现提示。</li>'
             '</ul></details>')
 
@@ -516,8 +520,14 @@ def main():
     panels = "".join(f'<div class="panel{" on" if k == first else ""}" id="p-{k}" role="tabpanel" aria-labelledby="t-{k}">{body}</div>'
                      for k, _, _, body in tabs)
     today = et.date()
+    # 标题写「美股哪一天收盘」：在马来西亚早上看，美股交易日是前一天，只写日期会以为没更新（用户 2026-12-04）
+    try:
+        md = dt.date.fromisoformat(mkt_date)
+        us_txt = f"美股 {md:%m-%d}（周{WEEK_ZH[md.weekday()]}）收盘"
+    except (TypeError, ValueError):
+        us_txt = f"美股 {today:%m-%d}"
     page = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>每日报告 {today}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>每日报告 · {us_txt}</title>
 <style>
 body{{margin:0;background:#eef1f5;font-family:'Segoe UI',-apple-system,'PingFang SC','Microsoft YaHei',Arial,sans-serif;color:#1f2933;-webkit-font-smoothing:antialiased}}
 .bar{{position:sticky;top:0;z-index:10;background:linear-gradient(135deg,#111827,#1e3a5f);color:#fff;padding:10px 16px 0;box-shadow:0 2px 10px rgba(0,0,0,.18)}}
@@ -568,8 +578,7 @@ font:inherit;font-size:14px;text-align:left;line-height:1.3}}
 @media (max-width:900px){{.fl-s{{display:none}}}}
 @media (max-width:600px){{.fl{{padding:5px 10px}}.fl-t{{font-size:13px}}.panel h3{{scroll-margin-top:230px}}}}
 </style></head><body>
-<div class="bar"><div class="top"><span class="title">每日报告 · {today}{"（周末版）" if weekend else ""}</span>
-<span class="meta">大盘数据 {html.escape(mkt_date)}</span>
+<div class="bar"><div class="top"><span class="title">每日报告 · {us_txt}{"（周末版）" if weekend else ""}</span>
 {chk_html}{update_html(dt.datetime.now(dt.timezone.utc))}<!--NAV--></div>
 <div class="top">{final_light(state)}</div>
 <div class="tabs" role="tablist">{btns}</div></div>
@@ -602,7 +611,8 @@ subs.forEach(function(x){{x.addEventListener('click',function(){{show(x.id);}});
 (function(){{var u=document.getElementById('upd');if(!u)return;var g=+u.dataset.gen,st=+u.dataset.stale,n=Date.now();
 var m=Math.round((n-g)/60000),txt=m<60?m+' 分钟前':m<2880?Math.round(m/60)+' 小时前':Math.round(m/1440)+' 天前';
 document.getElementById('ago').textContent='，'+txt;
-if(st&&n>st&&location.pathname.indexOf("/archive/")<0){{var w=document.createElement('b');w.style.cssText='color:#fff;background:#C62828;padding:1px 6px;border-radius:4px;margin-left:6px;';
+/* 已过「下次更新」3 小时才提示；20 小时内刚更新过就一定不提示（2026-12-04：早跑的那天曾误报） */
+if(st&&n>st&&(n-g)>20*3600000&&location.pathname.indexOf("/archive/")<0){{var w=document.createElement('b');w.style.cssText='color:#fff;background:#C62828;padding:1px 6px;border-radius:4px;margin-left:6px;';
 w.textContent='⚠ 已过预定更新时间，可能更新失败';u.appendChild(w);}}}})();
 try{{var s=localStorage.getItem('jlaw-tab2');if(s&&document.getElementById(s))show(s);}}catch(e){{}}
 </script></body></html>"""
