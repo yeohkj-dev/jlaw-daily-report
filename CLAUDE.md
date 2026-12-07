@@ -183,6 +183,14 @@ python tools/<模块>.py .                                    # 单独跑一个�
 - **大盘报告里的「主题动向」小结**（用户 2026-11-13 要求）：`theme_radar.summary_fragment()` 输出 `fragment`，`jlaw_daily_report.theme_part()` 接在 `<!--POS-->` 记号后（大资金后面、行业前面，要在 `pos_part()` 之前调用），带 `<!--THEME-->` 记号；链接用页面的 `show('t-theme')` 跳到主题雷达分页。
 - 价格以外的数据（SEC 资本开支、S-1 数量、Federal Register、USAspending、SPDR ETF 份额等）都验证过能免费取得，但没有足够历史可回测，**还没有放进网站**；要加的话只能当背景资料。
 
+## 6e. 模拟交易（`tools/paper_trade.py`，2026-12-07 加入）
+
+- 用户要求：$2,000 模拟账户，从 2026-12-07 开始照 J Law 选股的规则 paper trade，看选股和策略在真实行情里有没有效；之后要求期间可以延长。**期间和本金在 `模拟交易/config.json`**（`start` / `end` / `capital`，预设 end 2027-03-31，12 月买的可以拿满 60 天；要延长只改 `end`）。
+- **买**：只在「盘中买点提醒」触发时（A0 / A3 / A4），`intraday_alerts.py` 调 `paper_trade.buy()`，用提醒价买、写 `模拟交易/fills.json`，Telegram 提醒里加「💼 模拟账户」一段（`--dry-run` 不记录）。最终灯号（`模拟交易/light.json`，报告每天写，`combined_tab()` 之后；没有就用 J Law 灯）🔴 不买，🟢 每笔最多亏账户 1%、🟡 0.5%，仓位 = 净值 × 风险 ÷ 止损幅度，单只最多 25%，不超过现金，已持有不重买，零股、不算佣金。没买的也记录原因。
+- **卖 / 净值**：`update()` 每天在报告里（step `paper`，在早报之前）用 Yahoo 日线从头重算：收盘跌超过止损（A0 8%、A3 / A4 15%）当天收盘卖；A0 −12% 保护单（开盘已低于按开盘价）；拿满 60 个交易日。对比同一天开盘全买 SPY / QQQ。结果写 `模拟交易/state.json`，分页「今天怎么做 → 模拟交易」（`tab.html`，不进仓库），早报 Telegram 加「💼 模拟账户」一段（`telegram_lines()`）。
+- **核对**（进页头数据核对，不算严重）：每笔买价要在当天日线最高最低之间；持股收盘 Yahoo vs TradingView ≤1%。
+- 测试：用 git 历史的 `pending.json` 重播过去的提醒（12-02 至 12-04 的 SN、ORKA、BAH 和真实 Telegram 提醒一致；那几天最终灯号都是红灯，所以都没买）。期间短、交易少，结果主要看运气，页面已写明。
+
 ## 7. 待办 / 还没验证
 
 - 主题雷达（2026-11-13 加入）只在本机跑过，第一次 GitHub 运行后要检查 Actions 记录和页头数据核对（Yahoo 在 GitHub 上抓 85 个 ETF + 持股有没有被限流）。

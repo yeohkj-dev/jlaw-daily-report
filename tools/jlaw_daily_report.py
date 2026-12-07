@@ -161,7 +161,7 @@ def risk_tab(state):
             'if(h>200&&Math.abs(h+40-f.offsetHeight)>4)f.style.height=(h+40)+"px";}catch(e){}}f.addEventListener("load",fit);setInterval(fit,1500);})();</script>')
     return ("risk", "风险计算", f"{light[1]} {light[2]}" if light else "仓位计算器", body)
 # 4 大类分页（顺序 = 显示顺序；每类第一个是默认小分页）
-GROUPS = [("today", "今天怎么做", ["combo", "brief", "risk"]),
+GROUPS = [("today", "今天怎么做", ["combo", "paper", "brief", "risk"]),
           ("mkt", "大盘", ["mkt", "quant", "wk"]),
           ("pick", "选股", ["scr", "theme", "luk"]),
           ("news", "新闻·业绩", ["news", "ev"])]
@@ -350,6 +350,7 @@ def main():
     news_mode = ["--mode", "weekend" if weekend else "daily"]
     steps = ([] if weekend else [("mkt", "大盘报告", "market_regime.py", ()), ("scr", "每日选股", "jlaw_daily_screen.py", ()),
                             ("luk", "Luk 选股", "luk_screens.py", ()), ("pos", "资金持仓", "positioning.py", ()), ("theme", "主题雷达", "theme_radar.py", ())]) + [
+        ("paper", "模拟交易", "paper_trade.py", ()),          # 要在早报之前（早报 Telegram 读它的结果）
         ("news", "周末新闻" if weekend else "今日新闻", "news_digest.py", news_mode),
         ("ev", "业绩与估值", "earnings_valuation.py", ()),
         ("eopt", "财报期权", "earnings_options.py", ()),
@@ -432,6 +433,17 @@ def main():
                          note(f"每周展望在每个周日晚上（美东）更新，这是 {os.path.basename(f)[:10]} 的版本。") + body_of(f)))
 
     tabs.append(combined_tab())
+    try:                     # 把今天的最终灯号存起来，盘中模拟买入用（模拟交易/light.json）
+        import paper_trade
+        paper_trade.save_light(OUT_DIR, FINAL.get("gate") or {"🟢": "进攻", "🟡": "谨慎", "🔴": "现金"}.get(state[:1]), mkt_date)
+    except Exception as e:
+        print("存最终灯号失败：", e, flush=True)
+    pt = res.get("paper")
+    if pt:
+        tabs.append(("paper", "模拟交易", pt["sub"], body_of(pt["html"])))
+    else:
+        old = published_panel("paper")
+        tabs.append(("paper", "模拟交易", "上一份" if old else "失败", (note("模拟交易这次没有更新，这是上一份。") + old) if old else error_box("模拟交易", errs.get("paper"))))
     tabs.append(theme_tab(res.get("theme"), weekend))
     qk, qt, qs, qb = quant_tab()
     tabs.append((qk, qt, qs, with_final(qb, "量化系统")))
@@ -456,7 +468,7 @@ def main():
                             (note(f"这是上一个交易日（{day}）的早报，周末不更新。") if day else "") + (old or body_of(f))))
 
     # ---- 数据核对汇总 ----
-    checks = [dict(c, module=lab) for key, lab in (("brief", "早报"), ("wbrief", "周末版"), ("mkt", "大盘"), ("luk", "Luk 选股"), ("theme", "主题雷达"), ("news", "新闻"), ("we", "本周事件"), ("ev", "业绩估值"), ("pos", "资金持仓"), ("eopt", "财报期权"), ("wk", "每周展望"))
+    checks = [dict(c, module=lab) for key, lab in (("brief", "早报"), ("wbrief", "周末版"), ("mkt", "大盘"), ("luk", "Luk 选股"), ("theme", "主题雷达"), ("news", "新闻"), ("we", "本周事件"), ("ev", "业绩估值"), ("pos", "资金持仓"), ("eopt", "财报期权"), ("paper", "模拟交易"), ("wk", "每周展望"))
               for c in ((res.get(key) or {}).get("checks") or [])] + quant_checks() + [dict(c, module="RS Rating") for c in rs_checks]
     crit = [c for c in checks if not c["ok"] and c.get("critical")]
     warn = [c for c in checks if not c["ok"] and not c.get("critical")]
@@ -513,6 +525,7 @@ def main():
                {"财报前的期权": ("Yahoo 期权链（最近收盘的未平仓量、报价）", g("eopt"))}),
         "wk": ((f"每周展望 {os.path.basename(latest_file('每周展望'))[:10]} 版（每周日美东晚上更新）" if latest_file("每周展望") else "每周展望（每周日美东晚上更新）"),
                g("wk") or (dt.datetime.fromtimestamp(os.path.getmtime(latest_file("每周展望")), dt.timezone.utc) if latest_file("每周展望") else None), {}),
+        "paper": (f"美股收盘 {(res.get('paper') or {}).get('date')}" if (res.get("paper") or {}).get("date") else None, g("paper"), {}),
         "combo": (f"美股收盘 {qsum.get('date')}" if qsum.get("date") else None, qgot, {}),
         "quant": (f"美股收盘 {qsum.get('date')}" if qsum.get("date") else None, qgot, {}),
     }

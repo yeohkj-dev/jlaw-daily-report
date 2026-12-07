@@ -291,6 +291,14 @@ def build(day):
     if not look:
         look.append("• 没有高影响力数据或大公司业绩")
     lines += tg.section(f"👀 {'下个交易日（周一 ' + f'{nxt:%m-%d}' + '）' if day.weekday() == 4 else '今晚'}要看（马来西亚时间）", look)
+    try:                                          # $2,000 模拟账户（tools/paper_trade.py 先在报告里算好 state.json）
+        import paper_trade
+        pt = paper_trade.telegram_lines(OUT_DIR)
+    except Exception as ex:
+        pt = []
+        print("模拟账户读取失败：", ex)
+    if pt:
+        lines += tg.section(pt[0], pt[1:])
     lines += ["", tg.FOOT]
     BUTTONS.clear()
     BUTTONS.extend(tg.buttons(LK[0]))
