@@ -1,0 +1,74 @@
+[
+ {
+  "title": "Federal Funds Rate",
+  "when": "2026-12-09T14:00:00-05:00",
+  "impact": "High",
+  "forecast": "4.25%",
+  "previous": "4.00%",
+  "actual": ""
+ },
+ {
+  "title": "FOMC Economic Projections",
+  "when": "2026-12-09T14:00:00-05:00",
+  "impact": "High",
+  "forecast": "",
+  "previous": "",
+  "actual": ""
+ },
+ {
+  "title": "FOMC Statement",
+  "when": "2026-12-09T14:00:00-05:00",
+  "impact": "High",
+  "forecast": "",
+  "previous": "",
+  "actual": ""
+ },
+ {
+  "title": "FOMC Press Conference",
+  "when": "2026-12-09T14:30:00-05:00",
+  "impact": "High",
+  "forecast": "",
+  "previous": "",
+  "actual": ""
+ },
+ {
+  "title": "Core CPI m/m",
+  "when": "2026-12-10T08:30:00-05:00",
+  "impact": "High",
+  "forecast": "0.2%",
+  "previous": "0.3%",
+  "actual": ""
+ },
+ {
+  "title": "Core CPI y/y",
+  "when": "2026-12-10T08:30:00-05:00",
+  "impact": "High",
+  "forecast": "2.9%",
+  "previous": "2.6%",
+  "actual": ""
+ },
+ {
+  "title": "CPI m/m",
+  "when": "2026-12-10T08:30:00-05:00",
+  "impact": "High",
+  "forecast": "-0.1%",
+  "previous": "0.4%",
+  "actual": ""
+ },
+ {
+  "title": "CPI y/y",
+  "when": "2026-12-10T08:30:00-05:00",
+  "impact": "High",
+  "forecast": "3.7%",
+  "previous": "3.7%",
+  "actual": ""
+ },
+ {
+  "title": "FOMC Member Waller Speaks",
+  "when": "2026-12-11T14:00:00-05:00",
+  "impact": "Medium",
+  "forecast": "",
+  "previous": "",
+  "actual": ""
+ }
+]
