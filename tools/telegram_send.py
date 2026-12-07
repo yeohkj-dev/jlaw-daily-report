@@ -24,7 +24,7 @@ WHAT = {"premarket": "盘前提醒", "weekend": "周末版早报", "brief": "早
 
 
 def split(text, limit=3900):
-    """Telegram 一则信息最多 4,096 字：太长就在空行（段落之间）切成几则，不会把链接切断。"""
+    """Telegram 一则信息最多 4,096 字：太长就在空行（段落之间）切成几则，不会把链接或可展开的引用框切断。"""
     parts, cur = [], ""
     for block in text.split("\n\n"):
         piece = (cur + "\n\n" + block) if cur else block
@@ -64,9 +64,12 @@ def main():
     if not token or not chat:
         print("没有设置 TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID，跳过发送")
         return 0
-    for part in split(text):
-        data = urllib.parse.urlencode({"chat_id": chat, "text": part, "parse_mode": "HTML",
-                                       "disable_web_page_preview": "true"}).encode()
+    parts = split(text)
+    for i, part in enumerate(parts):
+        msg = {"chat_id": chat, "text": part, "parse_mode": "HTML", "disable_web_page_preview": "true"}
+        if brief.get("buttons") and i == len(parts) - 1:            # 最后一则下面加按钮（每日报告、仓位计算）
+            msg["reply_markup"] = json.dumps({"inline_keyboard": brief["buttons"]}, ensure_ascii=False)
+        data = urllib.parse.urlencode(msg).encode()
         try:
             r = json.load(urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data=data, timeout=30))
         except urllib.error.HTTPError as e:

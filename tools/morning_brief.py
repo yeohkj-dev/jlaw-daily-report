@@ -18,6 +18,7 @@ from common import card, tv_scan, yahoo_chart
 import news_digest as nd
 import weekly_events as we
 import bls
+import tg_style as tg
 
 argv = sys.argv[1:]
 DATE = argv[argv.index("--date") + 1] if "--date" in argv else None
@@ -182,6 +183,9 @@ def state():
     return last[0], last[1]
 
 
+BUTTONS = []      # Telegram 信息下面的按钮（build() 填）
+
+
 def build(day):
     idx = tv_quotes([f"{ex}:{s}" for s, ex, _ in INDEX])
     mac = tv_quotes([t for t, _ in MACRO], "global")
@@ -202,9 +206,11 @@ def build(day):
     big = max(abs(spy["chg"]), abs(qqq["chg"])) if spy and qqq else 0
     mood = ("大跌" if big >= 2 and qqq["chg"] < 0 else "大涨" if big >= 2 else "下跌" if spy and spy["chg"] < -0.3 else
             "上涨" if spy and spy["chg"] > 0.3 else "持平")
-    lines = [f"<b>☀️ 早报 · 美股 {day:%m-%d}（周{WEEKDAY[day.weekday()]}）收盘</b>", ""]
-    lines.append(f"<b>📉 昨晚：美股{mood}</b>" if "跌" in mood else f"<b>📈 昨晚：美股{mood}</b>")
-    lines.append(" · ".join(f"{tv_link(s, ex, n)} {p(q[s]['chg'])}" for s, ex, n in INDEX if q.get(s)))
+    # ---- Telegram 文字（tools/tg_style.py 的统一排版；网站「早报」分页也用这一份，见 web_html）----
+    LK = {"🔴": ("red", "红灯：不买新股票"), "🟡": ("yellow", "黄灯：少买"), "🟢": ("green", "绿灯：可以买")}.get(st[:1], (None, ""))
+    lines = [f"<b>☀️ 早报 · 美股 {day:%m-%d}（周{WEEKDAY[day.weekday()]}）收盘</b>",
+             f"🚦 大盘 <b>{e(st)}</b>" + (f" · {LK[1]}" if LK[1] else "") + f" <i>（{sdate}）</i>"]
+    idx_line = "　".join(f"{tv_link(s, ex, n)} <b>{p(q[s]['chg'])}</b>" for s, ex, n in INDEX if q.get(s))
     parts = []
     for t, n in MACRO:
         x = mac.get(t)
@@ -212,32 +218,31 @@ def build(day):
             continue
         if t == "TVC:US10Y":
             prev = x["close"] / (1 + x["chg"] / 100)
-            parts.append(f"{n} {x['close']:.2f}%（{(x['close'] - prev) * 100:+.0f} 基点）")
+            parts.append(f"{n} {x['close']:.2f}%（{(x['close'] - prev) * 100:+.0f}bp）")
         elif t == "TVC:VIX":
             prev = x["close"] / (1 + x["chg"] / 100)
             parts.append(f"{n} {x['close']:.1f}（{x['close'] - prev:+.1f}）")
         else:
             parts.append(f"{n} {p(x['chg'])}")
-    lines.append(" · ".join(parts))
+    lines += tg.section(("📉" if "跌" in mood else "📈" if "涨" in mood else "➖") + f" 昨晚：美股{mood}",
+                        [idx_line, "<i>" + " · ".join(parts) + "</i>" if parts else ""])
 
-    lines += ["", "<b>❓ 为什么（相关新闻，不是因果分析）</b>"]
+    why = []
     mn = macro_news(stories)
     for s in mn:
-        lines.append(f"• <a href=\"{html.escape(s['link'])}\">{e(s['title'])}</a>" + (f"（{s['n_sources']} 家媒体）" if s.get("n_sources", 1) >= 2 else ""))
-    # 当天公布的经济数据：附公布之后的相关新闻标题（Forex Factory 免费数据没有实际值）
+        why.append(tg.news(s["link"], s["title"], s.get("n_sources", 1)))
+    # 当天公布的经济数据：实际值（BLS 官方 / TradingView 日历）+ 公布之后的相关新闻
     st_dt = [dict(s, latest=s["latest_dt"], sources=s.get("sources", [])) for s in stories]
-    # 同一则新闻对应几项数据（例如非农、失业率、平均时薪），合成一行
     groups, actuals = [], []
     for ev in past:
         zh = nd.CAL_ZH.get(ev["title"], ev["title"])
-        # 实际值：BLS 官方（非农、失业率、时薪、CPI、PPI），其他（如申领失业金）用 TradingView 经济日历；Forex Factory 只有预期和前值
         a = bls.actual(ev["title"], dt.datetime.fromisoformat(ev["when"]), NEWS_DIR)
         if a:
             vs = bls.versus(a, ev.get("forecast"))
-            item = (f"{e(zh)} 实际 <b>{a['actual']}</b>（预期 {e(ev.get('forecast') or '—')}" + (f"，{vs}" if vs else "")
-                    + (f"；上期修正为 {a['prev']}（原 {e(ev.get('previous'))}）"
-                       if bls._num(ev.get("previous")) is not None and abs(bls._num(a["prev"]) - bls._num(ev.get("previous"))) > 0.05
-                       else f"；上期 {a['prev']}") + "）")
+            arrow = {"高于预期": "⬆", "低于预期": "⬇", "符合预期": "＝"}.get(vs, "")
+            rev = (f"，上期修正为 {a['prev']}" if bls._num(ev.get("previous")) is not None and abs(bls._num(a["prev"]) - bls._num(ev.get("previous"))) > 0.05
+                   else "")
+            item = f"{e(zh)} <b>{a['actual']}</b>（预期 {e(ev.get('forecast') or '—')}{' ' + arrow + vs if vs else ''}{rev}）"
             actuals.append(a)
         else:
             item = f"{e(zh)}（预期 {e(ev.get('forecast') or '—')}，前值 {e(ev.get('previous') or '—')}）"
@@ -250,37 +255,45 @@ def build(day):
             g["items"].append(item)
         else:
             groups.append(dict(hit=hit, items=[item]))
+    data = []
     for g in groups:
-        tail = (f" → <a href=\"{html.escape(g['hit']['link'])}\">{e(g['hit']['title'])}</a>" if g["hit"] else
-                " → 新闻里还没找到结果" if g["hit"] is False else "")
-        lines.append("• 数据：" + "、".join(g["items"]) + tail)
+        data += [f"• 📊 {x}" for x in g["items"]]
+        if g["hit"]:
+            data.append(f'　↳ <a href="{html.escape(g["hit"]["link"])}">{e(tg.short(g["hit"]["title"], 64))}</a>')
     if not mn and not past:
-        lines.append("• 没有找到明显的相关新闻或数据")
+        why.append("• 没有找到明显的相关新闻或数据")
+    lines += tg.section("❓ 为什么（相关新闻，不是因果分析）", data + tg.fold(why, 4, "其他新闻"))
 
-    lines += ["", "<b>🏭 行业</b>"]
+    sec_lines = []
     ss = sorted(((s, n, sec[f"AMEX:{s}"]["chg"]) for s, n in SECTORS if sec.get(f"AMEX:{s}")), key=lambda x: -x[2])
     if ss:
         top_lab = "领涨" if ss[0][2] > 0 else "最抗跌"
         bot_lab = "领跌" if ss[-1][2] < 0 else "涨最少"
         f = lambda x: f"{tv_link(x[0], 'AMEX', x[1])} {p(x[2])}"
-        lines.append(f"{top_lab}：" + "、".join(f(x) for x in ss[:2]) + f"　{bot_lab}：" + "、".join(f(x) for x in ss[-2:][::-1]))
-    lines += ["", "<b>🔥 大公司异动（市值 ≥500 亿）</b>"]
-    for k in ("up", "down"):
-        for r in mv[k][:3]:
-            why = f" — <a href=\"{html.escape(r['news']['link'])}\">{e(r['news']['title'][:70])}</a>" if r["news"] else " — 没有找到相关新闻"
-            lines.append(f"{'🟢' if k == 'up' else '🔴'} {tv_link(r['name'], r.get('exchange'))} {p(r['change'])}{why}")
+        sec_lines = [f"🔼 {top_lab}：" + "、".join(f(x) for x in ss[:2]), f"🔽 {bot_lab}：" + "、".join(f(x) for x in ss[-2:][::-1])]
+    lines += tg.section("🏭 行业", sec_lines)
 
-    lines += ["", f"<b>👀 {'下个交易日（周一 ' + f'{nxt:%m-%d}' + '）' if day.weekday() == 4 else '今晚'}要看</b>"]
+    mov = []
+    for k in ("up", "down"):
+        for r in [r for r in mv[k] if "/" not in r["name"]][:3]:      # 优先股（例如 ORCL/PD）不重复列
+            why_ = ("\n　↳ " + f'<a href="{html.escape(r["news"]["link"])}">{e(tg.short(r["news"]["title"], 60))}</a>') if r["news"] else ""
+            mov.append(f"{'🟢' if k == 'up' else '🔴'} {tv_link(r['name'], r.get('exchange'))} <b>{p(r['change'])}</b>{why_}")
+    lines += tg.section("🔥 大公司异动（市值 ≥500 亿）", mov or ["• 没有"])
+
+    look = []
     for ev in ahead:
         if ev["impact"] == "High":
             zh = nd.CAL_ZH.get(ev["title"], ev["title"])
             t = dt.datetime.fromisoformat(ev["when"])
-            lines.append(f"• {nd.to_et(t):%H:%M} 美东（马来西亚 {t.astimezone(MY_TZ):%H:%M}）{e(zh)}（预期 {e(ev.get('forecast') or '—')}，前值 {e(ev.get('previous') or '—')}）")
+            look.append(f"• <b>{t.astimezone(MY_TZ):%H:%M}</b>（美东 {nd.to_et(t):%H:%M}）{e(zh)} · 预期 {e(ev.get('forecast') or '—')}")
     if ers:
-        lines.append("• 业绩：" + "、".join(tv_link(s, ex) for s, ex in ers[:10]))
-    if not any(ev["impact"] == "High" for ev in ahead) and not ers:
-        lines.append("• 没有高影响力数据或大公司业绩")
-    lines += ["", f"<b>🚦 大盘状态：{e(st)}</b>（{sdate}）", f"<a href=\"{SITE}\">打开每日报告 →</a>"]
+        look.append("• 业绩：" + "、".join(tv_link(s, ex) for s, ex in ers[:10]))
+    if not look:
+        look.append("• 没有高影响力数据或大公司业绩")
+    lines += tg.section(f"👀 {'下个交易日（周一 ' + f'{nxt:%m-%d}' + '）' if day.weekday() == 4 else '今晚'}要看（马来西亚时间）", look)
+    lines += ["", tg.FOOT]
+    BUTTONS.clear()
+    BUTTONS.extend(tg.buttons(LK[0]))
     return "\n".join(lines), dict(index=q, yahoo=yh, macro_q=mac, sectors=sec, movers=mv, macro=mn, past=past, ahead=ahead,
                                   earnings=ers, n_stories=len(stories), actuals=actuals, tv_all={**idx, **mac, **sec}, stories=stories)
 
@@ -300,7 +313,16 @@ def web_html(text):
             body += '<ul style="margin:0;padding-left:20px;line-height:1.75;">' + "".join(f"<li>{x}</li>" for x in ul) + "</ul>"
             ul = []
     for ln in lines[1:]:
-        if not ln.strip() or "打开每日报告" in ln:
+        # Telegram 排版（tg_style）：分隔线、可展开引用框、「其余 N 项（点开）」、页尾都不放进网站
+        ln = re.sub(r"</?blockquote[^>]*>", "", ln)
+        ln = re.sub(r"<i>(其余|其他新闻) \d+ 项（点开）</i>", "", ln)
+        if not ln.strip() or "打开每日报告" in ln or ln.strip() == tg.SEP or "仅供学习" in ln:
+            continue
+        if ln.lstrip("　 ").startswith("↳"):                     # 上一项的相关新闻：接在那一项后面
+            if ul:
+                ul[-1] += '<br><span style="font-size:12px;">' + ln.strip("　 ") + "</span>"
+            else:
+                body += f'<p style="margin:2px 0 2px 18px;font-size:12px;">{ln.strip()}</p>'
             continue
         if ln.startswith("<b>") and ln.rstrip().endswith(("</b>", "）")) and not ln.startswith(("<b>🟢", "<b>🔴")):
             flush()
@@ -328,7 +350,7 @@ def main():
     os.makedirs(os.path.join(OUT_DIR, "早报"), exist_ok=True)
     base = os.path.join(OUT_DIR, "早报", str(day))
     with open(base + ".json", "w", encoding="utf-8") as f:
-        json.dump(dict(date=str(day), telegram_html=text), f, ensure_ascii=False, indent=1)
+        json.dump(dict(date=str(day), telegram_html=text, buttons=BUTTONS), f, ensure_ascii=False, indent=1)
     with open(base + ".html", "w", encoding="utf-8") as f:
         f.write("<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
                 "</head><body style=\"margin:0;background:#f4f5f7;font-family:Arial,'Microsoft YaHei',sans-serif;color:#222;\">"
@@ -343,7 +365,7 @@ def main():
     rows = (bc.check_quotes(data["tv_all"], day) + bc.check_movers(data["movers"], day)
             + bc.check_bls(data["past"], data["stories"]) + bc.check_earnings(data["earnings"], day))
     with open(base + ".json", "w", encoding="utf-8") as f:
-        json.dump(dict(date=str(day), telegram_html=text, crosscheck=rows), f, ensure_ascii=False, indent=1, default=str)
+        json.dump(dict(date=str(day), telegram_html=text, buttons=BUTTONS, crosscheck=rows), f, ensure_ascii=False, indent=1, default=str)
     checks = [bc.summary(rows), dict(name="早报行情（TradingView vs Yahoo）", ok=len(diffs) == 3 and not bad, critical=False,
                    detail=(f"SPY {spy['chg']:+.2f}%；" if spy else "") + (f"{len(diffs) - len(bad)}/{len(diffs)} 一致" if diffs else "Yahoo 取不到这一天")
                    + (f"，不一致：{'、'.join(bad)}" if bad else "")),

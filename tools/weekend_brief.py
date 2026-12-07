@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import card, tv_scan, yahoo_chart
 import news_digest as nd
 import morning_brief as mb
+import tg_style as tg
 
 argv = sys.argv[1:]
 FORCE = "--force" in argv
@@ -119,6 +120,9 @@ def next_week_events(et):
     return nxt, evs, ers
 
 
+BUTTONS = []      # Telegram 信息下面的按钮（build() 填）
+
+
 def build(et):
     stories, win = latest_weekend_news()
     macro, comp = pick_news(stories)
@@ -127,53 +131,48 @@ def build(et):
     wk = last_week(friday)
     nxt, evs, ers = next_week_events(et)
     sdate, st = mb.state()
-    L = [f"<b>🗓 周末版 · 影响周一（{nxt:%m-%d}）开市</b>", ""]
+    li = {"🟢": ("绿灯，每笔风险 0.5%", "green"), "🟡": ("黄灯，每笔风险 0.35%", "yellow"), "🔴": ("红灯，每笔风险 0.25%", "red")}.get(st[:1], ("", None))
+    L = [f"<b>🗓 周末版 · 影响周一（{nxt:%m-%d}）开市</b>",
+         f"🚦 大盘 <b>{e(st)}</b>" + (f" · {li[0]}" if li[0] else "") + f" <i>（{sdate}）</i>"]
 
     es = next((x for x in fut if x["t"] == "CME_MINI:ES1!"), None)
     nq = next((x for x in fut if x["t"] == "CME_MINI:NQ1!"), None)
     if es and es["opened"] and es["q"]:
         lead = es["q"]["chg"] if not (nq and nq["q"]) or abs(es["q"]["chg"]) >= abs(nq["q"]["chg"]) else nq["q"]["chg"]
         tone = "📈 期货开盘偏强" if lead >= 0.5 else "📉 期货开盘偏弱" if lead <= -0.5 else "➖ 期货开盘平稳"
-        L.append(f"<b>{tone}（周日晚，对比周五结算）</b>")
+        head = f"{tone}（周日晚，对比周五结算）"
     else:
-        L.append("<b>⏳ 期货还没开盘（美东周日 18:00 开盘），下面是周五的涨跌</b>")
-    L.append(" · ".join(f"{x['name']} {x['q']['chg']:+.2f}%" for x in fut if x["q"]))
+        head = "⏳ 期货还没开盘（美东周日 18:00 开盘），下面是周五的涨跌"
+    L += tg.section(head, ["　".join(f"{x['name']} <b>{x['q']['chg']:+.2f}%</b>" for x in fut if x["q"])])
 
-    L += ["", "<b>📰 周末重要新闻（周五收盘后）</b>"]
-    for s in macro:
-        L.append(f"• <a href=\"{html.escape(s['link'])}\">{e(s['title'])}</a>" + (f"（{s['n_sources']} 家媒体）" if s.get("n_sources", 1) >= 2 else ""))
-    if not macro:
-        L.append("• 周末没有重要的大市新闻")
+    news_l = [tg.news(s["link"], s["title"], s.get("n_sources", 1)) for s in macro] or ["• 周末没有重要的大市新闻"]
+    L += tg.section("📰 周末重要新闻（周五收盘后）", tg.fold(news_l, 4, "其他新闻"))
     if comp:
-        L += ["", "<b>🏢 公司消息</b>"]
-        for s in comp:
-            L.append(f"• <a href=\"{html.escape(s['link'])}\">{e(s['title'])}</a>" + (f"（{s['n_sources']} 家媒体）" if s.get("n_sources", 1) >= 2 else ""))
+        L += tg.section("🏢 公司消息", tg.fold([tg.news(s["link"], s["title"], s.get("n_sources", 1)) for s in comp], 3, "其他新闻"))
 
-    L += ["", "<b>📊 上周</b>"]
-    L.append(" · ".join(f"{mb.tv_link(x['sym'], x['ex'], x['name'])} {x['chg']:+.1f}%" for x in wk if x["chg"] is not None))
+    L += tg.section("📊 上周（周五对周五）", ["　".join(f"{mb.tv_link(x['sym'], x['ex'], x['name'])} <b>{x['chg']:+.1f}%</b>" for x in wk if x["chg"] is not None)])
 
-    L += ["", f"<b>👀 下周（{nxt:%m-%d} 起）要看</b>"]
+    look = []
     by_day = {}
     for x in evs:
         t = x["when"]
         by_day.setdefault(nd.to_et(t).date(), []).append(
-            f"{nd.to_et(t):%H:%M} 美东（马来西亚 {t.astimezone(mb.MY_TZ):%H:%M}）{e(nd.CAL_ZH.get(x['title'], x['title']))}"
-            f"（预期 {e(x.get('forecast') or '—')}，前值 {e(x.get('previous') or '—')}）")
+            f"<b>{nd.to_et(t):%H:%M}</b>（马来西亚 {'周' + WEEKDAY[t.astimezone(mb.MY_TZ).weekday()] + ' ' if t.astimezone(mb.MY_TZ).date() != nd.to_et(t).date() else ''}{t.astimezone(mb.MY_TZ):%H:%M}）{e(nd.CAL_ZH.get(x['title'], x['title']))}"
+            + (f" · 预期 {e(x.get('forecast'))}" if x.get("forecast") else ""))
     for d_, sym, ex in ers:
         by_day.setdefault(dt.date.fromisoformat(d_), [])
     for d_ in sorted(by_day):
-        items = by_day[d_]
         day_ers = [mb.tv_link(sym, ex) for dd, sym, ex in ers if dt.date.fromisoformat(dd) == d_]
-        L.append(f"<b>周{WEEKDAY[d_.weekday()]} {d_:%m-%d}</b>")
-        L += [f"• {x}" for x in items]
+        look.append(f"📆 <b>周{WEEKDAY[d_.weekday()]} {d_:%m-%d}</b>")
+        look += [f"• {x}" for x in by_day[d_]]
         if day_ers:
-            L.append("• 业绩：" + "、".join(day_ers))
+            look.append("• 业绩：" + "、".join(day_ers))
     if not by_day:
-        L.append("• 下周没有高影响力数据或大公司业绩（或日历还没取到）")
-
-    li = {"🟢": "绿灯 0.5%", "🟡": "黄灯 0.35%", "🔴": "红灯 0.25%"}.get(st[:1], "")
-    L += ["", f"<b>🚦 大盘状态：{e(st)}</b>（{sdate}）" + (f" → {li}" if li else ""),
-          f"<a href=\"{mb.SITE}\">打开每日报告 →</a>", "<i>仅供学习，不构成投资建议</i>"]
+        look.append("• 下周没有高影响力数据或大公司业绩（或日历还没取到）")
+    L += tg.section(f"👀 下周（{nxt:%m-%d} 起）要看（美东日期和时间）", look)
+    L += ["", tg.FOOT]
+    BUTTONS.clear()
+    BUTTONS.extend(tg.buttons(li[1]))
 
     # 交叉核对：期货 TradingView vs Yahoo（同一合约前一天结算是否一致）、上周涨跌 TradingView vs Yahoo
     chk = []
@@ -206,7 +205,7 @@ def main():
     os.makedirs(os.path.join(OUT_DIR, "早报"), exist_ok=True)
     day = et.date()
     base = os.path.join(OUT_DIR, "早报", f"周末_{day}")
-    json.dump(dict(date=str(day), next_monday=str(nxt), telegram_html=text, crosscheck=chk), open(base + ".json", "w", encoding="utf-8"),
+    json.dump(dict(date=str(day), next_monday=str(nxt), telegram_html=text, buttons=BUTTONS, crosscheck=chk), open(base + ".json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     page = mb.web_html(text).replace("昨晚美股发生什么、为什么、谁在带动、今晚要看什么", "周末新闻、周日晚期货、上周回顾、下周要看什么")
     with open(base + ".html", "w", encoding="utf-8") as f:

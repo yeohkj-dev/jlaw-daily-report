@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import tv_scan, yahoo_chart
 import news_digest as nd
 from telegram_send import split
+import tg_style as tg
 
 argv = sys.argv[1:]
 DRY = "--dry-run" in argv
@@ -158,32 +159,36 @@ def main():
         tvp = {r["d"][0]: r["d"][1] for r in rows}
     except Exception:
         pass
-    L = [f"<b>🔔 盘中买点提醒 · 美东 {now_et:%m-%d %H:%M}</b>", ""]
+    # 大盘灯号（J Law 大盘体温计，网站「最终灯号」也会看量化，较严）：红灯时提醒只观察
+    try:
+        st = open(os.path.join(OUT_DIR, "大盘报告", "大盘历史.csv"), encoding="utf-8-sig").read().strip().splitlines()[-1].split(",")[1]
+    except (OSError, IndexError):
+        st = ""
+    light = {"🔴": ("red", "红灯：只观察，先不买"), "🟡": ("yellow", "黄灯：少买、半仓"), "🟢": ("green", "绿灯：可以照规则买")}.get(st[:1], (None, ""))
+    L = [f"<b>🔔 盘中买点 · 美东 {now_et:%m-%d %H:%M}</b>（马来西亚 {now_et.replace(tzinfo=nd.et_offset(now_et)).astimezone(dt.timezone(dt.timedelta(hours=8))):%H:%M}）",
+         f"🚦 大盘 <b>{html.escape(st)}</b> · {light[1]}" if st else ""]
     for p, b in hits:
         px = b["c"]
         stop = px * (1 - p["stop_pct"])
         url = TV + urllib.parse.quote(f"{p['ex']}:{p['sym']}" if p["ex"] else p["sym"], safe=":")
-        name = ("放量突破 50 日高" if p["kind"] == "BRK" else f"即将突破名单 · 正在放量突破（RS {p.get('rs') or '—'}）" if p["kind"] == "PRE"
-                else f"A0（META + RS {p.get('rs') or '≥90'}）")
-        if p["kind"] == "PRE":
-            t = tvp.get(p["sym"])
-            chk = "" if not t else (f"（TradingView 现价 {t:.2f}）" if abs(t / px - 1) <= 0.015 else f"⚠ TradingView 现价 {t:.2f}，已经离提醒价超过 1.5%，请先看图")
-            back = "；⚠ 现价已跌回突破价下面" if t and t < p["level"] else ""
-            L.append(f"🚀 <a href=\"{html.escape(url)}\"><b>{html.escape(p['sym'])}</b></a> {name}")
-            L.append(f"  买点 <b>{px:.2f}</b>：{html.escape(b['why'])}{chk}{back}")
-            L.append(f"  止损：收盘跌破 <b>{stop:.2f}</b>（−{p['stop_pct'] * 100:.0f}%）就第二天开盘卖；否则拿 60 个交易日。"
-                     f"回测里约 36% 的提醒当天收盘会跌回突破价下，照规则卖就好。名单日 {p['sig'][5:]}")
-            L.append("")
-            continue
+        sym = f"<a href=\"{html.escape(url)}\"><b>{html.escape(p['sym'])}</b></a>"
         t = tvp.get(p["sym"])
-        chk = "" if not t else (f"（TradingView 现价 {t:.2f}）" if abs(t / px - 1) <= 0.01 else f"⚠ TradingView 现价 {t:.2f}，和 2 小时收盘差超过 1%，请先看图")
-        L.append(f"🟢 <a href=\"{html.escape(url)}\"><b>{html.escape(p['sym'])}</b></a> {name}")
-        L.append(f"  2 小时买点 <b>{px:.2f}</b>：{html.escape(b['why'])}（{b['start']:%H:%M}–{b['end']:%H:%M} 美东）{chk}")
-        L.append(f"  止损：收盘跌破 <b>{stop:.2f}</b>（−{p['stop_pct'] * 100:.0f}%）就第二天开盘卖"
-                 + (f"；预挂 {px * (1 - p['hard_pct']):.2f}（−{p['hard_pct'] * 100:.0f}%）保护单" if p.get("hard_pct") else "")
-                 + f"；否则拿 60 个交易日。信号日 {p['sig'][5:]}")
-        L.append("")
-    L += ["<i>日线信号 + 盘中买点（规则计算）。最终灯号是红灯时只观察、不买。仅供学习，不构成投资建议。</i>"]
+        if p["kind"] == "PRE":
+            chk = "" if not t else (f" · TradingView 现价 {t:.2f}" if abs(t / px - 1) <= 0.015 else f"\n⚠ TradingView 现价 {t:.2f}，已经离提醒价超过 1.5%，请先看图")
+            back = "\n⚠ 现价已跌回突破价下面" if t and t < p["level"] else ""
+            L += tg.section(f"🚀 {html.escape(p['sym'])} · 正在放量突破（即将突破名单，RS {p.get('rs') or '—'}）", [
+                f"{sym} 买点 <b>{px:.2f}</b>　收盘跌破 <b>{stop:.2f}</b>（−{p['stop_pct'] * 100:.0f}%）就卖{chk}{back}",
+                f"<i>{html.escape(b['why'])}</i>",
+                f"<i>否则拿 60 个交易日 · 约 36% 的提醒当天收盘会跌回突破价下，照规则卖就好 · 名单日 {p['sig'][5:]}</i>"])
+            continue
+        name = "放量突破 50 日高" if p["kind"] == "BRK" else f"A0 · META + RS {p.get('rs') or '≥90'}"
+        chk = "" if not t else (f" · TradingView 现价 {t:.2f}" if abs(t / px - 1) <= 0.01 else f"\n⚠ TradingView 现价 {t:.2f}，和 2 小时收盘差超过 1%，请先看图")
+        hard = f"　预挂保护单 <b>{px * (1 - p['hard_pct']):.2f}</b>（−{p['hard_pct'] * 100:.0f}%）" if p.get("hard_pct") else ""
+        L += tg.section(f"🟢 {html.escape(p['sym'])} · {name}", [
+            f"{sym} 2 小时买点 <b>{px:.2f}</b>　收盘跌破 <b>{stop:.2f}</b>（−{p['stop_pct'] * 100:.0f}%）就卖{hard}{chk}",
+            f"<i>{html.escape(b['why'])}（{b['start']:%H:%M}–{b['end']:%H:%M} 美东）</i>",
+            f"<i>否则拿 60 个交易日 · 信号日 {p['sig'][5:]}</i>"])
+    L += ["", tg.FOOT]
     text = "\n".join(L)
     if DRY:
         print(text)
@@ -192,8 +197,12 @@ def main():
     if not token or not chat:
         print("没有设置 TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID，跳过发送")
         return 0
-    for part in split(text):
-        data = urllib.parse.urlencode({"chat_id": chat, "text": part, "parse_mode": "HTML", "disable_web_page_preview": "true"}).encode()
+    parts = split(text)
+    for i, part in enumerate(parts):
+        msg = {"chat_id": chat, "text": part, "parse_mode": "HTML", "disable_web_page_preview": "true"}
+        if i == len(parts) - 1:                                   # 最后一则下面加按钮（每日报告、仓位计算）
+            msg["reply_markup"] = json.dumps({"inline_keyboard": tg.buttons(light[0])}, ensure_ascii=False)
+        data = urllib.parse.urlencode(msg).encode()
         try:
             r = json.load(urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data=data, timeout=30))
         except Exception as ex:

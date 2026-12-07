@@ -18,6 +18,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import tv_scan, yahoo_chart
 import news_digest as nd
+import tg_style as tg
 
 argv = sys.argv[1:]
 FORCE = "--force" in argv
@@ -118,6 +119,9 @@ def pmtxt(x):
     return f"{'🟢' if x > 0 else '🔴' if x < 0 else '⚪'} {x:+.1f}%"
 
 
+BUTTONS = []      # Telegram 信息下面的按钮（build() 填）
+
+
 def build(et):
     today = et.date()
     fut = {s: quote(s) for s, _ in FUTURES}
@@ -127,8 +131,12 @@ def build(et):
     if nq.get("chg") is not None and abs(nq["chg"]) > abs(lead):
         lead = nq["chg"]
     tone = ("📈 期货偏强，预计高开" if lead >= 0.5 else "📉 期货偏弱，预计低开" if lead <= -0.5 else "➖ 期货平稳，预计平开")
-    L = [f"<b>⏰ 盘前提醒 · {today:%m-%d}（周{WEEKDAY[today.weekday()]}）美东 {et:%H:%M}</b>", "", f"<b>{tone}</b>"]
-    L.append(" · ".join(f"{n} {fut[s]['chg']:+.2f}%" for s, n in FUTURES if fut.get(s) and fut[s]["chg"] is not None))
+    mdate, st = market_state()
+    li = LIGHT.get(st[:1])
+    L = [f"<b>⏰ 盘前提醒 · {today:%m-%d}（周{WEEKDAY[today.weekday()]}）美东 {et:%H:%M}</b>",
+         f"🚦 大盘 <b>{e(st)}</b>" + (f" · {li[0]}，每笔风险 {li[1]}" if li else "") + f" <i>（{mdate}）</i>",
+         "", tg.SEP, f"<b>{tone}</b>"]
+    L.append("　".join(f"{n} <b>{fut[s]['chg']:+.2f}%</b>" for s, n in FUTURES if fut.get(s) and fut[s]["chg"] is not None))
     # 交叉核对：Yahoo 的期货价格和 TradingView 比（两边差 >0.3% 就在信息里提醒，不硬算方向）
     try:
         import urllib.request
@@ -148,7 +156,7 @@ def build(et):
         if not q or q["chg"] is None:
             continue
         parts.append(f"{n} {q['price']:.2f}%（{(q['price'] - q['prev']) * 100:+.0f} 基点）" if s == "^TNX" else f"{n} {q['chg']:+.1f}%")
-    L.append(" · ".join(parts))
+    L.append("<i>" + " · ".join(parts) + "</i>")
 
     rows, sdate = jlaw_ready()
     leaders, ldate = luk_leaders()
@@ -161,20 +169,19 @@ def build(et):
         except Exception:
             pass
 
-    L += ["", f"<b>🎯 J Law 就绪名单（{sdate or '—'} 收盘选出）</b>"]
+    ready = []
     if rows:
-        for r in rows[:10]:
+        for r in rows[:15]:
             s, kind = r["代码"], r["就绪"]
             q = pm.get(s, {})
             if kind == "VCP":
                 pv = float(r["VCP突破点"] or 0)
                 px = q.get("pm_px") or q.get("close")
                 tag = (" ⚠ 盘前已高于突破点 5%，不追" if px and pv and px > pv * 1.05 else " 盘前已过突破点" if px and pv and px >= pv else "")
-                L.append(f"• {link(s, q.get('ex'))} VCP 突破点 {pv:.2f}，止损 {r['VCP止损']} · {pmtxt(q.get('pm'))}{tag}")
+                ready.append(f"• {link(s, q.get('ex'))} <i>VCP</i> 突破点 {pv:.2f} · 止损 {r['VCP止损']} · {pmtxt(q.get('pm'))}{tag}")
             else:
-                L.append(f"• {link(s, q.get('ex'))} META 回调，止损 {r['META止损']}（{r['META止损%']}%） · {pmtxt(q.get('pm'))}")
-    else:
-        L.append("• 没有就绪的股票")
+                ready.append(f"• {link(s, q.get('ex'))} <i>META</i> 止损 {r['META止损']}（-{r['META止损%']}%） · {pmtxt(q.get('pm'))}")
+    L += tg.section(f"🎯 J Law 就绪名单（{(sdate or '—')[5:]} 收盘选出，{len(rows)} 只" + (f"，列前 15 只" if len(rows) > 15 else "") + "）", tg.fold(ready, 5) or ["• 没有就绪的股票"])
 
     # 等 2 小时买点（多时间框架：日线信号后 5 天内，盘中会再发「盘中买点提醒」）
     try:
@@ -188,19 +195,21 @@ def build(et):
             pq = premarket([f"{p['ex']}:{p['sym']}" if p["ex"] else p["sym"] for p in pre])
         except Exception:
             pq = {}
-        L += ["", "<b>🎯 即将突破 · 等放量（穿过突破价 + 成交量 2 倍速度，盘中会提醒）</b>"]
-        L.append(" · ".join(f"{link(p['sym'], p['ex'])} 突破价 {p['level']:.2f}" + (f"（盘前 {pq[p['sym']]['pm']:+.1f}%）" if pq.get(p["sym"], {}).get("pm") is not None else "")
-                            for p in sorted(pre, key=lambda x: -(x.get("rs") or 0))[:12]))
+        pre_l = [f"• {link(p['sym'], p['ex'])} 突破价 <b>{p['level']:.2f}</b> · {pmtxt(pq.get(p['sym'], {}).get('pm'))}"
+                 for p in sorted(pre, key=lambda x: -(x.get("rs") or 0))[:12]]
+        L += tg.section("🚀 即将突破 · 等放量", ["<i>穿过突破价、成交量跑在 2 倍速度时盘中会提醒</i>"] + tg.fold(pre_l, 5))
     if pend:
         pp = premarket([f"{p['ex']}:{p['sym']}" if p["ex"] else p["sym"] for p in pend])
-        L += ["", "<b>⏳ 今天等 2 小时买点（盘中触发会另外提醒）</b>"]
-        for p in pend:
-            rule = ("第一根 2 小时K线（09:30–11:30）高点被收盘突破" if p["kind"] == "BRK" else "2 小时收盘重新站上 2 小时 20 EMA")
-            name = "放量突破" if p["kind"] == "BRK" else "A0"
-            L.append(f"• {link(p['sym'], p['ex'])} {name}（信号 {p['sig'][5:]}）：{rule} · {pmtxt(pp.get(p['sym'], {}).get('pm'))}")
+        grp = []
+        for kind, name, rule in (("A0", "A0 · META + RS ≥ 90", "2 小时收盘重新站上 2 小时 20 EMA"),
+                                 ("BRK", "放量突破 50 日高", "第一根 2 小时K线（09:30–11:30）高点被收盘突破")):
+            xs = [p for p in pend if p["kind"] == kind]
+            if xs:
+                grp += [f"<b>{name}</b>（{len(xs)} 只）<i>— 等 {rule}</i>",
+                        "　" + " · ".join(f"{link(p['sym'], p['ex'])} {pmtxt(pp.get(p['sym'], {}).get('pm'))}" for p in xs)]
+        L += tg.section("⏳ 今天等 2 小时买点（盘中触发会另外提醒）", grp)
 
-    L += ["", f"<b>🏆 Luk Leaders 前 10（{ldate or '—'}）</b>"]
-    L.append(" · ".join(f"{link(s, pm.get(s, {}).get('ex'))} {pm[s]['pm']:+.1f}%" if pm.get(s, {}).get("pm") is not None
+    luk_lead = (" · ".join(f"{link(s, pm.get(s, {}).get('ex'))} {pm[s]['pm']:+.1f}%" if pm.get(s, {}).get("pm") is not None
                         else f"{link(s, pm.get(s, {}).get('ex'))} —"
                         for s in leaders) or "没有数据")
 
@@ -208,27 +217,27 @@ def build(et):
         gaps = luk_gappers()
     except Exception:
         gaps = []
-    L += ["", "<b>🚀 Luk 盘前跳空股（实时，盘前涨 ≥3%）</b>"]
-    L.append(" · ".join(f"{link(g['name'], g['ex'])} {g['premarket_change']:+.1f}%" for g in gaps) or "目前没有")
+    luk_gap = " · ".join(f"{link(g['name'], g['ex'])} {g['premarket_change']:+.1f}%" for g in gaps) or "目前没有"
+    L += tg.section(f"🏆 Luk 名单（点开看）", tg.box([f"<b>Leaders 前 10</b>（{(ldate or '—')[5:]}）", luk_lead, "",
+                                                    "<b>盘前跳空 ≥3%</b>（实时）", luk_gap]))
 
     evs, ers = today_events(today), today_earnings(today)
-    L += ["", "<b>📅 今天</b>"]
+    today_l = []
     for x in evs:
         t = nd.to_et(dt.datetime.fromisoformat(x["when"]))
         done = "已公布" if t <= et else "待公布"
-        L.append(f"• {t:%H:%M} {e(nd.CAL_ZH.get(x['title'], x['title']))}（预期 {e(x.get('forecast') or '—')}）{done}")
+        today_l.append(f"• {t:%H:%M} {e(nd.CAL_ZH.get(x['title'], x['title']))} · 预期 {e(x.get('forecast') or '—')} · {done}")
     if ers:
         pe = premarket([f"{ex}:{s}" if ex else s for s, ex in ers])
-        L.append("• 业绩：" + "、".join(f"{link(s, ex)} {pe[s]['pm']:+.1f}%" if pe.get(s, {}).get("pm") is not None else link(s, ex)
+        today_l.append("• 业绩：" + "、".join(f"{link(s, ex)} {pe[s]['pm']:+.1f}%" if pe.get(s, {}).get("pm") is not None else link(s, ex)
                                         for s, ex in ers[:10]))
     if not evs and not ers:
-        L.append("• 没有高影响力数据或大公司业绩")
+        today_l.append("• 没有高影响力数据或大公司业绩")
+    L += tg.section("📅 今天（美东时间）", today_l)
 
-    mdate, st = market_state()
-    li = LIGHT.get(st[:1])
-    L += ["", f"<b>🚦 大盘：{e(st)}</b>（{mdate}）" + (f" → {li[0]}，每笔风险 {li[1]}" if li else ""),
-          f"<a href=\"{SITE}\">每日报告</a> · <a href=\"{RISK}?light={li[2] if li else ''}\">仓位计算</a>",
-          "<i>仅供学习，不构成投资建议</i>"]
+    L += ["", tg.FOOT]
+    BUTTONS.clear()
+    BUTTONS.extend(tg.buttons(li[2] if li else None))
     return "\n".join(L), today
 
 
@@ -243,7 +252,7 @@ def main():
     text, today = build(et)
     os.makedirs(os.path.join(OUT_DIR, "早报"), exist_ok=True)
     with open(os.path.join(OUT_DIR, "早报", f"盘前_{today}.json"), "w", encoding="utf-8") as f:
-        json.dump(dict(date=str(today), telegram_html=text, checks=CHECKS), f, ensure_ascii=False, indent=1)
+        json.dump(dict(date=str(today), telegram_html=text, buttons=BUTTONS, checks=CHECKS), f, ensure_ascii=False, indent=1)
     print(text)
 
 
