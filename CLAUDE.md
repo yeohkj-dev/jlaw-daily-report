@@ -77,6 +77,12 @@
 - 周末版不重跑大盘、选股、Luk、早报，改用网站上一份（`published_panel()` 从 `docs/index.html` 取出分页）。
 - **GitHub 会停用 60 天没有活动的公开仓库排程**。机器人每天都会提交，所以正常不会发生；如果 Actions 页面出现「This scheduled workflow is disabled」，点 **Enable workflow** 即可。
 - 手动运行：Actions → 选工作流 → **Run workflow**。
+- **没有自动更新时（手动补跑，给用户的步骤）**：完整图文版在用户电脑 `D:\AI\Claude AI\GitHub手动更新步骤.html`（4 个网站都有）。重点：
+  1. 每日报告：Actions → 每日报告 → Run workflow →「谁启动的」**留空**（写 timer 会被当成排程，10 小时内更新过就跳过）→ 绿色 Run workflow。约 30–60 分钟（先等 Yahoo 日线，最长约 2 小时）；变绿后 1–2 分钟网站更新。早报同一天只发一次。只在美股收盘后到下次开市前跑（马来西亚约 06:00–22:00），盘中跑会用到未收盘数据。
+  2. 红色 ✗：网站保留上一份；隔 30 分钟再按 Run workflow，**不要按旧运行的 Re-run**（用旧版程序）。
+  3. 盘前提醒：同样 Run workflow、留空；手动会**强制再发**一次。盘中买点提醒不用手动跑。
+  4. 「接力定时器」应一直有一个在跑，没有就按它的 Run workflow。
+  5. 手机 GitHub App 没有 Run workflow 按钮：用手机浏览器开 github.com（找不到按钮就切「桌面版网站」）。
 
 - **量化系统**在 daily.yml 里先于报告运行（`continue-on-error`，失败时分页沿用网站上一份，页头数据核对显示「量化」的提醒，不会阻止报告发布）。个股数据约 2,250 只 × 5 年存在 `量化/data/`（不进仓库），靠 `actions/cache` 在每天之间保存；缓存不见了（7 天没用或被清）会整份重下，约多 5–10 分钟。
 
