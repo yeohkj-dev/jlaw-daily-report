@@ -14,5 +14,37 @@
   "shares": 0,
   "cost": 0,
   "skip": "🔴 红灯：只观察，不买"
+ },
+ {
+  "sym": "BIIB",
+  "ex": "NASDAQ",
+  "kind": "BRK",
+  "sig": "2026-12-03",
+  "date": "2026-12-08",
+  "time": "13:30",
+  "price": 305.31,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "light": "现金",
+  "why": "第一根 2 小时K线高点 301.24 被收盘突破",
+  "shares": 0,
+  "cost": 0,
+  "skip": "🔴 红灯：只观察，不买"
+ },
+ {
+  "sym": "TENB",
+  "ex": "NASDAQ",
+  "kind": "BRK",
+  "sig": "2026-12-03",
+  "date": "2026-12-08",
+  "time": "13:30",
+  "price": 58.38,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "light": "现金",
+  "why": "第一根 2 小时K线高点 57.94 被收盘突破",
+  "shares": 0,
+  "cost": 0,
+  "skip": "🔴 红灯：只观察，不买"
  }
 ]
