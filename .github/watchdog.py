@@ -1,4 +1,4 @@
-"""看门狗（watchdog）：4 个网站的 GitHub 工作流出错、到时间还没跑、或接力定时器停了，就发 Telegram 提醒。
+"""看门狗（watchdog）：5 个网站的 GitHub 工作流出错、到时间还没跑、或接力定时器停了，就发 Telegram 提醒。
 用户 2026-12-08 要求：GitHub 没自动更新时要知道，而且错误信息要看得懂。
 
 跑在 jlaw-daily-report 的「接力定时器」里（relay.py 每分钟调用 tick()，这里每 5 分钟真正检查一次），
@@ -47,6 +47,9 @@ REPOS = {
     }),
     "yeohkj-dev/public-mutual-dashboard": ("Public Mutual 基金看板", "https://yeohkj-dev.github.io/public-mutual-dashboard/", {
         "update-data.yml": ("基金数据更新", "2–5 分钟", "source 留空。基金价格马来西亚下午才公布。", set()),
+    }),    "yeohkj-dev/luk-screener": ("Luk 选股", "https://yeohkj-dev.github.io/luk-screener/", {
+        "screener.yml": ("Luk 选股（收盘版 + 模拟交易 / 盘前版）", "1–2 分钟",
+                         "mode 选 close（收盘版 + 模拟交易）或 premarket（盘前版），source 留空。", set()),
     }),
 }
 
@@ -59,6 +62,8 @@ DEADLINES = [
     ("yeohkj-dev/daily-stock-brief", "brief.yml", ET, MON_FRI, "16:50", "17:50"),
     ("yeohkj-dev/c9-dashboard", "update.yml", ET, MON_FRI, "16:30", "17:15"),
     ("yeohkj-dev/public-mutual-dashboard", "update-data.yml", MYT, EVERY, "11:30", "21:00"),
+    ("yeohkj-dev/luk-screener", "screener.yml", MYT, TUE_SAT, "09:00", "09:45"),     # 收盘版 + 模拟交易
+    ("yeohkj-dev/luk-screener", "screener.yml", MYT, MON_FRI, "21:00", "21:40"),     # 盘前版
 ]
 
 # 错误 log 里的关键字 → 可能原因 + 怎么做（由上往下，第一个符合的）
@@ -136,6 +141,10 @@ def log_tail(log, step_no, steps, n=10):
             return [], ""
         a = max([h for h in heads if h < errs[-1]] or [0])
         seg = lines[a:errs[-1] + 1]
+    # 截到这一步的 ##[error] 为止：最后一个执行的步骤后面接着是 Post 清理的 log，不能算进来（2026-12-08 修）
+    cut = next((i for i, l in enumerate(seg) if l.startswith("##[error]") or l.startswith("Post job cleanup.")), None)
+    if cut is not None:
+        seg = seg[:cut + 1] if seg[cut].startswith("##[error]") else seg[:cut]
     # 跳过「Run …」开头的命令和环境变量（到 ##[endgroup]）
     if "##[endgroup]" in seg:
         seg = seg[seg.index("##[endgroup]") + 1:]

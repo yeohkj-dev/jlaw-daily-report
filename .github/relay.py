@@ -18,7 +18,7 @@ import time
 import urllib.request
 from zoneinfo import ZoneInfo
 
-try:                     # 看门狗：4 个网站出错 / 没跑 / 接力停了就发 Telegram（只有 jlaw 仓库有，见 .github/watchdog.py）
+try:                     # 看门狗：5 个网站出错 / 没跑 / 接力停了就发 Telegram（只有 jlaw 仓库有，见 .github/watchdog.py）
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import watchdog
 except ImportError:
