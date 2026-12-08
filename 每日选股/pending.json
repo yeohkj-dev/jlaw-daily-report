@@ -11,17 +11,6 @@
   "rs": 90
  },
  {
-  "sym": "ICLR",
-  "ex": "NASDAQ",
-  "kind": "A0",
-  "sig": "2026-12-01",
-  "close": 204.69,
-  "high": 207.4,
-  "stop_pct": 0.08,
-  "hard_pct": 0.12,
-  "rs": 92
- },
- {
   "sym": "ORKA",
   "ex": "NASDAQ",
   "kind": "A0",
@@ -144,19 +133,6 @@
   "hard_pct": null,
   "wup": true,
   "rs": 94
- },
- {
-  "sym": "SN",
-  "ex": "NYSE",
-  "kind": "BRK",
-  "sig": "2026-12-01",
-  "close": 240.42,
-  "high": 240.71,
-  "level": 238.99,
-  "stop_pct": 0.15,
-  "hard_pct": null,
-  "wup": true,
-  "rs": 98
  },
  {
   "sym": "TENB",
