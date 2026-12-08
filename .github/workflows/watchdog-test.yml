@@ -1,0 +1,28 @@
+name: 出错提醒测试
+
+# 手动运行：把最近一次「真的失败过」的运行做成出错提醒发到 Telegram（标「测试」），看提醒长什么样、按钮能不能用。
+# 平常的出错提醒由「接力定时器」里的看门狗（.github/watchdog.py）自动发，不用跑这个。
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 发送示范出错提醒
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python .github/watchdog.py --test

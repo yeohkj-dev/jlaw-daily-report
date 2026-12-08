@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:                   # 改了接力的程序或时间表推上来时，马上起跑（不用登录按按钮）
     branches: [main]
-    paths: [".github/relay.py", ".github/workflows/relay.yml"]
+    paths: [".github/relay.py", ".github/watchdog.py", ".github/workflows/relay.yml"]
 
 permissions:
   actions: write          # 按 Run workflow 用
@@ -34,4 +34,7 @@ jobs:
       - name: 接力（每分钟看时间表，到时间就按 Run workflow）
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 看门狗（.github/watchdog.py）出错提醒用
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python .github/relay.py

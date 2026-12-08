@@ -71,6 +71,7 @@
 | `.github/workflows/premarket.yml`「盘前提醒」 | 周一至五 12:00–14:40 每 20 分钟 | 美国冬令时约晚上 10:00，夏令时约 9:00 | 只在美东 08:50–09:29 之间（开市前约 30 分钟）发 Telegram 盘前提醒，一天只发一次 |
 | `.github/workflows/intraday.yml`「盘中买点提醒」 | 周一至五 13:05–21:35 每 30 分钟 | 晚上 9:30 至早上 5:30 | 读 `每日选股/pending.json`，2 小时K线出现买点就发 Telegram（同一只同一天一次，记录在 `早报/_intraday_sent.json`） |
 | `.github/workflows/telegram-test.yml`「Telegram 测试」 | 只能手动 | — | 把最新早报再发一次，测试 Telegram 设置 |
+| `.github/workflows/watchdog-test.yml`「出错提醒测试」 | 只能手动 | — | 把最近一次真的失败做成出错提醒发 Telegram（标「🧪 测试」） |
 
 - **Secrets**（仓库 Settings → Secrets and variables → Actions）：`TELEGRAM_BOT_TOKEN`、`TELEGRAM_CHAT_ID`。由用户自己填，**不要让用户把 token 贴给你，也不要代填**。
 - 平日版用 `--strict`：数据核对有严重问题时这次运行失败、网站保留上一份，GitHub 会发邮件给用户。
@@ -88,6 +89,8 @@
 
 ### 接力定时器（2026-12-02 加入）
 GitHub 自己的定时触发（cron）2026-11-27 起常晚 5–13 小时、有时完全不触发，但「Run workflow」都是马上跑。所以 `.github/workflows/relay.yml` 一直接力：每一棒跑约 5 小时 40 分，每分钟看 `.github/relay.py` 的 `SCHEDULE`，到时间、而且那个工作流还没跑过，就用内建的 GITHUB_TOKEN 按它的 Run workflow（带 `source=timer`，工作流把它当成排程，不会像手动那样强制发送）；结束前按自己的 Run workflow 交棒。原本的 cron 保留当后备；relay.yml 的 cron（每 4 小时）只在接力断掉时重新起跑。不用外部服务、不用个人 token（用户不要 cron-job.org）。改排程时间要改 `SCHEDULE`（时区写在每一行，美股相关的用美东）。本机看会做什么：`python .github/relay.py --dry-run`。Actions 页面「接力定时器」应该一直有一个在跑；如果没有，按它的 Run workflow 重新起跑。
+
+**出错提醒（看门狗，2026-12-08 用户要求「GitHub 没自动更新时要知道、错误信息要看得懂」）**：`.github/watchdog.py`，由本仓库的接力定时器每分钟调用（每 5 分钟真正查一次），看 **4 个仓库**（这里 + daily-stock-brief + c9-dashboard + public-mutual-dashboard，都是公开仓库，用内建 GITHUB_TOKEN 读）的运行：🚨 红色失败、⚠️ 绿色但「失败也继续」的步骤出错（例如 Telegram 没发出，`等 Yahoo 日线更新` 不算）、⏰ `DEADLINES` 时间到了还没有成功的运行、⛔ 其他仓库的接力定时器连续约 15 分钟没在跑、✅ 恢复。Telegram 文字是规则写好的（`HINTS`：错误关键字 → 可能原因 + 怎么做），附错误最后几行（读 job log，对到出错的那一步；读不到就只给链接）和两个按钮（看完整错误 / 重新跑 = 工作流页面）。同一工作流同一步同一天只提醒一次；记忆只在一棒里（约 5 小时 40 分），换棒后最多重复一次。用 relay.yml 的 TELEGRAM_* secrets。加网站或工作流要改 `REPOS` / `DEADLINES`。本机测试：`python .github/watchdog.py --test [运行 id]`（没有 TELEGRAM_* 就只印出来；没有 GITHUB_TOKEN 读不到 log）。限制：jlaw 自己的接力停了时看门狗也停（relay.yml 的 cron 后备每 4 小时重新起跑）。
 
 ## 3. 用户的规则（一定要遵守）
 

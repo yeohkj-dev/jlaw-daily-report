@@ -18,6 +18,12 @@ import time
 import urllib.request
 from zoneinfo import ZoneInfo
 
+try:                     # 看门狗：4 个网站出错 / 没跑 / 接力停了就发 Telegram（只有 jlaw 仓库有，见 .github/watchdog.py）
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import watchdog
+except ImportError:
+    watchdog = None
+
 REPO = os.environ.get("GITHUB_REPOSITORY", "yeohkj-dev/jlaw-daily-report")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 DRY = "--dry-run" in sys.argv
@@ -78,6 +84,11 @@ def due_slots(now_utc):
 
 
 def tick(now_utc, done):
+    if watchdog:
+        try:
+            watchdog.tick(now_utc)
+        except Exception as e:                               # 看门狗出错不影响接力
+            print("看门狗错误：", type(e).__name__, e, flush=True)
     for wf, slot, lookback in due_slots(now_utc):
         key = (wf, slot)
         if key in done:
