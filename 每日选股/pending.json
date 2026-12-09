@@ -70,19 +70,6 @@
   "rs": 94
  },
  {
-  "sym": "BOX",
-  "ex": "NYSE",
-  "kind": "BRK",
-  "sig": "2026-12-02",
-  "close": 49.54,
-  "high": 50.81,
-  "level": 47.58,
-  "stop_pct": 0.15,
-  "hard_pct": null,
-  "wup": true,
-  "rs": 96
- },
- {
   "sym": "CVLT",
   "ex": "NASDAQ",
   "kind": "BRK",
