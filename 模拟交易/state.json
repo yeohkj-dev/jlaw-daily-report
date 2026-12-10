@@ -2,135 +2,136 @@
  "asof": "2026-12-09",
  "days": 3,
  "finished": false,
- "cash": 2000.0,
- "equity": 2000.0,
- "ret": 0.0,
+ "equity": 2021.52,
+ "ret": 0.01075999999999988,
  "bench_ret": {
-  "SPY": -0.00015173323646644477,
-  "QQQ": 0.010746223075694727
+  "QQQM": 0.010758419221382098,
+  "SPY": -0.00015173323646644477
  },
  "bench_curve": {
+  "QQQM": {
+   "2026-12-07": 1992.2269300946268,
+   "2026-12-08": 2009.200023561008,
+   "2026-12-09": 2021.516838442764
+  },
   "SPY": {
    "2026-12-07": 1989.7360296379975,
    "2026-12-08": 1998.6204232262662,
    "2026-12-09": 1999.696533527067
-  },
-  "QQQ": {
-   "2026-12-07": 1992.021470362738,
-   "2026-12-08": 2009.2463440626007,
-   "2026-12-09": 2021.4924461513895
   }
  },
  "curve": [
   {
    "d": "2026-12-07",
-   "eq": 2000.0,
-   "cash": 2000.0,
+   "eq": 1992.23,
+   "base": 1992.23,
    "n": 0
   },
   {
    "d": "2026-12-08",
-   "eq": 2000.0,
-   "cash": 2000.0,
+   "eq": 2009.2,
+   "base": 2009.2,
    "n": 0
   },
   {
    "d": "2026-12-09",
-   "eq": 2000.0,
-   "cash": 2000.0,
+   "eq": 2021.52,
+   "base": 2021.52,
    "n": 0
   }
  ],
  "closed": [],
  "open": [],
- "skipped": [
+ "base_sh": 7.510185895894724,
+ "base_last": 269.1700134277344,
+ "base_val": 2021.52,
+ "spy_up": false,
+ "next": {
+  "list_date": "2026-12-09",
+  "rows": [
+   "GKOS",
+   "CROX",
+   "BTSG"
+  ],
+  "spy_up": false,
+  "sell": [],
+  "buy": [],
+  "skip": [],
+  "slot": 252.69
+ },
+ "log": [
   {
-   "sym": "U",
-   "ex": "NYSE",
-   "kind": "A0",
-   "sig": "2026-12-03",
-   "date": "2026-12-08",
-   "time": "11:30",
-   "price": 51.12,
-   "stop_pct": 0.08,
-   "hard_pct": 0.12,
-   "light": "现金",
-   "why": "2 小时收盘 51.12 重新站上 20 EMA 50.55",
-   "shares": 0,
-   "cost": 0,
-   "skip": "🔴 红灯：只观察，不买"
+   "d": "2026-12-07",
+   "what": "开盘用 $2,000 买 7.5102 股 QQQM × 266.30"
   },
   {
-   "sym": "BIIB",
-   "ex": "NASDAQ",
-   "kind": "BRK",
-   "sig": "2026-12-03",
-   "date": "2026-12-08",
-   "time": "13:30",
-   "price": 305.31,
-   "stop_pct": 0.15,
-   "hard_pct": null,
-   "light": "现金",
-   "why": "第一根 2 小时K线高点 301.24 被收盘突破",
-   "shares": 0,
-   "cost": 0,
-   "skip": "🔴 红灯：只观察，不买"
+   "d": "2026-12-07",
+   "what": "2026-12-04 名单 3 只（ORKA、U、RVTY），但 SPY 在 200 天线下面 → 不买新的",
+   "syms": [
+    "ORKA",
+    "U",
+    "RVTY"
+   ]
   },
   {
-   "sym": "TENB",
-   "ex": "NASDAQ",
-   "kind": "BRK",
-   "sig": "2026-12-03",
-   "date": "2026-12-08",
-   "time": "13:30",
-   "price": 58.38,
-   "stop_pct": 0.15,
-   "hard_pct": null,
-   "light": "现金",
-   "why": "第一根 2 小时K线高点 57.94 被收盘突破",
-   "shares": 0,
-   "cost": 0,
-   "skip": "🔴 红灯：只观察，不买"
+   "d": "2026-12-08",
+   "what": "2026-12-07 名单 5 只（ORKA、U、RVTY、ZETA、BTSG），但 SPY 在 200 天线下面 → 不买新的",
+   "syms": [
+    "ORKA",
+    "U",
+    "RVTY",
+    "ZETA",
+    "BTSG"
+   ]
   },
   {
-   "sym": "ICLR",
-   "ex": "NASDAQ",
-   "kind": "A0",
-   "sig": "2026-12-01",
-   "date": "2026-12-08",
-   "time": "15:30",
-   "price": 211.3725,
-   "stop_pct": 0.08,
-   "hard_pct": 0.12,
-   "light": "现金",
-   "why": "2 小时收盘 211.37 重新站上 20 EMA 210.24",
-   "shares": 0,
-   "cost": 0,
-   "skip": "🔴 红灯：只观察，不买"
-  },
-  {
-   "sym": "NTSK",
-   "ex": "NASDAQ",
-   "kind": "BRK",
-   "sig": "2026-12-03",
-   "date": "2026-12-08",
-   "time": "16:00",
-   "price": 37.23,
-   "stop_pct": 0.15,
-   "hard_pct": null,
-   "light": "现金",
-   "why": "第一根 2 小时K线高点 37.02 被收盘突破",
-   "shares": 0,
-   "cost": 0,
-   "skip": "🔴 红灯：只观察，不买"
+   "d": "2026-12-09",
+   "what": "2026-12-08 名单 4 只（TGTX、CROX、RVTY、ICLR），但 SPY 在 200 天线下面 → 不买新的",
+   "syms": [
+    "TGTX",
+    "CROX",
+    "RVTY",
+    "ICLR"
+   ]
   }
  ],
+ "exch": {
+  "GKOS": "NYSE",
+  "U": "NYSE",
+  "CROX": "NASDAQ",
+  "QQQM": "NASDAQ",
+  "ZETA": "NYSE",
+  "ICLR": "NASDAQ",
+  "SPY": "AMEX",
+  "ORKA": "NASDAQ",
+  "BTSG": "NASDAQ",
+  "TGTX": "NASDAQ",
+  "RVTY": "NYSE"
+ },
  "checks": [
   {
-   "name": "模拟交易",
+   "name": "名单收盘价",
    "ok": true,
-   "detail": "还没有交易，SPY / QQQ 日线取得",
-   "critical": false
+   "critical": false,
+   "detail": "20 笔名单收盘价和 Yahoo 同一天收盘一致（≤0.3%，确认名单日期对）"
+  },
+  {
+   "name": "SPY 200 天线",
+   "ok": true,
+   "critical": false,
+   "detail": "7 天名单写的和 Yahoo 自己算的一致"
+  },
+  {
+   "name": "QQQM 收盘",
+   "ok": true,
+   "critical": false,
+   "detail": "Yahoo 269.17 vs TradingView 269.17"
+  },
+  {
+   "name": "SPY 收盘",
+   "ok": true,
+   "critical": false,
+   "detail": "Yahoo 724.75 vs TradingView 724.75"
   }
  ]
 }

@@ -188,15 +188,6 @@ def main():
             f"{sym} 2 小时买点 <b>{px:.2f}</b>　收盘跌破 <b>{stop:.2f}</b>（−{p['stop_pct'] * 100:.0f}%）就卖{hard}{chk}",
             f"<i>{html.escape(b['why'])}（{b['start']:%H:%M}–{b['end']:%H:%M} 美东）</i>",
             f"<i>否则拿 60 个交易日 · 信号日 {p['sig'][5:]}</i>"])
-    # $2,000 模拟账户（tools/paper_trade.py，2026-12-07 至 12-31）：照最终灯号买入；--dry-run 时不记录
-    try:
-        import paper_trade
-        pt = paper_trade.buy(OUT_DIR, hits, now_et, save_it=not DRY)
-    except Exception as ex:
-        pt = [f"💼 模拟账户：记录失败（{type(ex).__name__}）"]
-        print("模拟交易失败：", ex)
-    if pt:
-        L += tg.section("💼 $2,000 模拟账户", pt)
     L += ["", tg.FOOT]
     text = "\n".join(L)
     if DRY:

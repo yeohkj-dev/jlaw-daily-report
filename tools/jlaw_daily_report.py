@@ -433,11 +433,6 @@ def main():
                          note(f"每周展望在每个周日晚上（美东）更新，这是 {os.path.basename(f)[:10]} 的版本。") + body_of(f)))
 
     tabs.append(combined_tab())
-    try:                     # 把今天的最终灯号存起来，盘中模拟买入用（模拟交易/light.json）
-        import paper_trade
-        paper_trade.save_light(OUT_DIR, FINAL.get("gate") or {"🟢": "进攻", "🟡": "谨慎", "🔴": "现金"}.get(state[:1]), mkt_date)
-    except Exception as e:
-        print("存最终灯号失败：", e, flush=True)
     pt = res.get("paper")
     if pt:
         tabs.append(("paper", "模拟交易", pt["sub"], body_of(pt["html"])))
