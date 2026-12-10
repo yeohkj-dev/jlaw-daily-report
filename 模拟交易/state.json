@@ -96,17 +96,17 @@
   }
  ],
  "exch": {
-  "GKOS": "NYSE",
-  "U": "NYSE",
   "CROX": "NASDAQ",
-  "QQQM": "NASDAQ",
-  "ZETA": "NYSE",
-  "ICLR": "NASDAQ",
   "SPY": "AMEX",
-  "ORKA": "NASDAQ",
-  "BTSG": "NASDAQ",
   "TGTX": "NASDAQ",
-  "RVTY": "NYSE"
+  "ZETA": "NYSE",
+  "RVTY": "NYSE",
+  "BTSG": "NASDAQ",
+  "GKOS": "NYSE",
+  "ORKA": "NASDAQ",
+  "U": "NYSE",
+  "ICLR": "NASDAQ",
+  "QQQM": "NASDAQ"
  },
  "checks": [
   {
