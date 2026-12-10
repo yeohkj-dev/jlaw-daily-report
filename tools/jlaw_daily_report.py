@@ -34,6 +34,16 @@ REPORT_DIR = os.path.join(OUT_DIR, "每日报告")
 KEEP_DAYS = 30
 
 
+# 手机 App 图标（2026-12-10 用户要求「手机 App 图标」）：iPhone Safari「分享 → 加入主画面」、Android Chrome「安装应用」。
+# 图标和 manifest 是 docs/ 里的固定文件（icon-*.png、apple-touch-icon.png、manifest.webmanifest），用绝对路径，历史报告页也能用。
+# 不用 service worker（不缓存），每次打开都是网站最新一份。
+APP = "/jlaw-daily-report/"
+APP_HEAD = (f'<link rel="manifest" href="{APP}manifest.webmanifest"><link rel="apple-touch-icon" href="{APP}apple-touch-icon.png">'
+            f'<link rel="icon" type="image/png" sizes="192x192" href="{APP}icon-192.png"><meta name="theme-color" content="#111827">'
+            '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">'
+            '<meta name="apple-mobile-web-app-title" content="Daily Update"><meta name="apple-mobile-web-app-status-bar-style" content="black">')
+
+
 def publish(page, today):
     """网站版：index.html 是最新一份，archive/ 存每天一份并附目录页。"""
     arch = os.path.join(PUBLISH, "archive")
@@ -536,6 +546,7 @@ def main():
         us_txt = f"美股 {today:%m-%d}"
     page = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>每日报告 · {us_txt}</title>
+{APP_HEAD}
 <style>
 body{{margin:0;background:#eef1f5;font-family:'Segoe UI',-apple-system,'PingFang SC','Microsoft YaHei',Arial,sans-serif;color:#1f2933;-webkit-font-smoothing:antialiased}}
 .bar{{position:sticky;top:0;z-index:10;background:linear-gradient(135deg,#111827,#1e3a5f);color:#fff;padding:10px 16px 0;box-shadow:0 2px 10px rgba(0,0,0,.18)}}
@@ -582,12 +593,14 @@ font:inherit;font-size:14px;text-align:left;line-height:1.3}}
 .toc a{{flex:0 0 auto;font-size:12px;color:#1e3a5f;background:#fff;border:1px solid #d6dde6;border-radius:99px;padding:4px 10px;text-decoration:none;white-space:nowrap}}
 .toc a:hover{{background:#1e3a5f;color:#fff;text-decoration:none!important}}
 .subwrap{{position:sticky;top:0;z-index:9;background:#eef1f5;padding-bottom:8px;box-shadow:0 6px 8px -8px rgba(0,0,0,.25)}}
+#reload{{display:none;border:0;border-radius:6px;background:rgba(255,255,255,.14);color:#fff;font-size:12px;padding:2px 9px;cursor:pointer}}
+@media (display-mode:standalone){{#reload{{display:inline-block}}}}
 #totop{{position:fixed;right:14px;bottom:16px;z-index:11;display:none;border:0;border-radius:99px;background:#1e3a5f;color:#fff;font-size:13px;padding:8px 12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}}
 @media (max-width:900px){{.fl-s{{display:none}}}}
 @media (max-width:600px){{.fl{{padding:5px 10px}}.fl-t{{font-size:13px}}.panel h3{{scroll-margin-top:230px}}}}
 </style></head><body>
 <div class="bar"><div class="top"><span class="title">每日报告 · {us_txt}{"（周末版）" if weekend else ""}</span>
-{chk_html}{update_html(dt.datetime.now(dt.timezone.utc))}<!--NAV--></div>
+{chk_html}{update_html(dt.datetime.now(dt.timezone.utc))}<!--NAV--><button id="reload" title="重新载入最新报告">↻ 刷新</button></div>
 <div class="top">{final_light(state)}</div>
 <div class="tabs" role="tablist">{btns}</div></div>
 <div class="subwrap" id="subwrap">{subs}</div>
@@ -623,6 +636,9 @@ document.getElementById('ago').textContent='，'+txt;
 if(st&&n>st&&(n-g)>20*3600000&&location.pathname.indexOf("/archive/")<0){{var w=document.createElement('b');w.style.cssText='color:#fff;background:#C62828;padding:1px 6px;border-radius:4px;margin-left:6px;';
 w.textContent='⚠ 已过预定更新时间，可能更新失败';u.appendChild(w);}}}})();
 try{{var s=localStorage.getItem('jlaw-tab2');if(s&&document.getElementById(s))show(s);}}catch(e){{}}
+/* 手机 App（加到主画面）：没有浏览器的刷新键，所以有「↻ 刷新」按钮；离开超过 30 分钟再打开就自动载入最新一份 */
+(function(){{var r=document.getElementById('reload'),t0=Date.now();if(r)r.addEventListener('click',function(){{location.reload();}});
+document.addEventListener('visibilitychange',function(){{if(document.visibilityState==='visible'&&Date.now()-t0>30*60000)location.reload();}});}})();
 </script></body></html>"""
 
     dated = os.path.join(REPORT_DIR, f"{today}.html")

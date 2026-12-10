@@ -62,6 +62,7 @@
 - **每段都写数据日期（2026-11-24 用户要求）**：`stamp()` 在每个分页最上面和每个 h3 标题下面加「📅 数据：… · 取得：…（GMT+8）」（`.asof`）。「数据」= 那一段用的是哪天的数据（美股收盘日、CFTC 持仓日、新闻时间窗、债券报价日…），「取得」= 网站抓数据的时间（`DONE_AT`，每个模块跑完的时间；量化用 summary.json 的修改时间）。每个分页的标签和例外段落在 `main()` 的 `labels`；模块的 JSON 可以带 `asof`（`{标题开头: 标签}` 或字符串）。新增段落或新模块时，要确认标签正确（尤其数据日期和其他段不同的）。沿用上一份的分页原本就有标签，不重盖。
 - **外观**都在 `jlaw_daily_report.py` 的页面 CSS / JS：渐变页头、卡片阴影、表格悬停、`.fold` 样式；每个分页最上面的「本页目录」小按钮由 JS 按 h3 自动生成（≥4 个 h3 才有，`<details>` 里的不算）；右下角「↑ 顶部」按钮。各模块仍是内联样式，页面 CSS 只加不冲突的规则。
 - CBOE 核对只比两边都有的日子（GitHub 运行时 CBOE 常常还没有当天）。
+- **手机 App 图标「Daily Update」（2026-12-10 用户要求）**：网站可以「加到主画面」（iPhone Safari 分享 → 加入主画面；Android Chrome → 安装应用），全屏打开。固定文件在 `docs/`：`manifest.webmanifest`（name / short_name = Daily Update）、`icon-192.png`、`icon-512.png`、`icon-maskable-512.png`、`apple-touch-icon.png`（深蓝渐变 + 三根K线 + 「J Law」）。`jlaw_daily_report.py` 的 `APP_HEAD` 加在页面 `<head>`（绝对路径 `/jlaw-daily-report/`，历史页也能用）。App 模式（`display-mode: standalone`）页头出现「↻ 刷新」按钮；离开超过 30 分钟再打开自动重新载入。**故意不用 service worker**（不缓存，避免看到旧报告）。
 
 ## 2. 自动运行（GitHub Actions）
 
