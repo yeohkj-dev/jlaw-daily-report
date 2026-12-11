@@ -20,6 +20,7 @@ import html
 import json
 import os
 import re
+import csv
 import sys
 import urllib.parse
 
@@ -37,6 +38,18 @@ HOLD = 60               # 拿 60 个交易日
 MIN_ORDER = 20.0
 BASE = "QQQM"           # 闲钱放这里
 TV = "https://www.tradingview.com/chart/?symbol="
+GMT8 = dt.timezone(dt.timedelta(hours=8))
+WK = "一二三四五六日"
+CSV_URL = "https://github.com/yeohkj-dev/jlaw-daily-report/blob/main/" + urllib.parse.quote("模拟交易/orders.csv")
+
+
+def okey(o):
+    return (o["d"], o["t"], o["side"], o["sym"], o["why"])
+
+
+def dlabel(d):
+    d = dt.date.fromisoformat(d) if isinstance(d, str) else d
+    return f"{d:%Y-%m-%d}（周{WK[d.weekday()]}）"
 
 
 def load(p, default):
@@ -66,7 +79,8 @@ def load_cfg(out):
 def paths(out):
     d = os.path.join(out, "模拟交易")
     os.makedirs(d, exist_ok=True)
-    return {k: os.path.join(d, f) for k, f in (("state", "state.json"), ("html", "tab.html"))}
+    return {k: os.path.join(d, f) for k, f in (("state", "state.json"), ("html", "tab.html"),
+                                                ("orders", "orders.json"), ("csv", "orders.csv"))}
 
 
 EXCH = {}
@@ -120,7 +134,12 @@ def simulate(days, lists, bars):
     """逐日模拟。回传 dict(curve, closed, open, base_sh, log, pending_sell)。"""
     base = bars[BASE]
     base_sh = 0.0
-    pos, closed, curve, log = [], [], [], []
+    pos, closed, curve, log, orders = [], [], [], [], []
+
+    def od(d, when, side, sym, sh, px, why, **kw):
+        """订单记录：每一笔买卖（含 QQQM 换钱），按发生顺序。"""
+        orders.append(dict(d=str(d), t=when, side=side, sym=sym, sh=round(sh, 4), px=round(px, 4),
+                           amt=round(sh * px, 2), why=why, **kw))
     sell_next = []                        # 昨天收盘跌破 −8%，今天开盘卖
     prev_eq = CAPITAL
     all_days = sorted(base)
@@ -134,6 +153,7 @@ def simulate(days, lists, bars):
         if i == 0:
             base_sh = CAPITAL / o_base
             log.append(dict(d=str(d), what=f"开盘用 ${CAPITAL:,.0f} 买 {base_sh:.4f} 股 {BASE} × {o_base:.2f}"))
+            od(d, "开盘", "买", BASE, base_sh, o_base, "开始：全部本金买闲钱")
         # 1) 开盘：昨天收盘跌破 −8% 的卖掉；开盘已低于 −12% 的也卖
         keep = []
         for p in pos:
@@ -150,6 +170,8 @@ def simulate(days, lists, bars):
                 base_sh += p["shares"] * b["o"] / o_base
                 closed.append(dict(p, exit_date=str(d), exit=round(b["o"], 4), why_exit=why,
                                    pnl=round(p["shares"] * (b["o"] - p["price"]), 2), ret=b["o"] / p["price"] - 1))
+                od(d, "开盘", "卖", p["sym"], p["shares"], b["o"], why, pnl=closed[-1]["pnl"], ret=round(closed[-1]["ret"], 4), buy=p["date"])
+                od(d, "开盘", "买", BASE, p["shares"] * b["o"] / o_base, o_base, f"卖 {p['sym']} 的钱放回 {BASE}")
             else:
                 keep.append(p)
         pos, sell_next = keep, []
@@ -179,6 +201,8 @@ def simulate(days, lists, bars):
                     continue
                 base_sh -= amt / o_base
                 sh = round(amt / b["o"], 4)
+                od(d, "开盘", "卖", BASE, amt / o_base, o_base, f"出钱买 {sym}")
+                od(d, "开盘", "买", sym, sh, b["o"], f"{L:%m-%d} A0 名单（RS {rs}），SPY 在 200 天线上面")
                 pos.append(dict(sym=sym, rs=rs, sig=str(L), date=str(d), price=round(b["o"], 4), shares=sh,
                                 cost=round(sh * b["o"], 2), held=0))
                 log.append(dict(d=str(d), what=f"买 {sym}（RS {rs}）{sh:g} 股 × {b['o']:.2f} = ${sh * b['o']:,.0f}，"
@@ -196,12 +220,16 @@ def simulate(days, lists, bars):
                 base_sh += p["shares"] * hard / c_base       # 保护单的钱当天收盘买回 QQQM
                 closed.append(dict(p, exit_date=str(d), exit=round(hard, 4), why_exit=f"盘中碰到 −{HARD * 100:.0f}% 保护单",
                                    pnl=round(p["shares"] * (hard - p["price"]), 2), ret=-HARD))
+                od(d, "盘中", "卖", p["sym"], p["shares"], hard, closed[-1]["why_exit"], pnl=closed[-1]["pnl"], ret=-HARD, buy=p["date"])
+                od(d, "收盘", "买", BASE, p["shares"] * hard / c_base, c_base, f"卖 {p['sym']} 的钱放回 {BASE}")
                 continue
             p["last"] = b["c"]
             if p["held"] >= HOLD:
                 base_sh += p["shares"] * b["c"] / c_base
                 closed.append(dict(p, exit_date=str(d), exit=round(b["c"], 4), why_exit=f"拿满 {HOLD} 个交易日，收盘卖",
                                    pnl=round(p["shares"] * (b["c"] - p["price"]), 2), ret=b["c"] / p["price"] - 1))
+                od(d, "收盘", "卖", p["sym"], p["shares"], b["c"], closed[-1]["why_exit"], pnl=closed[-1]["pnl"], ret=round(closed[-1]["ret"], 4), buy=p["date"])
+                od(d, "收盘", "买", BASE, p["shares"] * b["c"] / c_base, c_base, f"卖 {p['sym']} 的钱放回 {BASE}")
                 continue
             if b["c"] <= p["price"] * (1 - STOP):
                 sell_next.append(p["sym"])
@@ -210,7 +238,7 @@ def simulate(days, lists, bars):
         eq = base_sh * c_base + sum(p["shares"] * p.get("last", p["price"]) for p in pos)
         curve.append(dict(d=str(d), eq=round(eq, 2), base=round(base_sh * c_base, 2), n=len(pos)))
         prev_eq = eq
-    return dict(curve=curve, closed=closed, open=pos, base_sh=base_sh, log=log, sell_next=sell_next)
+    return dict(curve=curve, closed=closed, open=pos, base_sh=base_sh, log=log, sell_next=sell_next, orders=orders)
 
 
 # ---------------- 网页 ----------------
@@ -252,6 +280,12 @@ CSS = """<style>
 .pt-up{color:#15803d;font-weight:600}.pt-dn{color:#b91c1c;font-weight:600}
 .pt-next{background:#fff7e6;border-left:4px solid #f59e0b;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:14px;line-height:1.6}
 .pt-log{font-size:13px;line-height:1.7;margin:0;padding-left:18px}
+.pt-date{display:flex;flex-wrap:wrap;gap:6px 16px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13.5px}
+.pt-date b{color:#1e3a8a}
+.pt-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;margin-bottom:8px}
+.pt-ctl select{font-size:13px;padding:3px 6px;border-radius:6px;border:1px solid #d1d5db}
+.pt-t tr.pt-day td{background:#f8fafc;font-weight:600;color:#374151;text-align:left}
+.pt-t tr.pt-b td{color:#6b7280}.pt-buy{color:#1d4ed8;font-weight:600}.pt-sell{color:#c2410c;font-weight:600}
 </style>"""
 
 
@@ -308,6 +342,46 @@ def next_text(st, tg=False):
     return L
 
 
+def order_table(st):
+    """🧾 订单记录：全部买卖，最新的日子在上面；可按月份看、可隐藏 QQQM 换钱。"""
+    od = st.get("orders") or []
+    if not od:
+        return '<h3>🧾 订单记录</h3><div class="pt-card pt-mut">还没有订单。</div>'
+    days = {}
+    for o in od:
+        days.setdefault(o["d"], []).append(o)
+    months = sorted({d[:7] for d in days}, reverse=True)
+    n_stk = sum(1 for o in od if o["sym"] != BASE)
+    rows = ""
+    for d in sorted(days, reverse=True):
+        lst = days[d]
+        only_base = all(o["sym"] == BASE for o in lst)
+        rows += f'<tr class="pt-day" data-m="{d[:7]}" data-b="{int(only_base)}"><td colspan="8">{dlabel(d)} · {len(lst)} 笔</td></tr>'
+        for o in lst:
+            b = o["sym"] == BASE
+            res = ""
+            if "pnl" in o:
+                res = f'<span class="{cls(o["pnl"])}">{o["ret"] * 100:+.1f}% · {money(o["pnl"])}</span>（{o["buy"][5:]} 买）'
+            rows += (f'<tr class="{"pt-b" if b else ""}" data-m="{d[:7]}" data-b="{int(b)}"><td>{o["t"]}</td>'
+                     f'<td class="{"pt-buy" if o["side"] == "买" else "pt-sell"}">{o["side"]}</td><td>{tv_link(o["sym"])}</td>'
+                     f'<td>{o["sh"]:g}</td><td>{o["px"]:.2f}</td><td>${o["amt"]:,.2f}</td>'
+                     f'<td style="text-align:left;white-space:normal;min-width:180px">{html.escape(o["why"])}{"<br>" + res if res else ""}</td>'
+                     f'<td class="pt-mut">{o["rec"][5:]}</td></tr>')
+    opts = '<option value="">全部月份</option>' + "".join(f'<option value="{m}">{m}</option>' for m in months)
+    return (f'<h3>🧾 订单记录（全部 {len(od)} 笔，股票 {n_stk} 笔 · 最新的日子在上面）</h3><div class="pt-card">'
+            f'<div class="pt-ctl"><label>月份 <select id="pt-om">{opts}</select></label>'
+            f'<label><input type="checkbox" id="pt-ob" checked> 显示 {BASE} 换钱</label>'
+            f'<a href="{CSV_URL}" target="_blank" rel="noopener">完整记录（CSV，可用 Excel 开）↗</a></div>'
+            f'<div class="pt-wrap"><table class="pt-t" id="pt-ot"><tr><th>时间</th><th>买/卖</th><th>代码</th><th>股数</th><th>价格</th>'
+            f'<th>金额</th><th style="text-align:left">原因 / 结果</th><th>记录于</th></tr>{rows}</table></div>'
+            f'<div class="pt-mut" style="margin-top:6px">日期是美股交易日（美东）。时间：开盘 = 开盘价，盘中 = 碰到保护单的价，收盘 = 收盘价。'
+            f'「记录于」= 网站第一次记下这笔的时间（GMT+8）。每笔都存进仓库，之后随时可以回头看；如果之后重算和记下的不一样，页头「数据核对」会提醒。</div></div>'
+            "<script>(function(){var s=document.getElementById('pt-om'),c=document.getElementById('pt-ob');"
+            "function f(){document.querySelectorAll('#pt-ot tr[data-m]').forEach(function(r){"
+            "r.style.display=((s.value===''||r.dataset.m===s.value)&&(c.checked||r.dataset.b!=='1'))?'':'none';});}"
+            "s.addEventListener('change',f);c.addEventListener('change',f);})();</script>")
+
+
 def build_html(st):
     eq, ret = st["equity"], st["ret"]
     bq, spy = st["bench_ret"].get(BASE), st["bench_ret"].get("SPY")
@@ -315,6 +389,9 @@ def build_html(st):
     H = [CSS, f'<div class="pt-hero"><div class="s">💼 ${CAPITAL:,.0f} 模拟账户 · ⭐ 最终答案（A0 名单 + 闲钱放 {BASE}）· {START:%Y-%m-%d} → {END:%Y-%m-%d} · {status}</div>'
               f'<div class="big">${eq:,.2f} <span style="font-size:18px">{ret * 100:+.2f}%</span></div>'
               f'<div class="s">{vs_text(ret, bq, BASE) if bq is not None else "还没有可比较的数据"}</div></div>']
+    H.append(f'<div class="pt-date"><span>📅 数据：<b>美股 {dlabel(st["asof"])} 收盘</b></span>'
+             f'<span>🕒 更新：<b>{st["updated"]}</b>（GMT+8）</span>'
+             f'<span>⏭ 下次更新：每个交易日早上约 06:35（GMT+8）</span></div>')
     if st["days"] and not st["finished"]:
         H.append(f'<div class="pt-next"><b>📌 下一个交易日开盘（按 {st["next"]["list_date"] or "—"} 名单和收盘）</b><br>'
                  + "<br>".join("• " + x for x in next_text(st)) + "</div>")
@@ -330,20 +407,21 @@ def build_html(st):
     H.append(f'<h3>📈 账户走势（对比开始那天开盘全拿 {BASE} / SPY）</h3><div class="pt-card">{svg_chart(st["curve"], st["bench_curve"])}</div>')
 
     rows = f'<tr><td>{tv_link(BASE)} <span class="pt-mut">闲钱</span></td><td>—</td><td>{st["base_sh"]:.4f}</td><td>—</td><td>{st["base_last"]:.2f}</td><td>—</td><td>—</td><td>${st["base_val"]:,.2f}</td><td>—</td></tr>'
-    rows += "".join(f'<tr><td>{tv_link(p["sym"])} <span class="pt-mut">RS {p["rs"]}</span></td><td>{p["date"][5:]}</td>'
+    rows += "".join(f'<tr><td>{tv_link(p["sym"])} <span class="pt-mut">RS {p["rs"]}</span></td><td>{dlabel(p["date"])}</td>'
                     f'<td>{p["shares"]:g}</td><td>{p["price"]:.2f}</td><td>{p["last"]:.2f}</td><td class="{cls(p["ret"])}">{p["ret"] * 100:+.1f}%</td>'
                     f'<td class="{cls(p["pnl"])}">{money(p["pnl"])}</td><td>${p["shares"] * p["last"]:,.2f}</td>'
                     f'<td>{p["stop"]:.2f} / {p["hard"]:.2f} · 第 {p["held"]}/{HOLD} 天</td></tr>' for p in st["open"])
-    H.append('<h3>📂 现在持有</h3><div class="pt-card pt-wrap">'
+    H.append(f'<h3>📂 现在持有（截至 {st["asof"][5:]} 收盘）</h3><div class="pt-card pt-wrap">'
              f'<table class="pt-t"><tr><th>股票</th><th>买入日（开盘）</th><th>股数</th><th>买价</th><th>最新收盘</th><th>涨跌</th><th>盈亏</th><th>市值</th><th>收盘跌破 / 保护单 · 天数</th></tr>{rows}</table></div>')
 
-    rows = "".join(f'<tr><td>{tv_link(t["sym"])}</td><td>{t["date"][5:]} → {t["exit_date"][5:]}</td>'
+    rows = "".join(f'<tr><td>{tv_link(t["sym"])}</td><td>{dlabel(t["date"])} 开盘</td><td>{dlabel(t["exit_date"])} {"开盘" if "开盘" in t["why_exit"] else "收盘" if "收盘卖" in t["why_exit"] else "盘中"}</td><td>{t["held"]}</td>'
                    f'<td>{t["price"]:.2f} → {t["exit"]:.2f}</td><td class="{cls(t["ret"])}">{t["ret"] * 100:+.1f}%</td><td class="{cls(t["pnl"])}">{money(t["pnl"])}</td>'
                    f'<td style="text-align:left">{html.escape(t["why_exit"])}</td></tr>' for t in reversed(st["closed"]))
     H.append('<h3>✅ 已卖出</h3><div class="pt-card pt-wrap">' + (
-        f'<table class="pt-t"><tr><th>股票</th><th>买 → 卖</th><th>价格</th><th>涨跌</th><th>盈亏</th><th>原因</th></tr>{rows}</table>'
+        f'<table class="pt-t"><tr><th>股票</th><th>买入</th><th>卖出</th><th>拿了几天</th><th>买价 → 卖价</th><th>涨跌</th><th>盈亏</th><th>原因</th></tr>{rows}</table>'
         if rows else '<div class="pt-mut">还没有卖出。</div>') + "</div>")
-    lg = "".join(f'<li><b>{x["d"][5:]}</b> {html.escape(x["what"])}</li>' for x in reversed(st["log"]))
+    H.append(order_table(st))
+    lg = "".join(f'<li><b>{dlabel(x["d"])}</b> {html.escape(x["what"])}</li>' for x in reversed(st["log"]))
     H.append(f'<details class="fold"><summary>📒 每天做了什么（{len(st["log"])} 条）</summary><ul class="pt-log">{lg}</ul></details>')
     H.append('<details class="fold"><summary>📜 模拟规则（照「交易系统总结」⭐ 最终答案）</summary><ul style="line-height:1.75">'
              f'<li>本金 <b>${CAPITAL:,.0f}</b>，{START:%Y-%m-%d} 开盘开始，{END:%Y-%m-%d} 收盘结算（可以延长：改 <code>模拟交易/config.json</code> 的 end）；可以买零股，不算佣金。</li>'
@@ -386,7 +464,7 @@ def update(out):
     except Exception as e:
         tv = {}
         checks.append(dict(name="TradingView", ok=False, detail=f"取不到（{type(e).__name__}）", critical=False))
-    r = simulate(days, lists, bars) if days else dict(curve=[], closed=[], open=[], base_sh=0, log=[], sell_next=[])
+    r = simulate(days, lists, bars) if days else dict(curve=[], closed=[], open=[], base_sh=0, log=[], sell_next=[], orders=[])
     base_last = bars[BASE][days[-1]]["c"] if days else 0
     bench_curve, bench_ret = {}, {}
     for k in (BASE, "SPY"):
@@ -460,7 +538,30 @@ def update(out):
         checks.append(dict(name=f"{s} 收盘", ok=ok, critical=False,
                            detail=f"Yahoo {last:.2f} vs TradingView {t:.2f}" if t else "TradingView 取不到"))
 
-    st = dict(asof=str(asof or START), days=len(days), finished=bool(days) and days[-1] >= END, equity=round(equity, 2),
+    # 订单记录：存进仓库（orders.json + orders.csv），每笔记下「第一次记录」的时间；和之前记下的不一样就在核对提醒
+    now8 = dt.datetime.now(GMT8)
+    upd = now8.strftime("%Y-%m-%d %H:%M")
+    prev = {okey(o): o for o in load(P["orders"], [])}
+    orders, changed = [], []
+    for o in r["orders"]:
+        old = prev.pop(okey(o), None)
+        o["rec"] = (old or {}).get("rec", upd)
+        if old and (abs(old["px"] / o["px"] - 1) > 0.005 or abs(old["sh"] - o["sh"]) > 0.001 * max(1, o["sh"])):
+            changed.append(f"{o['d'][5:]} {o['side']} {o['sym']} 原本 {old['sh']:g} 股 × {old['px']:.2f}，现在 {o['sh']:g} × {o['px']:.2f}")
+        orders.append(o)
+    gone = [f"{o['d'][5:]} {o['side']} {o['sym']}" for o in prev.values()]
+    save(P["orders"], orders)
+    with open(P["csv"], "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["日期(美东)", "时间", "买/卖", "代码", "股数", "价格", "金额", "原因", "盈亏", "涨跌%", "第一次记录(GMT+8)"])
+        for o in orders:
+            w.writerow([o["d"], o["t"], o["side"], o["sym"], f"{o['sh']:g}", f"{o['px']:.2f}", f"{o['amt']:.2f}", o["why"],
+                        f"{o['pnl']:.2f}" if "pnl" in o else "", f"{o['ret'] * 100:.2f}" if "ret" in o else "", o["rec"]])
+    checks.append(dict(name="订单记录", ok=not changed and not gone, critical=False,
+                       detail=f"{len(orders)} 笔，和之前记下的一致" if not changed and not gone else
+                       f"{len(orders)} 笔；和之前记下的不同（多半是 Yahoo 修正了价格或名单补跑）：" + "；".join((changed + [x + " 不见了" for x in gone])[:5])))
+
+    st = dict(asof=str(asof or START), updated=upd, orders=orders, days=len(days), finished=bool(days) and days[-1] >= END, equity=round(equity, 2),
               ret=equity / CAPITAL - 1, bench_ret=bench_ret, bench_curve=bench_curve, curve=r["curve"], closed=r["closed"],
               open=r["open"], base_sh=r["base_sh"], base_last=base_last, base_val=round(r["base_sh"] * base_last, 2),
               spy_up=(lst or {}).get("spy_up"), next=nxt, log=r["log"], exch=EXCH, checks=checks)
