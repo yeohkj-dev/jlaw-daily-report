@@ -1281,5 +1281,12 @@
 "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/costex9918-k121026.htm",
 "filed": "2026-12-10",
 "quotes": []
+},
+"MLM:2026-11-04": {
+"url": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+"filed": "2026-11-04",
+"quotes": [
+"With the closing of LNA, we have updated the midpoints of our full-year 2026 Revenue and Adjusted EBITDA guidance to $7.80 billion and $2.48 billion, respectively, as acquisition contributions are anticipated to more than offset lower near-term expectations for our heritage operations."
+]
 }
 }
