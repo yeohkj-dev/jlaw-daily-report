@@ -1,5 +1,19 @@
 {
  "asof": "2026-12-10",
+ "updated": "2026-12-11 19:48",
+ "orders": [
+  {
+   "d": "2026-12-07",
+   "t": "开盘",
+   "side": "买",
+   "sym": "QQQM",
+   "sh": 7.5102,
+   "px": 266.305,
+   "amt": 2000.0,
+   "why": "开始：全部本金买闲钱",
+   "rec": "2026-12-11 19:48"
+  }
+ ],
  "days": 4,
  "finished": false,
  "equity": 1956.48,
@@ -118,20 +132,20 @@
   }
  ],
  "exch": {
-  "TGTX": "NASDAQ",
-  "SPY": "AMEX",
-  "ICLR": "NASDAQ",
-  "DOCU": "NASDAQ",
-  "U": "NYSE",
-  "GKOS": "NYSE",
-  "BTSG": "NASDAQ",
-  "ORKA": "NASDAQ",
-  "RVTY": "NYSE",
   "PCOR": "NYSE",
-  "ZETA": "NYSE",
+  "GKOS": "NYSE",
   "QQQM": "NASDAQ",
+  "U": "NYSE",
+  "ORKA": "NASDAQ",
   "BOX": "NYSE",
-  "CROX": "NASDAQ"
+  "CROX": "NASDAQ",
+  "ZETA": "NYSE",
+  "ICLR": "NASDAQ",
+  "SPY": "AMEX",
+  "RVTY": "NYSE",
+  "BTSG": "NASDAQ",
+  "TGTX": "NASDAQ",
+  "DOCU": "NASDAQ"
  },
  "checks": [
   {
@@ -157,6 +171,12 @@
    "ok": true,
    "critical": false,
    "detail": "Yahoo 703.50 vs TradingView 703.50"
+  },
+  {
+   "name": "订单记录",
+   "ok": true,
+   "critical": false,
+   "detail": "1 笔，和之前记下的一致"
   }
  ]
 }

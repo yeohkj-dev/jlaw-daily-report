@@ -1,0 +1,887 @@
+{
+ "mode": "daily",
+ "generated": "2026-12-11T11:48:04.985068+00:00",
+ "window_start": "2026-12-10T11:48:04.985068+00:00",
+ "stories": [
+  {
+   "topic": "美联储 / 利率",
+   "title": "Trump just signed a law to speed up energy projects. What it means for consumers and businesses",
+   "link": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html",
+   "source": "CNBC",
+   "sources": [
+    "Axios",
+    "BBC",
+    "Barron's",
+    "Business Insider",
+    "CNBC",
+    "CNBC TV18",
+    "CNN",
+    "Forbes",
+    "Fox Business",
+    "Investopedia",
+    "Investor's Business Daily",
+    "Kiplinger",
+    "Morningstar",
+    "Seeking Alpha",
+    "The New York Times",
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-10T11:55:25+00:00",
+   "latest": "2026-12-11T11:40:00+00:00",
+   "desc": "A new measure signed into law by President Donald Trump could speed up the federal permitting timeline. These groups are likely to benefit from it.",
+   "n_sources": 16,
+   "score": 89
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Oil prices fall 4% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
+   "link": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC",
+    "CNBC Africa",
+    "WSJ",
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-10T13:19:14+00:00",
+   "latest": "2026-12-11T11:39:00+00:00",
+   "desc": "Oil prices fell sharply on Friday as political developments in the U.S. and Israel raised hopes of a de-escalation in the Iran conflict.",
+   "n_sources": 4,
+   "score": 36
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "U.S. Federal Reserve Raises Interest Rates As Inflation Remains Elevated",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOOGRDMzdvNU5VUWN3enh2RlNub1lwRXFubTk2emZJTi0ybXJZbGJlcGhOYUh1MUJTWFVWai14TkdRYW9UTkhjdnlJYVNUOFlhbzJPY1l4NzlTcEJ5LVpIaExlamhoNTVlVEZ2M2RfMjJkVWFnNWtwWnJUNTVwN0dxNkYwOU5fTTdpWFloNDYwdi01dUdpVU1yWWJtbERRNWJtSGVidnFwUjdONVFM?oc=5",
+   "source": "Seeking Alpha",
+   "sources": [
+    "Fox Business",
+    "Seeking Alpha"
+   ],
+   "when": "2026-12-10T21:52:00+00:00",
+   "latest": "2026-12-11T09:04:00+00:00",
+   "desc": "",
+   "n_sources": 2,
+   "score": 33
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "President Donald Trump Just Threw the Federal Reserve Under the Bus Again, but He's Missing the Big Picture on Inflation",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOdDd3THFTOGRnUEhHVlctalVzalo1VmZ4a2gzSWlOajNyRU11QU0xckVmTm9OdXZBY2FicGlndEJ5bDhfYmFxVVFxb1NWVlJrTThkSjhJMGxBQnlTblVQMVV2eXNfZWVqX3dYTnJSdk9vYWZONC1oalYzUTlvTDNMS2JSWmU0Y3FkZDY2bHpQRFFyTEw2REw0ZmNDZnhGeG8?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T09:05:02+00:00",
+   "latest": "2026-12-11T09:25:02+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 29
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Can the U.S. stock market withstand another two Fed rate hikes? UBS weighs in",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/u-stock-market-withstand-another-111215629.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T10:49:35+00:00",
+   "latest": "2026-12-11T11:12:15+00:00",
+   "desc": "Investing.com -- UBS expects the Federal Reserve to raise interest rates twice more in early 2027, but does not expect the tightening to derail the U.S. economy or corporate earnings.",
+   "n_sources": 1,
+   "score": 23
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Trump blames Fed for steep stock market sell-off, calls Fed interest rate policy 'insane'",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQbjJ1bTliMkNhTktGaFdRaHE5eU45eEsxUGc4RWxfd05KRGpKNUZ3WHNQdldheXFRU3Uxbkp0UGkwbHlkUkprUk1JbzhoNG1JSVhfMDFuUUhSR3kyQUhwanRBd0FPWU1XQ0ZhQmxPaVQydndFT0pKTGtncXFDNDNNYzhFOXFwX2d2N0xadUtZeERoN2ExUU5lNkNHWFhaZElXOEE3T3ppa1FFQ2R5NUVqTVNoWEMxOXk0eTJJbUp5dl9xMmxQODg3d0hoR2hHWGFlZGlwNTI0UmVaU2c?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T09:32:36+00:00",
+   "latest": "2026-12-11T09:32:36+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 23
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "The stock market is sliding on a ‘buyers’ strike,’ and history says a 95% win rate could follow",
+   "link": "https://www.marketwatch.com/story/the-stock-market-is-sliding-on-a-buyers-strike-and-history-says-a-95-win-rate-could-follow-9ef45e46?mod=mw_rss_topstories",
+   "source": "MarketWatch",
+   "sources": [
+    "MarketWatch"
+   ],
+   "when": "2026-12-11T11:24:00+00:00",
+   "latest": "2026-12-11T11:24:00+00:00",
+   "desc": "Fundstrat’s Tom Lee says investors are wary of buying stocks due to worries about AI financing, a hawkish Federal Reserve, cyberattacks and parallels with 2018.",
+   "n_sources": 1,
+   "score": 22
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Gold heads for weekly loss on firm dollar, Fed tightening outlook",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRVZwdkNfYlBWb1JGdjhNU0VXaVdYaUF1TE42U2tDWEo2bm5VSVkyaFg4TjZ4ODlDcGZtbjNlclF2cW12cWgxMzQtbmJhMHRJTWxrakJRX0NtdGM5MGE3NWpWYXU1akxSM29EeWt3YWE5OUxZY19jMFBWRTBENXFzT1NLY0JnZEZEOXM1TFZxQmFldTFVTFZxZ2J3QlcxNFlSejk40gGoAUFVX3lxTE5hc1pQV2hXYVBvaWpCNnlwLWs4VGpzZnZGU05ubUxyWm00VC13c0ExVWVSR1FiSFJDaHZBNDM2Q2g4T0tCWVVmM0dGLWlPOEI1X1FDS3l6VllHMThnVjgyMi1MVFpTa3d5VGFwRDY5NFlJalFFTVM5c1NiTkRSNlF0NjBCVWlrUVRoNGtJb2JRd1RjbDlOQU9USVZicWlVVEpOdzgyMkhnOA?oc=5",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-11T06:56:14+00:00",
+   "latest": "2026-12-11T06:56:14+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 22
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Dow Jones Futures Rise, Oil Prices Dive After Market Sells Off, Nvidia Nears Lows",
+   "link": "https://finance.yahoo.com/m/b19d4e2a-856c-39e3-ac8d-3888c07a4a0b/dow-jones-futures-rise%2C-oil.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T11:06:24+00:00",
+   "latest": "2026-12-11T11:37:38+00:00",
+   "desc": "The stock market dived, flashing bearish signals in a day two Fed reaction. Nvidia neared lows while recent buys faltered.",
+   "n_sources": 1,
+   "score": 21
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "U.S. CPI Eases in November but Core Inflation Still Sticky",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbmUxNnFBNlZNSVg3bUpnQ1BnLWdad2RfakZ1WDFfZ25QbjRhdG8tNDVod2hSUWl4VXhfeERwSDduV3lzYmtyVmxmeHQyVmVjdDZZc0dCMjRjdkJGN185eTY5TGZjT1JhLVFUX3NWeWd5OEdlV0ctZTFGbGFQMUVNQUJiblotUFktUU83Z3h3?oc=5",
+   "source": "Briefs Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-10T14:26:19+00:00",
+   "latest": "2026-12-11T11:00:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 21
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Chip export control bills in peril as House fails to advance defense authorization measure",
+   "link": "https://www.cnbc.com/2026/12/10/congress-tries-to-squeeze-chip-export-controls-through-year-end-logjam.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-10T21:36:33+00:00",
+   "latest": "2026-12-10T21:36:33+00:00",
+   "desc": "Bills to block AI chips from Nvidia and AMD being sold to China are stuck as Congress struggles to pass defense bill.",
+   "n_sources": 1,
+   "score": 20
+  },
+  {
+   "topic": "通胀",
+   "title": "S&P 500 and Dow Suffer Worst Selloff in Weeks as Inflation Fears Return",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/p-500-dow-suffer-worst-110656793.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T11:06:56+00:00",
+   "latest": "2026-12-11T11:06:56+00:00",
+   "desc": "Stocks Sink as Inflation Persists and $45 Billion Anthropic AI Deal Faces New Questions",
+   "n_sources": 1,
+   "score": 19
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "White House, Lisa Cook lawyer clash over evidence sharing as clock ticks before hearing",
+   "link": "https://www.cnbc.com/2026/12/10/lisa-cook-fed-trump-committee-hearing-evidence.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-10T23:14:15+00:00",
+   "latest": "2026-12-11T00:22:24+00:00",
+   "desc": "Newly obtained correspondence shows the White House refusing to provide Fed Governor Lisa Cook with relevant evidence ahead of her Monday hearing.",
+   "n_sources": 1,
+   "score": 18
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Trump's efforts to influence the Fed were almost all in vain",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPV25vckZ0dl9SeEZMZkIyZmZJemZrSGh3RWlFSEg5OHR3dzIzVV92MUk4WHB0eE5lajFfZllCNEdNaU9QelljaHp3b0JnOVl2NDNnbUFiTnlPUmdPWTZFTmtpU3JXUm50VWFxcXdJWVNBRzR0M3lueHNuTERENGRWclc2YTZVbkJYYk52N0JWTDdka2tsTlBqUEdOWkxxZEpyMldjUQ?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2026-12-10T20:47:11+00:00",
+   "latest": "2026-12-10T20:47:11+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 18
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Gold rises on softer oil and yields, set for weekly loss on Fed rate-hike bets",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOT3J5LWhXT01JekxvZlpHNC02VkpuS1pTTXBJbXR4Q0JnbDJyaVhiMk00X3Q3UGt4R3BpVmVaY3h6a2JrWUNnTG1MeFNkdzJSV0hucFVhM3Fhd1dHaEUydHRTajlRRVBfX0lGcTJUNWdCUkUxSkRiMUQzc0M3U0pqZU03QVV0ZUo2WHZzNEt3MnBFZnlGc1dNT2dNbnRsSXJoT3ZjaWdZQnI?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2026-12-11T10:11:24+00:00",
+   "latest": "2026-12-11T11:32:24+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 16
+  },
+  {
+   "topic": "能源 / 大宗",
+   "title": "AI, Oil Views Undergird Wall Street Pre-Bell; Asia, Europe Down",
+   "link": "https://finance.yahoo.com/markets/articles/ai-oil-views-undergird-wall-111151803.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T11:11:51+00:00",
+   "latest": "2026-12-11T11:11:51+00:00",
+   "desc": "Wall Street futures traded largely sideways pre-bell Friday as traders weighed relative values in be",
+   "n_sources": 1,
+   "score": 16
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "Stock Market Today: Nasdaq Drops; Nvidia Slumps After CEO's Exit With Earnings Report On Tap",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONV8tXy0yZEc1RDdzZFJiSURHcEVKQ2VGWTRFVzdSWHZ0TERtX1IwN2g2NXpNZktvbS1TdEdZTTZwbjNwTWswUUtfQWVMMXRweXlkOU1Hck90Tk5tZ25NUUtKSkpjNFE5SUgxYUxGU0twZUdvYzdKRGtTZmZMMVBtOHowSjVSaXFTOWdRTHFkQXFhY1FEeUZUbVJmdzlmaUhwQlRsd2R2a1JaS201?oc=5",
+   "source": "Investor's Business Daily",
+   "sources": [
+    "Investor's Business Daily"
+   ],
+   "when": "2026-12-11T06:35:13+00:00",
+   "latest": "2026-12-11T06:35:13+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 16
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "The Fed could nuke stocks in 2027. Here's the warning investors can't ignore",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNbmtsVlo1VE4yVUgxNmpUWHBDelJrajViOW1UaGJ5d1pDbnRSNUpQYVFZX0g3bHJ3NEMtNE4zWUdZeHRZcEpXRzZBdmVENWR2TjRlS1R1YWhjQlBpTkdJQjBCOTJlbDNKYjZ4eXphRjBCdERwb1VxN3BibVdDdHN1cXhiTVJxNzBuSTJoSHhzYTUzS004V0thSWh4X21GMzdkWEdUd0dldHZZbUJPX1VuMVl4cGg3b2pKY0EyWWt4UjBxeW9JSGhqcmJ3?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T11:06:14+00:00",
+   "latest": "2026-12-11T11:06:14+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Treasury yields slide as investors seek shelter from stock sell-off",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9KSzZhZElzZkxrMW00UXNRN2hneko2eU1HeXNRR1JsR1F4OThnYjFrUzdsQlFwOGtqZjBibl9yS3ljQjVDZWROWHV2VWtIeWFGcUZGbXFGeUxLZk1oRUdadEFhTWE1em9hN1VBLWdvWdIBdEFVX3lxTFBNMGZubG1rWFNNMS04T0xHVWdMcG1MVExHSVNubVBoNDFXS253MlhPR3JrZU9HOVJoSkxuYVBzd19lN01aeF9ZbXRZV21TQnhScEY0ZlllbWVBME04OG1wckZYSkNDYkpYdlNjdS0zZ1M0bk9C?oc=5",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-11T10:40:30+00:00",
+   "latest": "2026-12-11T10:55:35+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "通胀",
+   "title": "Gold Holds Decline as Stubborn US Inflation Fuels Rate-Hike Bets",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbE9EalBwZmJGdDZmaUs4dWFYcWFqM2pQLTJXaXVrV3JYSTNHb01ULTZoRTA3MmwyU282cUR6YnRrVzNjQ05EbWZvcnZJcHBlMTVkUXV0bWJvSmN1ekdNZ3FVSnR2WFpPOFJ1aEoxeVV4UkhBTTFnUTQtSWxhcEI5eFJXYkl6QzBFcGhsU2RwMjRhVzk1dEh0V3FjN3FyOVNmOWR4Mzh5TlNlYWdkVGhOT2xWckFzZw?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "when": "2026-12-11T09:44:18+00:00",
+   "latest": "2026-12-11T09:44:18+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "This Fed Chairman wants prices down, and that includes the stock market, says Jim Cramer",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNbmphVzFzYktOSmxMWFV3N1NuWXlpSGhodlVZa3BTaG5wT3JRRm5ab00tT0R0UjNCaExIOExMZDI5NkRNWGtoZVB3aUhZNkJQcFNaaDlXZGFKNzZ3OWlXN2loZkJWWlhQZFdwWl81NWVta2RDdl92dk1YTDFGcFE5UjBxR01zdENDRkd2UWpWQzJZY1hMbVdPWm0tUmdBeGl4Ykh6M2ZoZWEyeDFVNGNsOV9mQ1ZQbnVvQjZFbV84Ml9EVG5zUVJyMw?oc=5",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-11T01:11:30+00:00",
+   "latest": "2026-12-11T01:11:30+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "U.S. Stocks Tumble on Fears Fed Might Break Bull Market",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZ0YxYUJkQXhGanNuMURsajNiQVdWcFplVmwybEFxajYwUTFRNXdSYjVZd3Jqa2RIY2ZFMlFiMVdJNWJZYnYtbDZ1bDhUOFdyVGpVZHlhX3kzZ2lEOG5HdG9OTnk0RWM0eUdrTkxmRVFhUDUxZ25ocHpsbm50dWhicnBsRFdiWms3aHB2bkZ0cmc4ckgyUVVlT09HUmZyeGtPbFN0X0NoaHJYWjBqNF9OTzM4MkRNd2VUZTJLZkgxQ0Jodw?oc=5",
+   "source": "WSJ",
+   "sources": [
+    "WSJ"
+   ],
+   "when": "2026-12-10T21:58:00+00:00",
+   "latest": "2026-12-10T21:58:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Trump brags that the economy is booming. His dire warnings signal that he’s worried.",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOQkNwNmVrSGlzclB5eWVxZkhRaHE4NDJ6UnRnUmVxUkI2TGxjaTVmY1lFYjd4Z0JUSUpJeTNVdnNDWXBmNmFzbVkxQVc2UEViUjN0U3MxZWVIYWxWSXNPbUJIejVlZ0IxM1hONmQ5clprRWtLUmVXMzhUSjBMVWU5U3FTUThhdmxVLXR4aS1pRQ?oc=5",
+   "source": "Politico",
+   "sources": [
+    "Politico"
+   ],
+   "when": "2026-12-10T20:45:00+00:00",
+   "latest": "2026-12-10T20:45:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "LaCroix Maker Blames Aluminum Prices, Tariffs for Earnings Miss",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOcTltYkFhUmJlQU95R0xURGJnWlhwcTY2cHlfelRnUGhqTGtyVUF4ai05c1U4ZGU5cGllbG8xT09KMzF1NC1RTmttV19KYjZhSmxRb3FibDNxOGQwMTNKSkREZ0tVWUZhSXJIZkVQdG1RdkVxRE9KdVZKY19yaEJnQ190RnFaOGc?oc=5",
+   "source": "Barron's",
+   "sources": [
+    "Barron's"
+   ],
+   "when": "2026-12-10T23:11:00+00:00",
+   "latest": "2026-12-10T23:11:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 14
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Bill Gates says cyberattacks will be ‘happening every week’ as AI proliferates",
+   "link": "https://www.cnbc.com/2026/12/11/bill-gates-cyberattacks-warning.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-11T11:34:51+00:00",
+   "latest": "2026-12-11T11:34:51+00:00",
+   "desc": "The warning from Microsoft's co-founder comes as more leaders in the tech industry propose AI regulation.",
+   "n_sources": 1,
+   "score": 13
+  },
+  {
+   "topic": "地缘政治",
+   "title": "Oil falls 5% after US House vote to curb Iran war, Netanyahu ouster",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYzdESk9pZUNLZ0JCMVBVLTNXQ2VyOTBCdFFyUEdZRkZseV95S2U2UFhtTjhKelp5aDF1ejVjeXFEXzlhMTB2VEVnbkZweGQ5bDcxbWZYdm53UWQ1eGZPT1F4YjJQSmJiNHlnOWYtUm5yZDBaejRRSWlsT3ZqSWNiMDhPTGlQMTRKSGxwTHBTZDUzNXJpX2ZiUFRDY3M1UWI1eGYtdDRKS3l2S0Vsc1hiZ0xvaHA?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2026-12-11T11:31:47+00:00",
+   "latest": "2026-12-11T11:31:47+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 13
+  },
+  {
+   "topic": "经济数据",
+   "title": "Is Booking Stock Paying You Enough For The Swings?",
+   "link": "https://www.trefis.com/stock/bkng/articles/634047/is-booking-stock-paying-you-enough-for-the-swings/2026-12-11?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T11:25:44+00:00",
+   "latest": "2026-12-11T11:25:44+00:00",
+   "desc": "Today's big story: Why Love The Yo-Yo Economy.",
+   "n_sources": 1,
+   "score": 12
+  },
+  {
+   "topic": "经济数据",
+   "title": "Down A Third, What Could Still Derail Salesforce Stock?",
+   "link": "https://www.trefis.com/stock/crm/articles/634027/down-a-third-what-could-still-derail-salesforce-stock/2026-12-11?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T11:21:32+00:00",
+   "latest": "2026-12-11T11:21:32+00:00",
+   "desc": "Today's big story: Why Love The Yo-Yo Economy.",
+   "n_sources": 1,
+   "score": 12
+  },
+  {
+   "topic": "经济数据",
+   "title": "What Needs To Be True To Buy Robinhood Stock?",
+   "link": "https://www.trefis.com/stock/hood/articles/634003/what-needs-to-be-true-to-buy-robinhood-stock/2026-12-11?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T11:15:18+00:00",
+   "latest": "2026-12-11T11:15:18+00:00",
+   "desc": "Today's big story: Why Love The Yo-Yo Economy.",
+   "n_sources": 1,
+   "score": 12
+  },
+  {
+   "topic": "经济数据",
+   "title": "Alphabet Looks Cheap: Can The Stock Jump 40%?",
+   "link": "https://www.trefis.com/stock/googl/articles/633992/alphabet-looks-cheap-can-the-stock-jump-40/2026-12-11?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T11:06:54+00:00",
+   "latest": "2026-12-11T11:06:54+00:00",
+   "desc": "Today's big story: Why Love The Yo-Yo Economy.",
+   "n_sources": 1,
+   "score": 12
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "Commodities: Supply Outlook Weighs On Oil Prices",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNQWJDTGtnaUVBUUhGclZVWUFuaTdHSjFZZ2dJM2xudG1MTk5iel95STlEN0dhZGZiN2Njc3ZTTWxXdHllVEZiWmJIQ1dPYWhOTjZOSE9ZRkgyamNtMnc0cEg3d0xBeXAtdWhFcTN1b2NUSkFoeUljY0N3NHl6clplZzhBMnlXelRwdnFDcldvQkFSQQ?oc=5",
+   "source": "Seeking Alpha",
+   "sources": [
+    "Seeking Alpha",
+    "WSJ"
+   ],
+   "when": "2026-12-11T09:56:00+00:00",
+   "latest": "2026-12-11T10:45:00+00:00",
+   "desc": "",
+   "n_sources": 2,
+   "score": 12
+  },
+  {
+   "topic": "经济数据",
+   "title": "Investors hiding out in Walmart, Apple and Costco could be walking into a recession trap, Bank of America warns",
+   "link": "https://www.marketwatch.com/story/investors-hiding-out-in-walmart-apple-and-costco-could-be-walking-into-a-recession-trap-bank-of-america-warns-d6d80c98?mod=mw_rss_topstories",
+   "source": "MarketWatch",
+   "sources": [
+    "MarketWatch"
+   ],
+   "when": "2026-12-11T09:32:00+00:00",
+   "latest": "2026-12-11T09:32:00+00:00",
+   "desc": "Recession risks are still underpriced by the market — and a simple collection of nine stocks that has thrived as the broader stock market has tumbled since its October peak are ripe for faltering, said a team of Wall Street strategists on Friday.",
+   "n_sources": 1,
+   "score": 12
+  },
+  {
+   "topic": "地缘政治",
+   "title": "Taiwan Stock Market Poised To Open Under Pressure",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQSThLMEtVXzBQcWJwT05kVjFjdHFLQzdOX0ZiREVwRmZNWEZ4WnZGTUJrNV9RUWticzVORWhLTEtyRWpjdHhDQ2t0V0VlOGVHTXpvQTJfZEJRWXVWTGpyY2I3LTZVRGR3MmZ3RG9QalVDOXZFcUVrS0hVT2Mzd2llZHI2UzM?oc=5",
+   "source": "Nasdaq",
+   "sources": [
+    "Nasdaq"
+   ],
+   "when": "2026-12-11T00:31:00+00:00",
+   "latest": "2026-12-11T00:31:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 12
+  },
+  {
+   "topic": "地缘政治",
+   "title": "Nvidia’s China problem: A map through the indictments",
+   "link": "https://www.cnbc.com/2026/12/10/nvidias-china-problem.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-10T17:31:32+00:00",
+   "latest": "2026-12-10T17:31:32+00:00",
+   "desc": "It began as a question about where Nvidia's AI chips were going. The answers led to a Singapore chip buyer, a reported affair with an alleged Chinese spy and political turmoil in Washington and Beijing that sent shockwaves across markets and the tech industry.",
+   "n_sources": 1,
+   "score": 12
+  },
+  {
+   "topic": "能源 / 大宗",
+   "title": "Oil Prices Sink, Sending Chevron and Exxon Stocks Lower. There Are 2 Reasons Why.",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9LVzlJcjN6d2JCZDN4TGxBdFVGNDVmUlZ4WXlZb0dKbElYTEhxQjNOT2pKNV93RWRFVUg2andkLTFnTFF5UGNwU080RndWa3d1WW1Wd3YtS0dGRkZseDR0cld6MW5GMzdwY1k1SE1LVEhzWmxTLWFXSzlMWjA?oc=5",
+   "source": "Barron's",
+   "sources": [
+    "Barron's"
+   ],
+   "when": "2026-12-11T11:16:00+00:00",
+   "latest": "2026-12-11T11:16:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 11
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "SpaceX Stock Is a Haven In This Brutal AI Selloff",
+   "link": "https://finance.yahoo.com/m/b6b5468a-3fce-3e0d-8d69-0fac30d47e29/spacex-stock-is-a-haven-in.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T11:07:00+00:00",
+   "latest": "2026-12-11T11:07:00+00:00",
+   "desc": "Is Elon Musk's rocket and AI company now a haven? Not so fast.",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Stocks Plunge, Bonds Rally as AI Concerns Mount: Markets Wrap",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNOUVpSVVxVnh5RThuNzMzYV9URXJWU2RKQXNoamhuU1ZOZW9MNkRyeU04M3RxNnRvMVU3VWN0ZGdaNEg1UFJwNEk5N1gxMFJJV1VQUk9oQUpnWVRoLWpINEN6Z3pOU3J5bGdvSTFWQXU1ZzY3RDVSZFlGaEVXUzhnREZqT0lsbEV5VlVkRlNSS1gyZGdI?oc=5",
+   "source": "Bloomberg",
+   "sources": [
+    "Bloomberg"
+   ],
+   "when": "2026-12-11T11:02:41+00:00",
+   "latest": "2026-12-11T11:02:41+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Caterpillar Stock Falls Nearly 8% On An AI Pause. Its Power Line Is Nearly 17% Of Sales.",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPYWJTUVctVUdXbEg0NG01aDBRVHJJd1NDei1uSk01ZFVPNjIyWlg1ckxwa3oyMjQyZVBOYTdYT3ppWTNibU5QeVoxeUdyRnMyZUd0U1lKQWpxS05ZTTYwZEtUSmlKQjZCY2VFdWhPYW56aHhTNmx6TWRueFUzd0IwZjlIckNacHU0d3NRNnNCVThxRF9qNVM3MG5pRXhNZw?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T11:00:40+00:00",
+   "latest": "2026-12-11T11:00:40+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Stock Futures Fall As AI Spending Concerns Rattle Markets — PANW, ORCL, GME, RBLX In Focus",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPT1YzbE1Fb21DUmhWVERZUFR0cUUweWpKcDEzTXRXNEVJLVBQT0ZqM0RiQi1pYWlvbE9UdjJ3V1VKMERxSkVIZS1sLVVBRmtWaXJoNXhFV0dNZWlLT2ZlelNTVHgtZ1p3Sk51QW40TkFhaW9pLUQzTDZWaHhlR0lRTzFmZ3h2bnU5aUNfYjFnV3ViWkMxa01pdzdpbw?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T10:56:38+00:00",
+   "latest": "2026-12-11T10:56:38+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Don’t look now, but the yield curve is close to inverting again",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNbHZZSWJPS01Yc09FVFBfbHdPRmp2VDBlcHphQVZxWDBLQm9hV1VJVVdSaWt0czdlSkhVbTdpZzVTWVBRN2F3UE84ZWcxV2xmQ1VTZUF0SUZSN1M1Q1ZMa3dnM29UQ3V6eDhqVTJlNHlsQ1B6cE1mYXUxb0x3MGtQMmZBZ3FMRE9jWVZneEtmOGpkbER5cEVxXzlkN3p6emszMFAtNVdPTnhNU3o1WWRUTHFB?oc=5",
+   "source": "Business Insider Africa",
+   "sources": [
+    "Business Insider Africa"
+   ],
+   "when": "2026-12-11T10:10:01+00:00",
+   "latest": "2026-12-11T10:10:01+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Nvidia leads stock market sell-off, wiping $1.9 trillion off Wall Street",
+   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQckNmRHB3c2p3YzNfdHg4Q2NWUVRXZml6MHg4dFRTMGxXYi1FQ1NNeHhWY2VLamx0ZUFua0lDalNjZGJuSFZKM1QzMXpXb2NXVWlxcktBRENrQl92N3RtQUVjM01kcGpKNF81Y0ozYUZ5d1RkRzRZRmo0cDN6TVFianNzRGZpRHJaeDRlbkNjcDJZSFRpb0o0Tzhwc0dsQTdJejkxbnJFYnNiRHJaQkNTUGphbnJVNkVjVmwtRDZfVXoySWI4Y2JjSkJjNFhTSjRtR2pjNXp5SVlsOHpM?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T10:06:20+00:00",
+   "latest": "2026-12-11T10:06:20+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Stocks slide as AI fears linger, boosting US bonds",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE15dE56NEt0ZENsY081YmJuaHhqdUlzQTFXaEg4Wmt6NWZOYzlSNklWWDM0NHVsblpsanp1aDNibDNUdnZDWFhDRmtyeDI0a21tdE9wc1lnZ3d3NTc5X25WckxmSnFxVUs4U1VwZ2dGblktWGZ2cFpyVktoTQ?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2026-12-11T09:53:55+00:00",
+   "latest": "2026-12-11T09:53:55+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Bitcoin Below $47,000 as Fed Rate Hike Sends Risk Assets Tumbling",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNTlVVTRNTE5hMVlROW50RDBpU0FPaS01SHVGREdFalF3U21vLXZ6US1pMFpQQ3hTYktudjFHVEdQNEx3ZTFFY1pxZkhKeDdxWlBVbjBUdWJWdjRLUGlORUQxMmxKMFlMTHJ2dXVUYnlWMkRmU0gzUlJIXzN3UjlhdnhDTnF4MjBTV2djRW9COUloRHJuZWw3d0RXQ0VjcF8tSmJlbVhTdWhrTDd3a09XMFF3?oc=5",
+   "source": "WSJ",
+   "sources": [
+    "WSJ"
+   ],
+   "when": "2026-12-11T08:16:00+00:00",
+   "latest": "2026-12-11T08:16:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Watch AI Fears Hit Global Stock Markets, Nvidia Tightens Chip Controls",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOcjJPRXozZmFqTXhaUGhzaF9UOGItd2t1VnB4aFR3MGNBaUthTFZEb2Fyb0RfX1ZJSVEwZXpYaVVvaUwzaGVpc0ViMTY1MXc4WndFUUhaTHhLRkN2bkdwSm1NNXdIbjJrM0pKRVlIVUg2aXppLUJJMC1Rc1l4NFFMQXNhR3d2LVU0?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "when": "2026-12-11T08:01:43+00:00",
+   "latest": "2026-12-11T08:01:43+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Nvidia Stock Is Down 47% From Its High. History Suggests a $5,000 Investment Now Will Be Worth This Much by 2028.",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQU09LQWhqekl6RUdvTElUR01FNkJ2RGZOWEVRbUpGSlNSa19XUlR6eXlnSmtrQ093aFpvd2FHaWJfLVc0enNodThidk9ockZTdWdDRk55WlVtSHFYQ2RNRUZvQ3o5emdfMXhPMzNsaUtDa1N2bkRCaVlHMWx2ZlREeVA5ZXRrWEt2MkNuQXV4amhtTlB4?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T07:31:00+00:00",
+   "latest": "2026-12-11T07:31:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "How Fed chairman Warsh is viewing financial risk",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5UNWtLQnNuY1JUeGs5RG1RZzE0WVdidmgzMDRyZjljbzlMWlQ3OGY0ZzRNMWk4Q0lBbExYcEptZ09BRlNRbzVyaWI5bGRmODZ6d3k0QmdsTTNVOWExZjJ1MzBRVjVzcnV3M2I2UXpPN0ZPTHp2dU1YenBMbw?oc=5",
+   "source": "Axios",
+   "sources": [
+    "Axios"
+   ],
+   "when": "2026-12-11T03:58:24+00:00",
+   "latest": "2026-12-11T03:58:24+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "U.S. stock futures dip as AI, rate jitters persist",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSDF5SkVjUHpEYi1HSTBhcHJtT2hpc1JhRmpXcV90RlFPcmVpQmNnb2l6V2xTbk9hNEVubVM0aWYwb1VUbnNZYWpFcDV4MDFxaURwU2hXWHgwZ21jaXQ4V09zYWx3VlZFcC1tcjJoR000d083a05pUGlFM3dDLVotYmdiSWx3dnBNQl96ZEtYRGg?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T01:36:00+00:00",
+   "latest": "2026-12-11T01:36:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "COMMENTARY: Fed's hawkish surprise isn't hawkish enough",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNOTd6bmVhcDFlTlZuaUNXWEZvX2d6XzJlcFlyTHBfdWt4TXo2ZEZ0TlNDVkpNd2h6aTNIYkhKNk15SjhiSmVYd3lQWXBHNUEtVmRPS0dWTmMxazQ2M1dFZGdBWEtoZ3hpQnluYVdRbDN2Y1owbFhPcWVvZ3kwRnJuQlJ0anVDcVQ1aVBZeVItMno5dUctbi1fM182SUpBNHo0Y3ZZdFlSTGdIT1ZjaHA4?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2026-12-10T23:30:42+00:00",
+   "latest": "2026-12-10T23:30:42+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "The stock at the center of the AI collapse is cracking. Options traders are pouncing",
+   "link": "https://www.cnbc.com/2026/12/10/the-stock-at-the-center-of-the-ai-collapse-is-cracking-options-traders-are-pouncing.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-10T19:47:19+00:00",
+   "latest": "2026-12-10T19:47:19+00:00",
+   "desc": "CoreWeave and other neocloud stocks are falling. Options traders are piling in",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Cracks in the AI Boom Are Heralding a Bond Rally",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOUm05dnJFOUJuX09RSzdZOUp1dkdYUlAxeW5mMnEyTk5ReHl5b3RMN25uSlM3UFloZ3NkMVVuVlJqQjFRZ19kQ2JNdVZ3NjBxa0cwUTlDZ18ydUgwd2tDemUya3htR3U4QzMxVnNHbWw4X3dqRVhwRzlRbEpNb1NHN0p5RlNYcTdRLU16TWI5bExIaWc5TDRRX2pPMlBaQTR0YkF2bG9qTjdyb2JrZ3Z3RzBxMjU?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "when": "2026-12-10T14:54:46+00:00",
+   "latest": "2026-12-10T14:54:46+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "A $6 Indian whisky outsells every Scotch. It's now caught in India-UK tariff dispute",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOVmtDQUZaZFJ6NW9QRGd4bnBaYXRUZHBvMmk2ZVc4Y215MFBBOHR1QU05WlBxWnhuaEV5UWNjVEkyYndPaGdnWG1lWTVfelIwN0hJSzk3SXpRcjJERVI1N3hsTkhkYWVHQlo3RjV2dlg4WU4zTHlNZkdTeU12cDVpQ2VNaW5qWjJWUzdTX0xGUWthcEc3VnQwWThRSnFRdFZDMkFnQVdncjJNWnRRODRLdTVrM24xOE55ekN2eFA3blJDZw?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2026-12-11T10:51:57+00:00",
+   "latest": "2026-12-11T10:51:57+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "IEA dims hopes for a 2027 oil supply rebound as tanker attacks threaten recovery",
+   "link": "https://www.cnbc.com/2026/12/11/iea-oil-supply-demand-iran-russia-prices.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-11T10:32:28+00:00",
+   "latest": "2026-12-11T10:32:28+00:00",
+   "desc": "The IEA cut its 2027 global oil supply forecast by 1.3 million barrels per day, citing rising security risks and a lack of OPEC+ production targets.",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Trump Tariffs Eroding US Standing in Global South, Survey Shows",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNRlY0MGNVeW0xQXF4UTBWc0Y2X2ZuODFub3NEbFlJRXpmbVdyT0RzQWczVEJ5RDNUNF9ucXpScFhwSU9YcVF5UHlCaU1HcmhnV3ZpWVlEY2lOVDFtUUdZTm51VFExY3d3Z3h1dFZsWG9mVWdvRlIzSDJPcHFhUnBXRl80U190R2pRdG5wV1A1UXMzZFBUdEJvZEc3MmZFQktUVU1ONXpaS2pBd1J0VHFPZm4wZw?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "when": "2026-12-11T07:51:00+00:00",
+   "latest": "2026-12-11T07:51:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Trump cyber director nominee Kirsten Davies says threat level greatest in 'history'",
+   "link": "https://www.cnbc.com/2026/12/10/trump-cyber-nominee-kirsten-davies-ai-threat-level.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-10T23:09:59+00:00",
+   "latest": "2026-12-10T23:09:59+00:00",
+   "desc": "Kirsten Davies, the nominee to be the top U.S. cybersecurity official, sounded the alarm on threats at her confirmation hearing.",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "AI Boom’s Next Test May Be Profits, Not Spending, Saxo Strategist Says — Higher Rates Put Financing In Focus",
+   "link": "https://stocktwits.com/news-articles/markets/equity/ai-boom-s-next-test-may-be-profits-not-spending-saxo-strategist-says-higher-rates-put-financing-in-focus/cN58e2ER9yB?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T11:32:12+00:00",
+   "latest": "2026-12-11T11:32:12+00:00",
+   "desc": "Portfolios spread across chipmakers, data center operators, industrial equipment makers and power utilities may be less diversified than they look, according to Saxo Bank.",
+   "n_sources": 1,
+   "score": 7
+  },
+  {
+   "topic": "经济数据",
+   "title": "What Did Casey's Quarter Change For Shareholders?",
+   "link": "https://www.trefis.com/stock/casy/articles/634036/what-did-casey-s-quarter-change-for-shareholders/2026-12-11?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-11T11:23:36+00:00",
+   "latest": "2026-12-11T11:23:36+00:00",
+   "desc": "Today's big story: Why Love The Yo-Yo Economy.",
+   "n_sources": 1,
+   "score": 7
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "Stock Market Outlook: Why a Violent End to 2026 Could Lead to a Solid 2027",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBYSjdMU3lValA0VC1mNkttTW1TcDZlSUhMLW5GUDFDTXo5UFJ4NkNhVXFBc2wtMnRhTTM5NGZqSzJrMGtlc0U1eUp1aml1OVpVZzVvMnEzRTVHUjZHU3NNRVJiRGsyRkFrMUd2X01XaFZoeTR5OXc?oc=5",
+   "source": "Barron's",
+   "sources": [
+    "Barron's"
+   ],
+   "when": "2026-12-11T10:15:00+00:00",
+   "latest": "2026-12-11T10:15:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 7
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "AAPL Stock Quote Price and Forecast",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE00U3JoRzhkckt5aVFxb1NVNnBndWhrcDM5N0NqUzZGUk8xQk04OF9jVWRULXh2RmlJaGpTS1FJWEREaUlNUnhfSHk2cm53NllX?oc=5",
+   "source": "CNN",
+   "sources": [
+    "CNN"
+   ],
+   "when": "2026-12-11T08:23:09+00:00",
+   "latest": "2026-12-11T09:00:54+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 7
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "Quantumania: How quantum computers work and why they could threaten digital security",
+   "link": "https://www.cnbc.com/2026/12/11/quantum-computing-digital-security-threat.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-11T06:02:14+00:00",
+   "latest": "2026-12-11T06:02:14+00:00",
+   "desc": "Here's how quantum computers could break some of today's encryption and why AI discoveries are prompting companies to upgrade their digital defenses.",
+   "n_sources": 1,
+   "score": 7
+  },
+  {
+   "topic": "地缘政治",
+   "title": "Michigan auto industry under pressure from China, Southern states",
+   "link": "https://www.cnbc.com/2026/12/10/michigan-auto-industry-competition.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-10T21:00:01+00:00",
+   "latest": "2026-12-10T21:00:01+00:00",
+   "desc": "Michigan is the home of the \"Motor City,\" but a new report finds the state needs to move faster to counter rising competition from China and Southern states.",
+   "n_sources": 1,
+   "score": 7
+  }
+ ],
+ "checks": [
+  {
+   "name": "新闻来源",
+   "ok": true,
+   "critical": false,
+   "detail": "16/16 个 RSS 成功"
+  },
+  {
+   "name": "新闻数量",
+   "ok": true,
+   "critical": false,
+   "detail": "窗口内 600 条标题，合并后 94 个事件"
+  },
+  {
+   "name": "多来源确认",
+   "ok": true,
+   "critical": false,
+   "detail": "4 个事件有 ≥2 家媒体报道"
+  }
+ ]
+}
