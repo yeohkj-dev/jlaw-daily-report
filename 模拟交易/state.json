@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-11",
- "updated": "2026-12-12 06:39",
+ "updated": "2026-12-12 19:59",
  "orders": [
   {
    "d": "2026-12-07",
@@ -150,20 +150,20 @@
   }
  ],
  "exch": {
-  "BTSG": "NASDAQ",
-  "DOCU": "NASDAQ",
-  "QQQM": "NASDAQ",
-  "SPY": "AMEX",
-  "CROX": "NASDAQ",
-  "ORKA": "NASDAQ",
-  "ZETA": "NYSE",
-  "ICLR": "NASDAQ",
-  "BOX": "NYSE",
   "TGTX": "NASDAQ",
   "PCOR": "NYSE",
   "RVTY": "NYSE",
+  "BTSG": "NASDAQ",
   "U": "NYSE",
-  "GKOS": "NYSE"
+  "ICLR": "NASDAQ",
+  "CROX": "NASDAQ",
+  "SPY": "AMEX",
+  "ORKA": "NASDAQ",
+  "GKOS": "NYSE",
+  "QQQM": "NASDAQ",
+  "DOCU": "NASDAQ",
+  "BOX": "NYSE",
+  "ZETA": "NYSE"
  },
  "checks": [
   {
