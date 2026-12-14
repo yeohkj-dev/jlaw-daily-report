@@ -3027,17 +3027,17 @@
 "TXT": [
 "Industrials",
 "Aerospace & Defense",
-"2026-10-29"
+"2026-12-14"
 ],
 "CSL": [
 "Industrials",
 "Building Products & Equipment",
-"2026-10-29"
+"2026-12-14"
 ],
 "GKOS": [
 "Healthcare",
 "Medical Devices",
-"2026-10-29"
+"2026-12-14"
 ],
 "GDDY": [
 "Technology",
@@ -3238,5 +3238,10 @@
 "Consumer Defensive",
 "Household & Personal Products",
 "2026-12-10"
+],
+"RPM": [
+"Basic Materials",
+"Specialty Chemicals",
+"2026-12-14"
 ]
 }
