@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-14",
- "updated": "2026-12-15 06:40",
+ "updated": "2026-12-16 00:16",
  "orders": [
   {
    "d": "2026-12-07",
@@ -168,20 +168,20 @@
   }
  ],
  "exch": {
-  "PCOR": "NYSE",
-  "BOX": "NYSE",
-  "ZETA": "NYSE",
-  "BTSG": "NASDAQ",
-  "TGTX": "NASDAQ",
-  "DOCU": "NASDAQ",
-  "SPY": "AMEX",
-  "RVTY": "NYSE",
-  "U": "NYSE",
-  "CROX": "NASDAQ",
-  "ORKA": "NASDAQ",
-  "ICLR": "NASDAQ",
   "QQQM": "NASDAQ",
-  "GKOS": "NYSE"
+  "GKOS": "NYSE",
+  "ORKA": "NASDAQ",
+  "SPY": "AMEX",
+  "ICLR": "NASDAQ",
+  "PCOR": "NYSE",
+  "DOCU": "NASDAQ",
+  "RVTY": "NYSE",
+  "CROX": "NASDAQ",
+  "TGTX": "NASDAQ",
+  "U": "NYSE",
+  "BTSG": "NASDAQ",
+  "ZETA": "NYSE",
+  "BOX": "NYSE"
  },
  "checks": [
   {
@@ -200,13 +200,13 @@
    "name": "QQQM 收盘",
    "ok": true,
    "critical": false,
-   "detail": "Yahoo 260.22 vs TradingView 260.22"
+   "detail": "Yahoo 260.22 vs TradingView 260.09"
   },
   {
    "name": "SPY 收盘",
    "ok": true,
    "critical": false,
-   "detail": "Yahoo 697.43 vs TradingView 697.43"
+   "detail": "Yahoo 697.43 vs TradingView 694.08"
   },
   {
    "name": "订单记录",
