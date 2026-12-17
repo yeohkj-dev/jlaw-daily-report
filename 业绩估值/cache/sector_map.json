@@ -2467,7 +2467,7 @@
 "PS": [
 "Financial Services",
 "Asset Management",
-"2026-10-28"
+"2026-12-17"
 ],
 "PAA": [
 "Energy",
@@ -3248,5 +3248,10 @@
 "Industrials",
 "Building Products & Equipment",
 "2026-12-15"
+],
+"FN": [
+"Technology",
+"Electronic Components",
+"2026-12-17"
 ]
 }
