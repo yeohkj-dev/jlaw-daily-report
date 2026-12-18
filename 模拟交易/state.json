@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-17",
- "updated": "2026-12-18 06:39",
+ "asof": "2026-12-18",
+ "updated": "2026-12-19 06:40",
  "orders": [
   {
    "d": "2026-12-07",
@@ -14,13 +14,13 @@
    "rec": "2026-12-11 19:48"
   }
  ],
- "days": 9,
+ "days": 10,
  "finished": false,
- "equity": 2064.1,
- "ret": 0.03204999999999991,
+ "equity": 2095.72,
+ "ret": 0.04785999999999979,
  "bench_ret": {
-  "QQQM": 0.03204973206229189,
-  "SPY": -0.007891138728468694
+  "QQQM": 0.04785864128617434,
+  "SPY": 0.003490369654834735
  },
  "bench_curve": {
   "QQQM": {
@@ -32,7 +32,8 @@
    "2026-12-14": 1954.3005829974325,
    "2026-12-15": 1937.252543523118,
    "2026-12-16": 1975.2540658209305,
-   "2026-12-17": 2064.099464124584
+   "2026-12-17": 2064.099464124584,
+   "2026-12-18": 2095.7172825723487
   },
   "SPY": {
    "2026-12-07": 1989.7360296379975,
@@ -43,7 +44,8 @@
    "2026-12-14": 1924.3164384016109,
    "2026-12-15": 1899.870378388337,
    "2026-12-16": 1920.7848094316437,
-   "2026-12-17": 1984.2177225430626
+   "2026-12-17": 1984.2177225430626,
+   "2026-12-18": 2006.9807393096694
   }
  },
  "curve": [
@@ -100,25 +102,30 @@
    "eq": 2064.1,
    "base": 2064.1,
    "n": 0
+  },
+  {
+   "d": "2026-12-18",
+   "eq": 2095.72,
+   "base": 2095.72,
+   "n": 0
   }
  ],
  "closed": [],
  "open": [],
  "base_sh": 7.510185895894724,
- "base_last": 274.8399963378906,
- "base_val": 2064.1,
+ "base_last": 279.04998779296875,
+ "base_val": 2095.72,
  "spy_up": false,
  "next": {
-  "list_date": "2026-12-17",
+  "list_date": "2026-12-18",
   "rows": [
-   "BOX",
-   "PCOR"
+   "BOX"
   ],
   "spy_up": false,
   "sell": [],
   "buy": [],
   "skip": [],
-  "slot": 258.0125
+  "slot": 261.965
  },
  "log": [
   {
@@ -215,51 +222,59 @@
     "QLYS",
     "BOX"
    ]
+  },
+  {
+   "d": "2026-12-18",
+   "what": "2026-12-17 名单 2 只（BOX、PCOR），但 SPY 在 200 天线下面 → 不买新的",
+   "syms": [
+    "BOX",
+    "PCOR"
+   ]
   }
  ],
  "exch": {
-  "RVTY": "NYSE",
-  "TENB": "NASDAQ",
-  "QQQM": "NASDAQ",
-  "BOX": "NYSE",
   "PCOR": "NYSE",
-  "CROX": "NASDAQ",
-  "ZETA": "NYSE",
-  "ORKA": "NASDAQ",
-  "REGN": "NASDAQ",
+  "TGTX": "NASDAQ",
   "BTSG": "NASDAQ",
-  "SPY": "AMEX",
-  "ICLR": "NASDAQ",
+  "GKOS": "NYSE",
   "QLYS": "NASDAQ",
+  "CROX": "NASDAQ",
   "DOCU": "NASDAQ",
   "U": "NYSE",
-  "TGTX": "NASDAQ",
-  "GKOS": "NYSE"
+  "BOX": "NYSE",
+  "REGN": "NASDAQ",
+  "ZETA": "NYSE",
+  "RVTY": "NYSE",
+  "SPY": "AMEX",
+  "TENB": "NASDAQ",
+  "QQQM": "NASDAQ",
+  "ICLR": "NASDAQ",
+  "ORKA": "NASDAQ"
  },
  "checks": [
   {
    "name": "名单收盘价",
    "ok": true,
    "critical": false,
-   "detail": "44 笔名单收盘价和 Yahoo 同一天收盘一致（≤0.3%，确认名单日期对）"
+   "detail": "45 笔名单收盘价和 Yahoo 同一天收盘一致（≤0.3%，确认名单日期对）"
   },
   {
    "name": "SPY 200 天线",
    "ok": true,
    "critical": false,
-   "detail": "13 天名单写的和 Yahoo 自己算的一致"
+   "detail": "14 天名单写的和 Yahoo 自己算的一致"
   },
   {
    "name": "QQQM 收盘",
    "ok": true,
    "critical": false,
-   "detail": "Yahoo 274.84 vs TradingView 274.84"
+   "detail": "Yahoo 279.05 vs TradingView 279.05"
   },
   {
    "name": "SPY 收盘",
    "ok": true,
    "critical": false,
-   "detail": "Yahoo 719.14 vs TradingView 719.14"
+   "detail": "Yahoo 727.39 vs TradingView 727.39"
   },
   {
    "name": "订单记录",
