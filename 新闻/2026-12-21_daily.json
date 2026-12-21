@@ -1,0 +1,879 @@
+{
+ "mode": "daily",
+ "generated": "2026-12-21T22:40:47.518627+00:00",
+ "window_start": "2026-12-20T22:40:47.518627+00:00",
+ "stories": [
+  {
+   "topic": "美联储 / 利率",
+   "title": "Is Santa real? Goldman Sachs says these forces could drive a stock-market rally into the end of the year.",
+   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQQlc2ZFBBc0RWLUEzUFVhQTU4NThKRHYyMllPZEN2S1k2M2FhYk40VHNZbDExMzJvemxldTVoVjFxN3JxY21WNTM3SXBuVDEwc19iNEdldTdRZy1pbGxvQlpoZHF6cDZMZGdKNDUzc0JSZGs4LXY2a1BLUXFDai1mWnZtY2FfcEJOc1FWWF9keVFvMm1PNXJKdFZfRmxsdjBsNHJYYlBEX1JhT2RZZDludk9uMms1aGI4MlFyLUV1Z2NQQW5BUlg4MFgxdGVybGY2NTNEclFPcER5YzJEUjFFYg?oc=5",
+   "source": "MarketWatch",
+   "sources": [
+    "Barron's",
+    "MarketWatch",
+    "Morningstar",
+    "Yahoo Finance",
+    "Yahoo Finance UK"
+   ],
+   "when": "2026-12-20T22:43:02+00:00",
+   "latest": "2026-12-21T21:04:16+00:00",
+   "desc": "",
+   "n_sources": 5,
+   "score": 44
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Gold slips to near three-week low as rate-hike bets lift yields",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxON0U1M2tLblctOU9HdXhNVHVFRy1TazNBdll6MWJBTTd4Z2c0dWRldmJFQWJmU25UbjBoNWw3b2t4UzZ5RnJnOUNjaEVDSGc2VHA1TUlpb0x3Q1NFeS1rQ2RhaHFvM0lOeWViRFFUQXZBSjhRbkgzay15ci1JclFyS1JR0gGHAUFVX3lxTE1Ga1NJNFVHYVNvcXlEMkxrVFNHTWpUanNMS21KQTBVM3ltX1ZuNDEwOHhNVUVxeDVkalhHaDNFTERZcGdScXpBSHVxYkRCYThWTEpfRW9QdTc0QnlJMGtlaS1DeG1CaWQ5dVFiUVpUREZlRUV0RS1oTEFBUW1rX1N5MUZXU3JwQQ?oc=5",
+   "source": "CNBC",
+   "sources": [
+    "Bloomberg.com",
+    "CNBC",
+    "Nasdaq",
+    "Yahoo Finance",
+    "Yahoo Finance UK"
+   ],
+   "when": "2026-12-20T23:28:00+00:00",
+   "latest": "2026-12-21T22:14:00+00:00",
+   "desc": "",
+   "n_sources": 5,
+   "score": 43
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays",
+   "link": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-21T03:57:31+00:00",
+   "latest": "2026-12-21T21:07:17+00:00",
+   "desc": "U.S. Treasury yields were higher again on Monday as investors looked ahead to a key inflation reading and a holiday-shortened trading week.",
+   "n_sources": 1,
+   "score": 28
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Stock futures tick higher after Wall Street posts winning week",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPY3R0aVhBQnc4Zi1JSjVKdjBobVZid3I4ZDhRa0hoUk5NNUFETHJJR1lXbXYxN2ZURnpxNkk0akRfNHNVek5MZlhBZGxOTGNoZ1pBZWE1eVVwUEU4QmU5UEFmSlVsbFlYN080RUV0WFJncUFRM1ZCNUJxNy1RSDh0NEM3MHp1Z2NSVW9VZGxoZ3hBc05hRDl6c0ppNTdVM2t3THptai1ER2w?oc=5",
+   "source": "CNBC",
+   "sources": [
+    "CNBC",
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T09:14:38+00:00",
+   "latest": "2026-12-21T22:07:01+00:00",
+   "desc": "(Updates with index/price moves, macroeconomic data, and company news from the first paragraph.)",
+   "n_sources": 2,
+   "score": 26
+  },
+  {
+   "topic": "通胀",
+   "title": "Wall Street and oil gain as investors eye AI, inflation risks",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2026-12-21T13:32:58+00:00",
+   "latest": "2026-12-21T21:36:03+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 23
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
+   "link": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-21T22:08:11+00:00",
+   "latest": "2026-12-21T22:08:11+00:00",
+   "desc": "Amid Nvidia CEO Jensen Huang's scandal, lawmakers renewed a push to crack down on China's access to advanced AI chips.",
+   "n_sources": 1,
+   "score": 20
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Fed’s Favorite Inflation Gauge to Cement Tightening Plans",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxORGJFUENsSmtnSVZobzRtMVk1bEFSS1dQSXJqcmJNTk5lT1V2Sm5PUVpIY2xRMWZiMXQyLXlBdW1WUlpNRUhLZmRzbWVrX3BjTmQ1S1pUUG5FQVo4Z3ZYaEdvM0otclRieEpLX2VwYm1yX0NkRFJWUTN2bk0zT05aRkVYSjUza2s2TUVGdEZXR2I2YVlXSDFhdHgxMFl1eGFwT2xNa1YwVmlXS2FHNVhGdg?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "when": "2026-12-21T22:31:32+00:00",
+   "latest": "2026-12-21T22:31:32+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 19
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "PCE Inflation Report: Prices May Have Stopped Rising in November. The Fed Might Hike Anyway",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcVN5djFVQ1FyajJNN3Rtc09ZWlZreHVyVDZwcVlGbnFoaFN3aDF6bmhrenV6TkJfMWRzbHgwTlQ5dGxLeXAwbUROU0ZpYmM3QUVId1NHa2xIOS05QlI4bm5CWm9PdUtzWXhLMmNXQ2VpS2IyUU5kTzM0eU45NWJRY2lKMDJtWm1sNl9Sc3BjSTNtdTRtTTNkenlSeUE?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T17:43:00+00:00",
+   "latest": "2026-12-21T17:43:11+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 19
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Higher yields are only half the story. Why bond pros see more upside in 2027",
+   "link": "https://www.cnbc.com/2026/12/21/2027-bond-market-outlook.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-21T10:29:41+00:00",
+   "latest": "2026-12-21T10:29:41+00:00",
+   "desc": "Bond managers say higher yields could boost income in 2027. Two favor five- to seven-year bonds, and easing inflation could lift prices.",
+   "n_sources": 1,
+   "score": 19
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Gold drops again as U.S. 10-year Treasury yield rises to near two-week high (GLD:NYSEARCA)",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQV1lIbmhpdFBwVkFHVk5ZMlFELVBGVnZIU2pkdnN0WUlGYy1NZmJaRWJ1S1JZZ3lJTDdPaTIzMHRLWGVFbnBJUkJVYXNiUS1Fb2tYbklwNEtYWEhKdXpaWmo4SHhxMkx6dW8zU19WVHlIVXM2SDlEQUtBTmo4QkVxU2MtZnVMODMwX2ZOSDN4MFZYNk5iRUZNYW1RXzMzZUp6WF9nNERKR08wa29Pc2FlVQ?oc=5",
+   "source": "Seeking Alpha",
+   "sources": [
+    "Seeking Alpha"
+   ],
+   "when": "2026-12-21T06:05:28+00:00",
+   "latest": "2026-12-21T22:30:36+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 16
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "Cantor Fitzgerald downgrades four AI infrastructure stocks: what to monitor",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/cantor-fitzgerald-downgrades-four-ai-212100044.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T21:21:00+00:00",
+   "latest": "2026-12-21T21:21:00+00:00",
+   "desc": "Investing.com -- On Monday, Dec 21, 2026, Cantor Fitzgerald downgraded four AI-infrastructure names in one morning. The cause was financing and execution risk at each company, not a market-wide AI sell-off. The S&P 500 has gained 0.6% today. Prices below are a",
+   "n_sources": 1,
+   "score": 16
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Gold slips to near three-week low as rate-hike bets lift yields",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVzMxdUZabDhHRUlxMG4wWTI1d1Q2UzRyZlRPSnozakFyRjZ0cHI2Zm5Bakc4dFdwU0JnNGFEYjlvVmVUM3c5THlWdUhiTDh3NjFkYWJuU0R5WVR4U0I4SFJlQTN4dFVFQTNRVEEzMDRWcE9USW1FdnEyT09kZ2tmQy1pMlBnZmJXNXo5QmxsWnFtX21td0V4NE4tMkFUTnpqMFE?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2026-12-21T19:18:35+00:00",
+   "latest": "2026-12-21T19:18:35+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 16
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Congress passes bill to ban prediction market event contracts on terrorism, death, war & military operations",
+   "link": "https://www.cnbc.com/2026/12/21/congress-passes-first-prediction-market-bill.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-21T21:13:10+00:00",
+   "latest": "2026-12-21T21:13:10+00:00",
+   "desc": "The bill passed the House by voice vote on Monday after requests from the American Gaming Association to vote against it.",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "UK, EU Dodge 10% EV Tariff: Deal Holds Through 2028",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQNkFrUks2djgxVnBXT0gwYlZWWi13UXhJc0pZel9adS1oTER1UmtNR3NqbUZjRDB2VE9IV3hjam5LQVY4QW9oNFdHOUJZZjVxMkZPVVo0UmhfT0F5OXphZWxrVXlNWDdXUU1ycWNwVjgta1ZJQkt6ZGVSeEJCQ19FSENVOEYwNnhYaFJEbg?oc=5",
+   "source": "shattered.io",
+   "sources": [
+    "POLITICO.eu"
+   ],
+   "when": "2026-12-21T15:40:00+00:00",
+   "latest": "2026-12-21T17:16:37+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Capital One to buy Cars.com for about $993 million",
+   "link": "https://www.cnbc.com/2026/12/21/capital-one-cars-dot-com-acquisition.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-21T15:00:49+00:00",
+   "latest": "2026-12-21T21:05:55+00:00",
+   "desc": "The acquisition will expand Capital One Auto's portfolio beyond Auto Navigator and Dealer Navigator.",
+   "n_sources": 1,
+   "score": 14
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "No electric car tariffs for now as EU and Britain ease Brexit rules",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQbjVGc0xMOHpjQXFHQnJxb0o4M19Qb3JWMGc4am5meVNoTWNZMFF4dFhMTDJNYWlsb2J1SzNaUWVvZExVdG96QjZSMnBmTU9uMkRUQm9VWmRwTHZndmE3TFlFbTVkWkw0SDcxMGFlbjNHaGVLRS00dDNLNHp4TW1NUEpnTkJJYWNCdERSZ3l1NV9BOTZ0SjdB?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Bloomberg.com",
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T15:37:08+00:00",
+   "latest": "2026-12-21T18:03:28+00:00",
+   "desc": "",
+   "n_sources": 2,
+   "score": 14
+  },
+  {
+   "topic": "地缘政治",
+   "title": "Oil settles higher as Middle East attacks outweigh concerns about oversupply",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUHNlU3BuNXQ1OGE0LWNwOXEzVkR2Q210WF90RHFPaFkyOXFfM0pDZl9UMm1xeEFtczF2UWFmVHNkYUI0dDBPNURKOExSSG1BUXlXb0ZNc052WEtHV2dPYm9GWkNmclFKSURvSnBCWUVrX0lIZ0o0MXhvWFB6ZTRRX1k3WWM0SERsYXkzSi04WloydnNCc0hFRTdDdXkxdTBZZ2RCMEthdW1aX21hZFQwbC13?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2026-12-21T20:26:06+00:00",
+   "latest": "2026-12-21T20:26:06+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 13
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "President Donald Trump Is About to Enter the Third Year of His Presidency. History Has Fantastic News for Stock Market Investors",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZmNGS3VJLUQyREUtVHVaTnpOaVdZZlZnR3JHVWdNa1YzcFhWb3pueXlrOTR1ajFVZGdUTE93ZVRuWVp2bHZzcWtDWTUwUS1lX1V0Z0VVYTloaFk4N1VHNHZ4bTFqeGwzdV9lU1VFZGVnQmtkMDQ0Z3Z2Y0ptcVo0TXJnSUFMRHhVZXpOeVBlVkpwVG1PNXhUTTBKbUd4REo3?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T16:00:01+00:00",
+   "latest": "2026-12-21T16:20:01+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 13
+  },
+  {
+   "topic": "地缘政治",
+   "title": "Washington moves to curb foreign access to AI chips. What it means for Nvidia and the U.S.-China trade truce.",
+   "link": "https://www.marketwatch.com/story/washingtons-on-track-to-curb-foreign-access-to-ai-chips-what-it-means-for-nvidia-and-the-u-s-china-trade-truce-a449ba26?mod=mw_rss_topstories",
+   "source": "MarketWatch",
+   "sources": [
+    "MarketWatch"
+   ],
+   "when": "2026-12-21T22:07:00+00:00",
+   "latest": "2026-12-21T22:07:00+00:00",
+   "desc": "The House approved an export-controls package after the Senate gave its OK over the weekend.",
+   "n_sources": 1,
+   "score": 12
+  },
+  {
+   "topic": "地缘政治",
+   "title": "Amazon strikes AI shopping deal with Instinct, ending ban on outside agents",
+   "link": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-21T15:53:48+00:00",
+   "latest": "2026-12-21T15:53:48+00:00",
+   "desc": "It marks a major reversal for Amazon, which has blocked all external AI agents from accessing its site.",
+   "n_sources": 1,
+   "score": 12
+  },
+  {
+   "topic": "地缘政治",
+   "title": "Dow Jones Futures Rise, Add To Big Market Rally; CrowdStrike, Tesla, SpaceX Among 17 Buys",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaF9nRldGbHFMa0lpZldjUXRIeWhwNGViQnpUMG90UlU0cFJTWGFTOXBURXB5QXM2RS12WWhxVktKQTgtR1dXdDNvWnRyOTB1VFJxZXh5eklIWGJqaUkybTdxU251UTBfUmpCNU9GOFpubVdwNk9SUFhtRWlMc2RBcllrMzJhc3JjYU9yVVZGZEtYLTN2Qjl4eTFJeGVJUHpNTVowb0ppLUxkUldCM0VRMXV0ZzNsdw?oc=5",
+   "source": "Investor's Business Daily",
+   "sources": [
+    "Investor's Business Daily"
+   ],
+   "when": "2026-12-21T13:08:00+00:00",
+   "latest": "2026-12-21T13:08:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 12
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "Freight sector outlook for 2027: XPO, CSX, and rail stocks after the cycle turn",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/freight-sector-outlook-2027-xpo-212617160.html?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T21:26:17+00:00",
+   "latest": "2026-12-21T21:26:17+00:00",
+   "desc": "Investing.com -- The freight market has moved from a late downcycle to early recovery, and the consensus view is that 2027 is the year this matures. Jefferies says transport stocks rose 24% through November 2026, against 7% for the S&P 500. Its Dec 8 note expe",
+   "n_sources": 1,
+   "score": 11
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "The S&P 500 Rose 1% Three Days Straight",
+   "link": "https://www.trefis.com/stock/spy/articles/636963/the-s-p-500-rose-1-three-days-straight-after-39-such-runs-since-1950-it-was-up-a-year-late/2026-12-21?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T20:40:16+00:00",
+   "latest": "2026-12-21T20:50:04+00:00",
+   "desc": "The S&P 500 rose more than 1% three days in a row to the December 18 close, a run it had put together 39 times before since 1950, and this one came after a fall rather than as a Santa rally. Most of those runs, 35 of 39, also began 5% or more below the 52-week",
+   "n_sources": 1,
+   "score": 11
+  },
+  {
+   "topic": "能源 / 大宗",
+   "title": "Oil Futures Rebound Amid Gulf Shipping Threats",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOYnhhelk5eER4Z0FrV1huWVJpUmg3bUhnLW9IUmdLWEFaOTFTSm9nYUpySm5NOTBrNFZZdzR6aHZKOUQ4LVFZblYzVGI0aEdVWm02SUFUZkVYVUx1dHpzaGR4Si1XWG5WY1MtOEJSbDM0cXR1bml4VzA3dVRaTTBDcHRmWUhlYVFFSkJlcnMybWNXbFo3NENhc3JIZ19vQWNrRHZIVlZZMFZ0S2gweEZr?oc=5",
+   "source": "WSJ",
+   "sources": [
+    "WSJ"
+   ],
+   "when": "2026-12-21T19:57:47+00:00",
+   "latest": "2026-12-21T19:57:47+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 11
+  },
+  {
+   "topic": "能源 / 大宗",
+   "title": "How wealthy investors use stock market volatility to save on taxes",
+   "link": "https://www.cnbc.com/2026/12/21/how-wealthy-investors-use-stock-market-volatility-to-save-on-taxes.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-21T13:00:01+00:00",
+   "latest": "2026-12-21T19:09:18+00:00",
+   "desc": "Volatility in the stock market may have a silver lining for wealthy investors: more opportunities to harvest losses and lower their tax bills.",
+   "n_sources": 1,
+   "score": 11
+  },
+  {
+   "topic": "能源 / 大宗",
+   "title": "Goldman and two other banks see a solar rebound in 2027. Here are their stock picks",
+   "link": "https://www.cnbc.com/2026/12/21/solar-rebound-2027-favorite-stocks.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-21T18:27:13+00:00",
+   "latest": "2026-12-21T18:27:13+00:00",
+   "desc": "Goldman, JPMorgan and Deutsche Bank see a solar comeback as the political landscape shifts. We review their favorite stocks.",
+   "n_sources": 1,
+   "score": 11
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "S&P 500 climbs 0.66% to 7,349.16, extends four-session winning streak",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBqUGYtVENTMklPNTVtTm5tTnpQcHk1dEtPN21vNEFVLXVmWW0tdURJV3VhenRnOHVucjdvWjZ0ZV93U2tHNjFMYmdqM3hVb1ZYeGJoOXpkcGpHMi1ObmlJTXg0UEpLSWZqMTN3?oc=5",
+   "source": "CEO Economy",
+   "sources": [
+    "WSJ"
+   ],
+   "when": "2026-12-21T19:40:00+00:00",
+   "latest": "2026-12-21T22:26:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "'Fast Money' traders talk what's ahead for the Federal Reserve in 2027",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNWFNzRktSeGNpTDlkOG5IQUR2Z2c1TDRJRmVlUklIOUQ0cXhlNnU2OGVFb2hPc2Y4LTZTelpzbng5ckhpM3JEVmMtOVMzNVc5WmV2YkkyQnljNHhzOUhvTHJuMjlfYmxZVVo3ZFdVdHRidnVaeDlYcG1tcmxucm9IRzFHMmFEc3owWld0eDlPTGF3a2lMdmRRQWxKZkF1emNfemVRUzd3MjUzMlBJeWVJ?oc=5",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-21T22:20:55+00:00",
+   "latest": "2026-12-21T22:20:55+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Stock Market Today, Dec. 21: Google Parent Alphabet Rises on Praise for Gemini Helium AI Model",
+   "link": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-today-dec-21-google-parent-alphabet-rises-on-praise-for-gemini-helium-ai-model/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T22:00:15+00:00",
+   "latest": "2026-12-21T22:20:15+00:00",
+   "desc": "Alphabet's rally ties to fresh AI momentum as investors watch whether cloud demand keeps pace, today, Dec. 21, 2026.",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Asian Tech Stocks May Decline as AI Rally Wavers: Markets Wrap",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNTY0WnI4dFZFcmNnUW9UaS1EeGlsZnNJMWF6Vi1nbktQSWpiRUlKMmwwdnh1R0VzSldLMTlrT0pfYWV0Rzg3RXlnR0txQVA3WGRTUEVVMnI4cW1ORnRLNHM3X040OUtRQThaU0VyallDMlpCSjdRdTdMdEJCQnNRWFlyZzFYU1lEUDE2dERqa3pYWjA?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "when": "2026-12-21T22:06:56+00:00",
+   "latest": "2026-12-21T22:06:56+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "From $1,000 to More Than $12,000 in a Decade: Apple’s Run Continues, With Shares Up More Than 20% in 2026",
+   "link": "https://247wallst.com/investing/2026/12/21/from-1000-to-more-than-12000-in-a-decade-apples-run-continues-with-shares-up-more-than-20-in-2026/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T21:51:48+00:00",
+   "latest": "2026-12-21T21:51:48+00:00",
+   "desc": "Apple rewarded patient shareholders handsomely, but the same stock now trades at a premium with memory costs squeezing margins and a new CEO betting on foldables and Siri AI. Can the next decade possibly keep pace?",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Prediction: Nvidia Stock Will Be Here 1 Year From Now",
+   "link": "https://www.fool.com/investing/2026/12/21/prediction-nvidia-stock-will-be-here-1-year-from-now/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T21:35:01+00:00",
+   "latest": "2026-12-21T21:35:01+00:00",
+   "desc": "The AI chipmaker looks deeply undervalued relative to its growth potential.",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Alphabet’s stock gets a much-needed jolt from rapid-fire AI launches",
+   "link": "https://www.marketwatch.com/story/alphabets-stock-gets-a-much-needed-jolt-from-rapid-fire-ai-launches-e8eedc5c?mod=mw_rss_topstories",
+   "source": "MarketWatch",
+   "sources": [
+    "MarketWatch"
+   ],
+   "when": "2026-12-21T21:30:00+00:00",
+   "latest": "2026-12-21T21:30:00+00:00",
+   "desc": "The launch of Gemini Agent and new AI models is helping Google flip a sluggish 2026 narrative.",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Tech Stocks Rebound For the Fourth Straight Session. Markets Rose Again.",
+   "link": "https://www.ibtimes.com/stocks-rise-bank-america-oversold-signal-ai-risks-3811156?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T21:05:01+00:00",
+   "latest": "2026-12-21T21:05:01+00:00",
+   "desc": "U.S. stocks extended their late-December rebound, with the S&P 500 outperforming as Bank of America identified an oversold signal, while AI and cybersecurity risks continued to concern investors.",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Fate of Fed's rate-projection chart uncertain as Warsh retools public communications",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOMTVrTHRHa014dG13al9odFAta1ZITGE2M3Ftd2EwZzh1TUxtNE9hS1I3a1lSWV9VLTdULXVOaU9vNnExZEwzSzJhTXRsYk5SRVo2TWh1anNPSmRiUWVhRzBRQ3hURDdaRFEyT1lBaUJaTFlUS05XOHhpYklSUHZOZnh3RWNBMndoVUdGcUlkT3FlS2tNN2JMQ2FTMF9Rd21pUjZRcGluSTMzV3VHcUNseVYzLXkzLXpVbUtUZjBpbWNwWU9veVNjZnZB?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2026-12-21T20:35:27+00:00",
+   "latest": "2026-12-21T20:35:27+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Wall Street Analysts Say This AI Stock Could Double by the End of 2027",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQLTdESkNLcEgxTGEyLXoweGJiemdyOHRHTng0NzF3ZExfcGNiYVBzdG9FVUZqdGlaQU83X0NMSDZlTTk1VXEtMFNCOVM1ekNleC13bmdhTXF6aFdSNFVPS3FVU0wyUnhtR1VMUERuczVVaWpCNldqVGU5TVA0SDhOZlRrVWRqQ2tDall5MXpqdFQ?oc=5",
+   "source": "Nasdaq",
+   "sources": [
+    "Nasdaq"
+   ],
+   "when": "2026-12-21T19:42:00+00:00",
+   "latest": "2026-12-21T19:42:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Stock markets firmer on AI recovery",
+   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5fMUxXZ0VkRUl6R3NpNDdJWm5TZkw0LTJ0OXhnTWZyZmVKcFNOYmV5LWQweVc1TThDeDkweXdOZmhVZWlIbjQ0MWd4bw?oc=5",
+   "source": "AFP.com",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T14:57:25+00:00",
+   "latest": "2026-12-21T17:57:43+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Nvidia's $952 billion day leads the year that rewrote the record book for one-day stock swings: Chart of the Day",
+   "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQQ0JWdDhPN0ZzZi03bFRzcE1GdmZrMGNNakJYN0lGWFh5V2dBOGtNUzREVGJnOXpfVVFzeE02QnAxdEZxV2o4aml6a2xrRVN4bTJGakFCdllVUXNMdEZUSDBERFhKWWQ4Z2pKeEkxWGJKLXlaN1NOdDAzajlVTTRQVi13RGhZbVNCVF9VaDQzbF9aY0VEbEU2dHpraU9ZUXZOR2o4am13VzQwNXplYmpBVGU1YV83ck5NdkFvX1F6ckUzWlU2d2pwMno3VEYwTFh1R2xHcTlfendHODFrQzJUS1NKeHhpZ2NCTzVZVC1saXE2VEhZTk1ONTl3?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T13:30:11+00:00",
+   "latest": "2026-12-21T13:30:11+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Anthropic is joining the Nasdaq-100. What it means for index fund investors",
+   "link": "https://www.cnbc.com/2026/12/21/anthropic-nasdaq-100-index-funds.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-21T13:15:01+00:00",
+   "latest": "2026-12-21T13:15:01+00:00",
+   "desc": "The AI company will join the Nasdaq-100 index after the market close Friday. Many investors will own a slice of the stock by default.",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "The chief strategist at a $64 billion firm shares 4 trades to defend against looming rate hikes",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZjdoQ0tTcFlpZUw1SkJ3NnNlZnEzaHFtMVhBemJQdmFHazQ4Z3Z6MzRRYUUzeS1uNnpZVDNOMndJMGVsWlJsa0ZSTHVtTy1QV3duTVlsSkFJUDh4eVVtM0J0aThuTW1WaFp2UnB6Nmg5TDlXMnVrdWJGbnJ1bGtKS0p6RlRFcjg3N25Qcm1NcE80M2NkMDlZZ0x3UXc3empsZGdj?oc=5",
+   "source": "Business Insider",
+   "sources": [
+    "Business Insider"
+   ],
+   "when": "2026-12-21T10:15:00+00:00",
+   "latest": "2026-12-21T10:15:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Treasury options see record surge as traders position for yield drop (US10Y)",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPLUNBem1NZVdxZl96RWI3MXFLRlFTUVJxVWhyMUt5ZVV6VkFRaUVuekFLemlWRXFZTk84TFlfYTNwaF9kWFZfOXhaWHVkRU9QVF9PVFFUcmlpdmxRUWVLRkwyT003djc2T1huZEEtRVQ3Z29fWG5LV2hlVUZtMjU4LWM5cVFGUjBWTE9jNDVRR0syS3RPOUVnUnh0aklFVGJjUEFKM2NmMlRNZw?oc=5",
+   "source": "Seeking Alpha",
+   "sources": [
+    "Seeking Alpha"
+   ],
+   "when": "2026-12-21T09:58:35+00:00",
+   "latest": "2026-12-21T09:58:35+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "市场动态",
+   "title": "If a Stock Market Crash Is Coming, Warren Buffett Said This Is the No. 1 Move Investors Should Make",
+   "link": "https://www.fool.com/investing/2026/12/21/if-a-stock-market-crash-is-coming-warren-buffett-said-this-is-the-no-1-move-investors-should-make/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Nasdaq",
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T22:20:00+00:00",
+   "latest": "2026-12-21T22:20:01+00:00",
+   "desc": "Buffett's timeless advice is more relevant than ever right now.",
+   "n_sources": 2,
+   "score": 9
+  },
+  {
+   "topic": "市场动态",
+   "title": "The Stock Market Is Doing Something Right Now That Hasn't Been Witnessed in 85 Years, and History Says a Big Move Is Imminent",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNdENQUC1MVzRiUnlZM2RNNmJ6TWtVSGwwaHhENzhXZWNvY3dENVlnUEVsU3J0eXVuQ25yNUpGSVBuWC1jUEp4c1hsWU5UQjI1SGFRQVpYc09pNnI1TVNQM0RTdVE5MUhqb0lRYlZkY1Z2cE1iandQMmtab0RiWjRsbllUSEp1VU4wZnZaY2ZiUVZtQ20wZWxLOG1XZVZfdw?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Nasdaq",
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T09:24:00+00:00",
+   "latest": "2026-12-21T09:24:01+00:00",
+   "desc": "",
+   "n_sources": 2,
+   "score": 9
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "SpaceX shares hit Trump Accounts on Monday, earlier than expected",
+   "link": "https://www.cnbc.com/2026/12/21/spacex-trump-accounts.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-21T21:04:44+00:00",
+   "latest": "2026-12-21T21:04:44+00:00",
+   "desc": "Trump Account holders have started to receive the first widespread distribution of SpaceX shares.",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Cabinet Manufacturers: \"Industry is on the Brink of Collapse\" Without Promised 50% Section 232 Tariff on Imported Cabinets",
+   "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNM09DUkxyWGZRT3ZKMy1kVnRrcWhzSHBSTDRLQ1drLTJEUDA0a2M5SlNjSzEzbWdESmVCb1dhdnlzVVhsNzNJRThpNE9mWVBSSUtMVjVucEEtcExoMFRmYV9YYjNsWDJFZjN4VzMtbnZNelVnOUMyZFA1ODExR2lNUUF4eE9ha2dMMEFoRUhIenFkTVNLODEwRGdqR09DZUVieHByNlNCd0dVZk14cGtqcThYWWw4R0VaOS0zSkhFM28ycWo1ZE4ydGVETmFpazFTeEd1SHFXZnF3WWFPT3ZieUNZNUpkMURMTG9uampsVEo4MEJBWDNxVEhmLURQaGk3ZzFTejhrRktqb2M?oc=5",
+   "source": "Morningstar",
+   "sources": [
+    "Morningstar"
+   ],
+   "when": "2026-12-21T20:00:00+00:00",
+   "latest": "2026-12-21T20:00:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "EU Set to Cut Tariffs on Venezuelan Goods as Trade Surges",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNR1dDc0gxRkVTdDdGSFNtSGtwZTNuN1hyVDRBSWxSRTU1ZFhfTmdwS0ctRlJ3WmgwSmY5ak9hRlZGZTllcHlqandiaWNsSDBtX2VndURmbGhnOU8yTUxISTBvUlBxR1NhMnhTa3JYdnJyUllvbUI0YXNZTmgtb1JmWFlUdFl5X1N1cmRkQzR4Y29SdFZ0c1JScGhVYTYwVDJ5dUtpRUxDVkJmZldL?oc=5",
+   "source": "Bloomberg.com",
+   "sources": [
+    "Bloomberg.com"
+   ],
+   "when": "2026-12-21T17:49:26+00:00",
+   "latest": "2026-12-21T17:49:26+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "EXCLUSIVE: US bank regulators shelve long-awaited liquidity rules, sources say",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRmFRSmpiblJWN25iZTg2MEJUdE9GMHRXYVJfRC1LaEtYRjZVU2RUOWZBTlcyLW5DQm5BQzhSX3FxcUJSdl9zbnh6eXBRSXd0TXpjcTNHSjI4dWxJS3l4TlE5Z2o0SjU4SzJjVnEwM2RvM3ZEN1VvNE8tVUJlN2pLMHVSSHRMREZWNVJBWGd2S2hEY0pwZXQ0aFk0a3JPYzd6SFdlS1hiNjNfNGZ6VjdNemNsREp3enVYeFBr?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2026-12-21T17:01:55+00:00",
+   "latest": "2026-12-21T17:01:55+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Tariffs Threaten GM and Ford’s Lucrative Truck Businesses Again",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPQ2RLNFNmQUk1c3hiWjdpRV9hV0UtVWhGQnMyQXV3V1NmbDZnc2VQME1NT3o3Y0tVYWtLQTVHMTgyMVNpUEgwR0c2ZVdtQ1JtN1EzSmNMeHNUaXZ0NGR6V0R2Wk1jWHBVQ1g5bERwZlhqOGhiVVhqTkxGX2thQndNN3JKVQ?oc=5",
+   "source": "Barron's",
+   "sources": [
+    "Barron's"
+   ],
+   "when": "2026-12-21T15:35:00+00:00",
+   "latest": "2026-12-21T15:35:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "EU and UK approve plan to delay EV tariffs",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPdXZtZlFtNEZfSHdtR2xMMENkakQtdFZuTjVha0Y3N05kNGVGX0YzSGpkeWpuX2luOTRFdW9ndWNiMkFoeWtwOWM2bUdPRFRwMDR1cWJ3WlZEdVN6eVRPcEFMS1RwMFVsbC1KbW10MlA1b2psQ3ZUejJyYUR5bnFqQUlEcVk?oc=5",
+   "source": "Financial Times",
+   "sources": [
+    "Financial Times"
+   ],
+   "when": "2026-12-21T15:29:39+00:00",
+   "latest": "2026-12-21T15:29:39+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "EU, Britain pause EV trade rules for two years to avoid 10% tariffs",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNWtzNlR1Snptc20yTUhrdk90bXo2QjZEU0o3cFhIc0xBQUpyZkhhdjBRazhXLVh3Mnl1VTJzbnlpYV85c0dDV0QwcExzc2NtN2Z1TUtiTTdOek9zMWlpdVJRSFk4WWFWaXJEYnlXUDNUbDhtc1Z2Y1U4bm43MTdoNWVheEJMdFBhT1VXU1ZnNUhBRVcyVy1XNE5XRDQyMk5UWXdoZDdxZGJVOXdZZHc?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2026-12-21T15:26:55+00:00",
+   "latest": "2026-12-21T15:26:55+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "2027 Market Outlook: Why Stocks Could Keep Climbing",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcWNkOEVJV1NvVU03bWRmckYzUG1GVzJLTGE1c05kRjdUeWQ0TWxfZGxFX0R0N0RFZGx1RkprYl9FMjhmS3U4Zm5GWWMtMG1JSWN1ck82TExfRHN3ZkN1SzlkM3VtcTZrLWQ0bl9BUVFqWndVbGswODVOZnNmZkFTN2xvcUhUTnYtR21ldVlkcHNNMGV6WEpnbEJZRQ?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T21:23:00+00:00",
+   "latest": "2026-12-21T21:23:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 7
+  },
+  {
+   "topic": "地缘政治",
+   "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+   "link": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-21T16:02:38+00:00",
+   "latest": "2026-12-21T16:02:38+00:00",
+   "desc": "Speaking in an interview to Fox News, Rubio said \"no\" when asked if the U.S. was any closer to a resolution of the conflict.",
+   "n_sources": 1,
+   "score": 7
+  },
+  {
+   "topic": "能源 / 大宗",
+   "title": "Piper Sandler's Jan Stuart on crude prices in 2027",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOblhoeFhEbXB0aGpwVUtyM1lyM1cycDRvOFFLTUsxSkRBUUl3YnZyNVhWTnNJUE5WVW95TXoyM0Vlc1dodU1EQnhDc0J5VjBub3FSbzZhOXZNV1FRZmUtV2FocnpQQTYwbWlYSVZiSkdxaGRoc1JLUUgzbEhjbnUyODBZdkRUTjhhaDRXY3dGc1MxNzRWeVItT2VHOFBxT2E4cEcwbG1BZDUtdDE5bVVB?oc=5",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2026-12-21T19:46:50+00:00",
+   "latest": "2026-12-21T19:46:50+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 6
+  },
+  {
+   "topic": "能源 / 大宗",
+   "title": "Update On The SCO ETF As Crude Oil Falls (NYSEARCA:SCO)",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOa1BmT3hER2thWFRQTFNLdmh1b3FiY1VERTdXcGozZ2d4VUFSb0VvZng4MGVVVWdFRWt3Zkpxbk82ODAyX2llVmJDVXM0dnZta0RQNEJ2R3hrLVR0cWFjMmhVWDhRTHRPWGYtbGU3aFZCRzhlTzZoZDJhVmhtdzhUam83eTllbHBR?oc=5",
+   "source": "Seeking Alpha",
+   "sources": [
+    "Seeking Alpha"
+   ],
+   "when": "2026-12-21T18:18:06+00:00",
+   "latest": "2026-12-21T18:18:06+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 6
+  },
+  {
+   "topic": "能源 / 大宗",
+   "title": "Crude Oil Prices Today: What’s Driving WTI and What Investors Should Watch Next",
+   "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNcG92SXo0TmlyLUFpSEYwR2x6VGU4V0pPNGdWT2JsdThneTRvQ0xEZGY3M1hJYWFWWFNGdXpSLVFQWEIxLVdOVG1iaFdYWTd1SWsyYVRPbDA1ZUJ6bF9WQ1V3eEF0T0swOEpfTlk2SjE4ZW9BS29ydWVMZVNPZ3NmbEFCd1pJazB0MC1CLXBJUWVDd0cwUHFGVnpjeExJdmx5bWpGYk5lSGRFUmx3RlNpUlhrVW8yekY0dlVPSnl1c0dZMERjSWN6SHVFYVZDc3pfaDZaX1NyUXdqM0JLM3h1YkRnMGFYMXZIUXk0c2tmUHM4dGs?oc=5",
+   "source": "The Globe and Mail",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T14:25:10+00:00",
+   "latest": "2026-12-21T14:41:31+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 6
+  },
+  {
+   "topic": "能源 / 大宗",
+   "title": "'A slow grind lower' for oil prices in 2027 | Market Talk",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBheUEwVkRKQS1zQUJZSUYyNjV4eGlUeHBCczBPMllLYVU1cGV1Q18yTmViZWRLUGJBVE8yUDBFS0lxekxXZzBEcnVZcXlGSmRNNHlpLWFtYUVfR2VOSFlzQ3c2dkhfcEE?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2026-12-21T13:12:17+00:00",
+   "latest": "2026-12-21T13:12:17+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 6
+  },
+  {
+   "topic": "市场动态",
+   "title": "TherapeuticsMD Inc. stock outperforms competitors on strong trading day",
+   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPMkZETmZWTTMxWUQ4cHBpSDUxV2JwaU11eTVzSmQ0U2NpOUVsRWZtaElCSWNOVWhnaURma1lSMFdqVXlBOERuVWhOdTI0YndWcUxmT2RVVnJ0dmpKa1ZZZHZET05JUnp5TTRiR1ZzMU5tZHFOOGhBTFBSUWx4c1hZNmxycFQ2aXpFQ2VDcm9EdHVhT2VHb21iOFFFTUZqbk9Qak52ZnEtR0JHd3RRQ1hhS1ZVLW9DdWlBdTFacWlRcEd1RVpmNUh0ZHhUdGNlbU9MLS14LVUxUzVLWjlFN3huYWZR?oc=5",
+   "source": "MarketWatch",
+   "sources": [
+    "MarketWatch"
+   ],
+   "when": "2026-12-21T21:53:00+00:00",
+   "latest": "2026-12-21T22:33:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "Morgan Stanley’s Wilson Is ‘Very’ Bullish On S&P 500, Thinks Bull Market ‘Has Resumed In Earnest’",
+   "link": "https://stocktwits.com/news-articles/markets/equity/morgan-stanley-s-wilson-is-very-bullish-on-s-and-p-500-thinks-bull-market-has-resumed-in-earnest/cNdQVrVRaEj?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-21T22:17:20+00:00",
+   "latest": "2026-12-21T22:17:20+00:00",
+   "desc": "Morgan Stanley’s Mike Wilson argues that a sharp rebound from recent lows signals the end of a months-long pullback and sets up an 8,700 S&P 500 target for 2027.",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "Fair Isaac Corp. stock underperforms Monday when compared to competitors",
+   "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxObkZGWUpIalpGRmwtVVBVd1prZzFSNFVQaVJhQkY1NjJBUThfd2VWd0N1Tl9MeTFEYktQSTVfUWVXbi1OVVdYU3d5RWFDaVdIQVp6QmNNaktvSWNvWlJwTGNBaVA0eFlKenlsazZsZW5ycFZ0dFYxT2cyeDBUbU1GX1V1VTJKY1NZckM1cndJSEs0QXhHVmxZX0VNUXRuU24tNDdtN1dNVmZUaUpJYWZLSlIwY1A3S1lQUEhVbWFOeU14N1lPUm1RcFlfUTN4bGpYUDliNDVab2JLT243WUk0V2VxZw?oc=5",
+   "source": "MarketWatch",
+   "sources": [
+    "MarketWatch"
+   ],
+   "when": "2026-12-21T21:33:00+00:00",
+   "latest": "2026-12-21T22:14:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "Dollar Falls Back as Stocks Rally",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5STU96ekNsZk4tMkNtcGdsN2Jub1h4XzlnbFkyTllkMTFvUGYzRWVMYzBjNVl2SVRuQU1IYURqNklrUWE3eUpqRDNSYktneEtWaHU2cHpzbXVHRUp5YjI3NlFud1loWU1OQnpYWlNoRQ?oc=5",
+   "source": "Nasdaq",
+   "sources": [
+    "Nasdaq"
+   ],
+   "when": "2026-12-21T22:14:00+00:00",
+   "latest": "2026-12-21T22:14:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 5
+  }
+ ],
+ "checks": [
+  {
+   "name": "新闻来源",
+   "ok": true,
+   "critical": false,
+   "detail": "16/16 个 RSS 成功"
+  },
+  {
+   "name": "新闻数量",
+   "ok": true,
+   "critical": false,
+   "detail": "窗口内 692 条标题，合并后 100 个事件"
+  },
+  {
+   "name": "多来源确认",
+   "ok": true,
+   "critical": false,
+   "detail": "6 个事件有 ≥2 家媒体报道"
+  }
+ ]
+}
