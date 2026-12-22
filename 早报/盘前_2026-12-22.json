@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-22",
+ "telegram_html": "<b>⏰ 盘前提醒 · 12-22（周二）美东 08:55</b>\n🚦 大盘 <b>🔴 血汗钱</b> · 红灯，每笔风险 0.25% <i>（2026-12-21）</i>\n\n┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n<b>📉 期货偏弱，预计低开</b>\n标普期货 <b>-0.48%</b>　纳指期货 <b>-1.38%</b>　罗素期货 <b>-0.41%</b>\n<i>10 年美债 5.02%（+1 基点） · 原油 +3.6% · 美元 -0.0% · 黄金 -1.1% · 比特币 +0.2%</i>\n\n┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n<b>🎯 J Law 就绪名单（12-21 收盘选出，8 只）</b>\n• <a href=\"https://www.tradingview.com/chart/?symbol=NASDAQ:AMGN\"><b>AMGN</b></a> <i>VCP</i> 突破点 488.53 · 止损 457.14 · 🟢 +1.6%\n• <a href=\"https://www.tradingview.com/chart/?symbol=NYSE:ARMK\"><b>ARMK</b></a> <i>VCP</i> 突破点 61.22 · 止损 56.91 · 盘前无成交\n• <a href=\"https://www.tradingview.com/chart/?symbol=NASDAQ:BMRN\"><b>BMRN</b></a> <i>META</i> 止损 64.04（-1.1%） · 盘前无成交\n• <a href=\"https://www.tradingview.com/chart/?symbol=NYSE:BOX\"><b>BOX</b></a> <i>META</i> 止损 44.22（-2.3%） · 🟢 +0.7%\n• <a href=\"https://www.tradingview.com/chart/?symbol=NASDAQ:DLTR\"><b>DLTR</b></a> <i>META</i> 止损 142.24（-2.3%） · 盘前无成交\n<blockquote expandable><i>其余 3 项（点开）</i>\n• <a href=\"https://www.tradingview.com/chart/?symbol=NASDAQ:FOXA\"><b>FOXA</b></a> <i>VCP</i> 突破点 72.24 · 止损 67.49 · 🔴 -0.6%\n• <a href=\"https://www.tradingview.com/chart/?symbol=NYSE:TSN\"><b>TSN</b></a> <i>META</i> 止损 61.0（-2.0%） · 🟢 +0.6%\n• <a href=\"https://www.tradingview.com/chart/?symbol=NYSE:V\"><b>V</b></a> <i>VCP</i> 突破点 442.23 · 止损 410.5 · 🟢 +1.0%</blockquote>\n\n┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n<b>🏆 Luk 名单（点开看）</b>\n<blockquote expandable><b>Leaders 前 10</b>（12-21）\n<a href=\"https://www.tradingview.com/chart/?symbol=NASDAQ:NTSK\"><b>NTSK</b></a> -1.6% · <a href=\"https://www.tradingview.com/chart/?symbol=NASDAQ:MRNA\"><b>MRNA</b></a> +0.5% · <a href=\"https://www.tradingview.com/chart/?symbol=NYSE:S\"><b>S</b></a> -0.5% · <a href=\"https://www.tradingview.com/chart/?symbol=NASDAQ:PANW\"><b>PANW</b></a> -0.3% · <a href=\"https://www.tradingview.com/chart/?symbol=NASDAQ:TWST\"><b>TWST</b></a> -3.5% · <a href=\"https://www.tradingview.com/chart/?symbol=NASDAQ:LSCC\"><b>LSCC</b></a> -5.6% · <a href=\"https://www.tradingview.com/chart/?symbol=NYSE:P\"><b>P</b></a> -5.2% · <a href=\"https://www.tradingview.com/chart/?symbol=NYSE:RBRK\"><b>RBRK</b></a> -1.5% · <a href=\"https://www.tradingview.com/chart/?symbol=NASDAQ:FTNT\"><b>FTNT</b></a> -0.8% · <a href=\"https://www.tradingview.com/chart/?symbol=NASDAQ:ZS\"><b>ZS</b></a> -0.8%\n<b>盘前跳空 ≥3%</b>（实时）\n<a href=\"https://www.tradingview.com/chart/?symbol=NYSE:FLO\"><b>FLO</b></a> +6.1% · <a href=\"https://www.tradingview.com/chart/?symbol=NYSE:AMRZ\"><b>AMRZ</b></a> +5.3% · <a href=\"https://www.tradingview.com/chart/?symbol=NYSE:MP\"><b>MP</b></a> +5.2% · <a href=\"https://www.tradingview.com/chart/?symbol=NASDAQ:GILD\"><b>GILD</b></a> +3.8% · <a href=\"https://www.tradingview.com/chart/?symbol=NASDAQ:VSNT\"><b>VSNT</b></a> +3.3%</blockquote>\n\n┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n<b>📅 今天（美东时间）</b>\n• 没有高影响力数据或大公司业绩\n\n<i>规则整理，不是 AI 判断 · 仅供学习，不构成投资建议</i>",
+ "buttons": [
+  [
+   {
+    "text": "📊 每日报告",
+    "url": "https://yeohkj-dev.github.io/jlaw-daily-report/"
+   },
+   {
+    "text": "🧮 仓位计算",
+    "url": "https://yeohkj-dev.github.io/risk-calculator/?light=red"
+   }
+  ]
+ ],
+ "checks": [
+  {
+   "name": "期货价格（Yahoo vs TradingView）",
+   "ok": true,
+   "detail": "3/3 个对得上"
+  }
+ ]
+}
