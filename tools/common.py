@@ -1,4 +1,5 @@
 """共用工具：带重试的 HTTP、Yahoo Finance（含 crumb）、TradingView 选股器、SEC EDGAR、HTML 小部件。"""
+import datetime as _dt
 import html as _html
 import http.cookiejar
 import json
@@ -170,3 +171,54 @@ def check_list_html(checks):
             f'<span style="color:{RED};">✘</span>' if c.get("critical") else f'<span style="color:{AMBER};">⚠</span>')
         items += f'<li>{mark} {esc(c["name"])}<span style="color:#888;font-size:12px;"> — {esc(c.get("detail", ""))}</span></li>'
     return f'<ul style="margin:0;padding-left:20px;list-style:none;">{items}</ul>'
+
+
+# ---------- 交易日日历：检查日线有没有缺一天（2026-12-23 Yahoo 整个市场缺 12-22 那一根，名单算错却没有提醒）----------
+def _easter(y):
+    a, b, c = y % 19, y // 100, y % 100
+    d, e = divmod(b, 4)
+    g = (8 * b + 13) // 25
+    h = (19 * a + b - d - g + 15) % 30
+    j, k = divmod(c, 4)
+    m = (a + 11 * h) // 319
+    r = (2 * e + 2 * j - k - h + m + 32) % 7
+    mo = (h - m + r + 90) // 25
+    return _dt.date(y, mo, (h - m + r + mo + 19) % 32)
+
+
+def nyse_holidays(y):
+    """纽交所整天休市日（规则算的；临时休市不在里面）。"""
+    D = _dt.date
+    nth = lambda mo, wd, k: D(y, mo, 1 + (wd - D(y, mo, 1).weekday()) % 7 + 7 * (k - 1))
+    last_mon_may = max(D(y, 5, d) for d in range(25, 32) if D(y, 5, d).weekday() == 0)
+    out = {nth(1, 0, 3), nth(2, 0, 3), _easter(y) - _dt.timedelta(days=2), last_mon_may, nth(9, 0, 1), nth(11, 3, 4)}
+    for mo, d in ((1, 1), (6, 19), (7, 4), (12, 25)):
+        x = D(y, mo, d)
+        if x.weekday() == 5:
+            if (mo, d) != (1, 1):            # 元旦在周六不补假
+                out.add(x - _dt.timedelta(days=1))
+        elif x.weekday() == 6:
+            out.add(x + _dt.timedelta(days=1))
+        else:
+            out.add(x)
+    return out
+
+
+ADHOC_CLOSED = {_dt.date(2025, 1, 9)}      # 临时休市（国殇日等）：以后有新的加在这里
+
+
+def missing_sessions(dates, lookback=15):
+    """dates = 这只股票日线的日期（date，由旧到新）。回传最近 lookback 个日历日里「应该有、但没有」的交易日。
+    只看第一根和最后一根之间，所以「今天那一根还没出来」不算缺。"""
+    ds = sorted(set(dates))
+    if len(ds) < 2:
+        return []
+    have, end = set(ds), ds[-1]
+    start = max(ds[0], end - _dt.timedelta(days=lookback))
+    hol = set().union(*(nyse_holidays(y) for y in range(start.year, end.year + 1))) | ADHOC_CLOSED
+    out, d = [], start
+    while d < end:
+        if d.weekday() < 5 and d not in hol and d not in have:
+            out.append(d)
+        d += _dt.timedelta(days=1)
+    return out

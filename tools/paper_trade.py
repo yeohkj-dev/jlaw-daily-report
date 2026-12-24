@@ -430,7 +430,7 @@ def build_html(st):
              f'<li><b>卖</b>：买了马上挂 −12% 保护单；收盘比买价低 8% 以上 → 下一个交易日开盘卖；否则拿满 {HOLD} 个交易日收盘卖；财报照拿。卖的钱放回 {BASE}。</li>'
              '<li>可选的「涨到 +24% 后止损提到买价」不用（回测结果一样）。</li>'
              f'<li><b>对比</b>：开始那天开盘把同一笔钱全买 {BASE}（这个系统要赢它）或 SPY 一直拿着。</li>'
-             '<li>⚠ 期间短、交易少，<b>结果主要看运气，不能证明系统有效或无效</b>（回测：胜率约 38%，多赚来自少数大赢家，6 年里赢 QQQM 4 年）。SPY 在 200 天线下时整个账户就是 QQQM。</li></ul></details>')
+             '<li>⚠ 期间短、交易少，<b>结果主要看运气，不能证明系统有效或无效</b>（回测：胜率约 38%，多赚来自少数大赢家，7 年里赢 QQQM 4 年）。SPY 在 200 天线下时整个账户就是 QQQM。</li></ul></details>')
     chk = "".join(f'<li>{"✔" if c["ok"] else "⚠"} {html.escape(c["name"])}：{html.escape(c["detail"])}</li>' for c in st["checks"])
     H.append(f'<details class="fold"><summary>🔎 数据核对</summary><ul>{chk}</ul></details>')
     H.append('<div class="pt-mut">模拟交易，不是真钱；仅供学习，不构成投资建议。</div>')
@@ -447,6 +447,12 @@ def update(out):
     for s in (BASE, "SPY"):
         bars[s] = daily_bars(s, "2y")
     days = [d for d in sorted(bars[BASE]) if START <= d <= END]
+    # 日线缺一天的检查（2026-12-23 少了 12-22：曲线跳过一天、「第几个交易日」少 1、当天开盘用了前一天的名单）
+    from common import missing_sessions
+    gap = [d for d in missing_sessions(sorted(bars[BASE]), lookback=(END - START).days + 30) if START <= d]
+    checks.append(dict(name="交易日有没有缺", ok=not gap, critical=False,
+                       detail=(f"Yahoo 的 {BASE} 日线缺 {'、'.join(str(d) for d in gap)}，那天的买卖没有算进去；下次更新 Yahoo 补上后会自动重算" if gap
+                               else f"{START} 起 {len(days)} 个交易日都齐全")))
     want = sorted({r[0] for d, v in lists.items() if d >= START - dt.timedelta(days=7) for r in v["rows"]})
     for s in want:
         try:

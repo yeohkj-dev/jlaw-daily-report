@@ -142,6 +142,9 @@ def main():
         key = f"{p['kind']}:{p['sym']}"
         if key in done:
             continue
+        # 即将突破现在等 5 个交易日（和回测一样）：上名单之后已经提醒过的，不再提醒第二次
+        if p["kind"] == "PRE" and any(key in v for d, v in sent.items() if d > p["sig"]):
+            continue
         try:
             b = check(p, now_et)
         except Exception as ex:

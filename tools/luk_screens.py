@@ -30,7 +30,8 @@ SOURCE = "https://tradingresourcehub.substack.com/p/martin-luk-283-usic-2024-key
 COLS = ["name", "description", "exchange", "close", "change", "gap", "premarket_change", "Perf.W", "Perf.1M", "Volatility.W",
         "EMA9", "EMA21", "EMA50", "ADR", "Value.Traded", "Value.Traded|1W", "average_volume_10d_calc", "relative_volume_10d_calc",
         "market_cap_basic", "sector", "industry", "earnings_release_next_date"]
-BASE = [{"left": "type", "operation": "equal", "right": "stock"},
+# stock + dr：Luk 的设置没有排除 ADR（外国公司在美国挂牌的存托凭证，如 TSM、BABA）。2026-12-24 以前只取 stock，ADR 全被漏掉
+BASE = [{"left": "type", "operation": "in_range", "right": ["stock", "dr"]},
         {"left": "exchange", "operation": "in_range", "right": ["NYSE", "NASDAQ", "AMEX"]},
         {"left": "market_cap_basic", "operation": "greater", "right": 1e8}]
 SCREENS = [
@@ -38,16 +39,16 @@ SCREENS = [
      BASE + [{"left": "Volatility.W", "operation": "greater", "right": 3.5},
              {"left": "close", "operation": "greater", "right": "EMA21"},
              {"left": "Value.Traded", "operation": "greater", "right": 5e7}],
-     ("change", "desc"), 30, "市值 &gt;1 亿 · 1 周波动率 &gt;3.5% · 股价 &gt; 21 EMA · 成交额 &gt;5,000 万 · 取当日涨幅最高的 30 只、按 RS Rating 排序显示；已排除被收购的股票"),
+     ("change", "desc"), 30, "市值 &gt;1 亿 · 1 周波动率 &gt;3.5% · 股价 &gt; 21 EMA · 成交额 &gt;5,000 万 · 取当日涨幅最高的 30 只、按 RS Rating 排序显示；含 ADR（ADR 不在 RS 股票池，没有 RS、排在后面）；已排除被收购的股票"),
     ("gap", "Gappers（跳空股）", "Luk 的 Premarket 选股器：找有消息、跳空高开的股票。报告在收盘后跑，所以按今天开盘的跳空幅度排序。",
      BASE + [{"left": "average_volume_10d_calc", "operation": "greater", "right": 5e5},
              {"left": "Value.Traded", "operation": "greater", "right": 5e7},
              {"left": "gap", "operation": "egreater", "right": 3}],
-     ("gap", "desc"), 30, "市值 &gt;1 亿 · 10 日均量 &gt;50 万 · 成交额 &gt;5,000 万 · 跳空 ≥3%（为了名单精简另加） · 取开盘跳空最大的 30 只、按 RS Rating 排序显示（Luk 原本在盘前按盘前涨幅排序）；已排除被收购的股票"),
+     ("gap", "desc"), 30, "市值 &gt;1 亿 · 10 日均量 &gt;50 万 · 成交额 &gt;5,000 万 · 跳空 ≥3%（为了名单精简另加） · 取开盘跳空最大的 30 只、按 RS Rating 排序显示（Luk 原本在盘前按盘前涨幅排序）；含 ADR（ADR 不在 RS 股票池，没有 RS、排在后面）；已排除被收购的股票"),
     ("leader", "Leaders（领导股）", "Luk 的 Leader 选股器：过去一个月涨最多的股票，他每个周末看一次，从中找下一波的领导股和主题。",
      BASE + [{"left": "average_volume_10d_calc", "operation": "greater", "right": 5e5},
              {"left": "Value.Traded|1W", "operation": "greater", "right": 3e8}],
-     ("Perf.1M", "desc"), 50, "市值 &gt;1 亿 · 10 日均量 &gt;50 万 · 本周成交额 &gt;3 亿 · 取 1 个月涨幅最高的 50 只、按 RS Rating 排序显示；已排除被收购的股票"),
+     ("Perf.1M", "desc"), 50, "市值 &gt;1 亿 · 10 日均量 &gt;50 万 · 本周成交额 &gt;3 亿 · 取 1 个月涨幅最高的 50 只、按 RS Rating 排序显示；含 ADR（ADR 不在 RS 股票池，没有 RS、排在后面）；已排除被收购的股票"),
 ]
 
 

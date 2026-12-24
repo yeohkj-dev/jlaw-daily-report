@@ -27,8 +27,12 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import missing_sessions      # noqa: E402
 
 OUT_DIR = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCREEN_DIR = os.path.join(OUT_DIR, "每日选股")
@@ -55,7 +59,7 @@ BEST_RS_MIN = 90
 BEST_CLOSE_STOP, BEST_HARD_STOP, BEST_HOLD = 0.08, 0.12, 60
 BEST_BT = dict(n=1024, per_year=50, win=38, ex=2.10, ex_hard=2.00, cagr=13.8, spy_cagr=9.0, h1=6.9, h1_spy=5.4, h2=20.1, h2_spy=12.7,
                maxdd=-56, spy_maxdd=-56, rs80_h2_beat=0,
-               up_n=827, up_ex=2.61, dn_n=197, dn_ex=0.00)      # 信号日 SPY 在 200 天线上 / 下
+               up_n=827, up_ex=2.61, dn_n=197, dn_ex=-0.02)      # 信号日 SPY 在 200 天线上 / 下
 HOT_GROUP_MIN = 3           # 同一细分行业 ≥3 只 = 热门组
 
 
@@ -95,16 +99,34 @@ def scan():
 
 
 def prices(sym):
+    """Yahoo 2 年日线。最近 15 天里缺了某个交易日（Yahoo 偶尔整根是空的）就再取，最多 3 次；还是缺就照样回传，main() 会统计并提醒。"""
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym.replace('.', '-')}?range=2y&interval=1d"
-    for _ in range(3):
+    out = None
+    for k in range(3):
         try:
             d = http_json(url)["chart"]["result"][0]
             q = d["indicators"]["quote"][0]
-            return [dict(d=dt.date.fromtimestamp(t), o=o, h=h, l=l, c=c, v=v) for t, o, h, l, c, v in
-                    zip(d["timestamp"], q["open"], q["high"], q["low"], q["close"], q["volume"]) if None not in (o, h, l, c, v)]
+            out = [dict(d=dt.date.fromtimestamp(t), o=o, h=h, l=l, c=c, v=v) for t, o, h, l, c, v in
+                   zip(d["timestamp"], q["open"], q["high"], q["low"], q["close"], q["volume"]) if None not in (o, h, l, c, v)]
+            if not missing_sessions([x["d"] for x in out]):
+                return out
+            time.sleep(2 * (k + 1))
         except Exception:
             pass
-    return None
+    return out
+
+
+def gap_report(spy, pxs):
+    """回传 (SPY 缺的交易日, {缺的日子: 几只股票缺}, 有数据的股票数)。只看最近 15 天。"""
+    spy_gap = missing_sessions([x["d"] for x in spy]) if spy else []
+    cnt, n = {}, 0
+    for p in pxs:
+        if not p:
+            continue
+        n += 1
+        for d in missing_sessions([x["d"] for x in p]):
+            cnt[d] = cnt.get(d, 0) + 1
+    return spy_gap, cnt, n
 
 
 def sma(vals, n, back=0):
@@ -155,8 +177,9 @@ def analyse(meta, px, spy):
         run3 = c[i] / c[i - 3] - 1
         multi = run3 >= 0.12 and all(v[j] > avg50 for j in range(i - 2, i + 1))
         if ((ret >= thr or (gap >= 0.05 and ret >= 0.03)) and vr >= 1.5) or multi:   # 跳空后收跌不算动能
-            if not mom or max(ret, run3) >= mom["size"]:
-                mom = dict(i=i, date=px[i]["d"], size=max(ret, run3 if multi else ret), gap=gap, vr=vr, vol=v[i])
+            size = max(ret, run3 if multi else ret)
+            if not mom or size >= mom["size"]:
+                mom = dict(i=i, date=px[i]["d"], size=size, day=ret, is3=bool(multi and run3 > ret), gap=gap, vr=vr, vol=v[i])
     er_last = meta.get("earnings_release_date")
     catalyst = bool(mom and er_last and abs((dt.datetime.fromtimestamp(er_last, dt.timezone.utc).date() - mom["date"]).days) <= 3)
 
@@ -201,7 +224,9 @@ def analyse(meta, px, spy):
     # ---- VCP 突破（原 8 项）----
     hi52 = max(h[-252:])
     vbase = max(h[-40:-2])
-    pivot = vbase if close <= vbase else max(h[-40:])
+    # 突破点固定用「前 40 天（不含最近 2 天）的最高价」。2026-12-24 以前：收盘一超过它就把突破点改成含今天的新高，
+    # 结果「刚突破」「已远离」永远不会出现、「高于突破点 5% 不追」从不生效（41 天 14,634 行里 0 行高于突破点）。
+    pivot = vbase
     ext = (close / pivot - 1) * 100
     depths = []
     for a, b in ((-60, -40), (-40, -20), (-20, None)):
@@ -286,7 +311,7 @@ def market_state():
 MTF_WAIT = 5                 # 信号后最多等几个交易日
 BRK_CLOSE_STOP, BRK_HOLD = 0.15, 60
 PENDING = os.path.join(SCREEN_DIR, "pending.json")     # 等 2 小时买点的名单（盘中提醒 tools/intraday_alerts.py 读）
-MTF_BT = dict(brk_d0=0.91, brk_2h=1.27, brk_21y=0.62, brk_21y_w=0.75, a0_d0=3.78, a0_2h=4.82, a0_n=254, brk_n=4182)
+MTF_BT = dict(brk_d0=0.91, brk_2h=1.27, brk_21y=0.62, brk_21y_w=0.75, a0_d0=3.78, a0_2h=4.82, a0_n=254, a0_2h_n=203, brk_n=4182)
 
 
 def brk_signal(px):
@@ -387,12 +412,15 @@ def save_pending(best, brk, spy, pre=()):
                 stop_pct=BEST_CLOSE_STOP, hard_pct=BEST_HARD_STOP, rs=r.get("rs")) for r in best]
     new += [dict(sym=r["sym"], ex=EXCH.get(r["sym"], ""), kind="BRK", sig=str(r["px"][-1]["d"]), close=r["close"], high=r["brk"]["high"],
                  level=r["brk"]["level"], stop_pct=BRK_CLOSE_STOP, hard_pct=None, wup=r["brk"]["wup"], rs=r.get("rs")) for r in brk]
-    # 即将突破：盘中「穿过突破价 + 成交量跑在 2 倍速度上」就提醒（intraday_alerts.py）。每天整份换新，不沿用旧的
-    new += [dict(sym=r["sym"], ex=EXCH.get(r["sym"], ""), kind="PRE", sig=str(r["px"][-1]["d"]), close=r["close"], level=r["pre"]["level"],
-                 avgv=r["pre"]["avgv"], stop_pct=BRK_CLOSE_STOP, hard_pct=None, rs=r.get("rs")) for r in pre]
+    # 即将突破：盘中「穿过突破价 + 成交量跑在 2 倍速度上」就提醒（intraday_alerts.py）。
+    # 和回测一样：上名单那天的突破价固定，之后等 5 个交易日（2026-12-24 以前每天整份换新，实际只等 1 天）。
+    # 所以 PRE 先放旧的：同一只还在等的沿用第一次的突破价和日期。
+    pre_new = [dict(sym=r["sym"], ex=EXCH.get(r["sym"], ""), kind="PRE", sig=str(r["px"][-1]["d"]), close=r["close"], level=r["pre"]["level"],
+                    avgv=r["pre"]["avgv"], stop_pct=BRK_CLOSE_STOP, hard_pct=None, rs=r.get("rs")) for r in pre]
+    pre_old = [x for x in old if x.get("kind") == "PRE"]
     old = [x for x in old if x.get("kind") != "PRE"]
     seen, out = set(), []
-    for x in new + old:                                  # 同一只同一种只留最新的信号
+    for x in pre_old + new + pre_new + old:              # A0 / 突破：同一只留最新的信号；PRE：留最早的（pre_old 排最前）
         k = (x["sym"], x["kind"])
         if k in seen or x["sig"] <= keep_from:
             continue
@@ -481,6 +509,30 @@ def main():
     spy = prices("SPY")
     with ThreadPoolExecutor(8) as ex:
         pxs = list(ex.map(lambda r: prices(r["name"]), s["rows"]))
+    # ---- 日线缺一天的检查（2026-12-23：Yahoo 整个市场缺 12-22，名单少了 2 只、止损价也偏了，页面没有提醒）----
+    # SPY 缺、或 ≥5% 的股票缺同一天 → 等一下整份重取（GAP_WAIT_TRIES 次，每次 GAP_WAIT_SEC 秒）；还是缺 → 严重问题（--strict 时网站保留上一份）
+    gap_waited = 0
+    for k in range(int(os.environ.get("GAP_WAIT_TRIES", "3")) + 1):
+        spy_gap, gap_cnt, n_px = gap_report(spy, pxs)
+        wide = sorted(d for d, c in gap_cnt.items() if c >= max(3, 0.05 * n_px))
+        if not spy_gap and not wide:
+            break
+        if k == int(os.environ.get("GAP_WAIT_TRIES", "3")):
+            break
+        wait = int(os.environ.get("GAP_WAIT_SEC", "300"))
+        print(f"日线缺 {', '.join(str(d) for d in sorted(set(spy_gap) | set(wide)))}，等 {wait} 秒再取", file=sys.stderr, flush=True)
+        time.sleep(wait)
+        gap_waited += wait
+        spy = prices("SPY")
+        with ThreadPoolExecutor(8) as ex:
+            pxs = list(ex.map(lambda r: prices(r["name"]), s["rows"]))
+    gap_days = sorted(set(spy_gap) | set(wide))
+    few = sum(c for d, c in gap_cnt.items() if d not in wide)
+    gap_checks = [dict(name="日线有没有缺一天", ok=not gap_days, critical=bool(gap_days),
+                       detail=(f"Yahoo 日线缺 {'、'.join(str(d) for d in gap_days)}（SPY {'缺' if spy_gap else '有'}；"
+                               f"{max((gap_cnt.get(d, 0) for d in gap_days), default=0)}/{n_px} 只股票缺），等了 {gap_waited // 60} 分钟还是没有。"
+                               "均线、止损价、名单都会算错，所以这次不更新网站" if gap_days else
+                               f"SPY 和 {n_px} 只股票最近 15 天的交易日都齐全" + (f"（另有 {few} 只个别缺一天，多半是停牌）" if few else "")))]
     res = [x for x in (analyse(m, p, spy) for m, p in zip(s["rows"], pxs)) if x]
     with ThreadPoolExecutor(8) as ex:
         px_extra = list(ex.map(lambda r: prices(r["name"]), s["extra"]))
@@ -516,7 +568,11 @@ def main():
     rs_now = rs_load()
     for r in res:
         r["rs"] = ((rs_now.get("stocks") or {}).get(r["sym"]) or {}).get("rating") if rs_now else None
-    best = sorted([r for r in meta_ready if (r["rs"] or 0) >= BEST_RS_MIN], key=lambda r: (-r["rs"], -r["meta"]["n_edges"]))
+    # 20 年回测没有「业绩/催化剂」这一项（回测/backtest.py 没有历史财报日），所以 A0 数优势时不算它，名单才和回测数字对得上（2026-12-24）
+    for r in meta_ready:
+        r["meta"]["n_bt"] = r["meta"]["n_edges"] - bool(r["meta"]["edges"]["业绩/催化剂"])
+    best = sorted([r for r in meta_ready if (r["rs"] or 0) >= BEST_RS_MIN and r["meta"]["n_bt"] >= 4], key=lambda r: (-r["rs"], -r["meta"]["n_edges"]))
+    best_dropped = [r["sym"] for r in meta_ready if (r["rs"] or 0) >= BEST_RS_MIN and r["meta"]["n_bt"] < 4]
     spy_c = [x["c"] for x in spy] if spy else []
     spy200 = (spy_c[-1], sma(spy_c, 200)) if len(spy_c) >= 200 else None     # 回测里 SPY 在 200 天线下面时这个系统不赚
     # ---- 放量突破 50 日高（多时间框架研究里最适合「2 小时买点」的系统）：SPY 要在 200 天线上 ----
@@ -652,7 +708,8 @@ def main():
               "- 同组其他股票也强才可靠；⚠ 14 天内有业绩不建大仓；大盘不利时降低仓位",
               "", "优势定义：动能事件 = 近 30 日内单日 ≥8%（市值 ≥2,000 亿为 5%）或跳空 ≥5% 且量 ≥1.5 倍，或 3 日 ≥12% 且连续放量；"
               "低量回调 = 回调期均量 < 动能日量 60% 且 ≤ 50 日均量 1.1 倍；均线支撑 = 距 10/20 SMA 或 20 EMA ≤3%；"
-              "突破位 = 动能前 40 日最高点；周线 20 周线以 100 日均线近似。程序化近似，仅供学习，不构成投资建议。"]
+              "突破位 = 动能前 40 日最高点；周线 20 周线以 100 日均线近似。跳空那一种当天还要收涨 ≥3%；META 回调 = 从高点回落 2–15%、至少 2 天、收盘在 50 天线上。"
+              "股票池另外要求成交量和 30 日均量 ≥ 50 万股。VCP 突破点 = 前 40 天（不含最近 2 天）最高价，固定不动；收盘高于它 0–5% = 刚突破，>5% = 已远离（不追）。程序化近似，仅供学习，不构成投资建议。"]
     md = os.path.join(SCREEN_DIR, f"{today}.md")
     with open(md, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
@@ -679,7 +736,7 @@ def main():
     html_path = os.path.join(SCREEN_DIR, f"{today}.html")
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(build_html(today, state, ms, s, len(res), sum(1 for r in res if r["mom"]), len(vcp_pool), meta_ready, vcp_ready,
-                           meta_watch, vcp_watch, hot, fresh_mom, new_names, png if has_png else None, stage12, stage2, best, spy200, brk, pre, pre_total))
+                           meta_watch, vcp_watch, hot, fresh_mom, new_names, png if has_png else None, stage12, stage2, best, spy200, brk, pre, pre_total, best_dropped))
 
     print(json.dumps({"html": html_path, "date": str(today), "data_date": str(spy[-1]["d"]) if spy else None,
                       "market_state": state, "universe": len(res),
@@ -691,10 +748,10 @@ def main():
                       "hot_groups": {k: len(v) for k, v in sorted(hot.items(), key=lambda x: -len(x[1]))[:6]},
                       "fresh_momentum": [r["sym"] for r in fresh_mom[:10]], "new_ready": new_names[:10],
                       "stage12": len(stage12), "stage2": len(stage2), "stage12_top": [r["sym"] for r in stage12[:15]],
-                      "report": md, "chart": png if has_png else None}, ensure_ascii=False))
+                      "report": md, "chart": png if has_png else None, "checks": gap_checks}, ensure_ascii=False))
 
 
-def build_html(today, state, ms, s, n_univ, n_mom, n_vcp, meta_ready, vcp_ready, meta_watch, vcp_watch, hot, fresh_mom, new_names, png_path, stage12=(), stage2=(), best=(), spy200=None, brk=(), pre=(), pre_total=0):
+def build_html(today, state, ms, s, n_univ, n_mom, n_vcp, meta_ready, vcp_ready, meta_watch, vcp_watch, hot, fresh_mom, new_names, png_path, stage12=(), stage2=(), best=(), spy200=None, brk=(), pre=(), pre_total=0, best_dropped=()):
     """单文件 HTML（内联样式，图表以 base64 内嵌）。"""
     import base64
     import html as h
@@ -739,7 +796,7 @@ def build_html(today, state, ms, s, n_univ, n_mom, n_vcp, meta_ready, vcp_ready,
             ok = "、".join(k for k, b in m["edges"].items() if b)
             rc = "#2E7D32" if m["risk"] <= META_MAX_RISK else "#C62828"
             body += (f'<tr><td {td}>{name(r)}</td><td {td}>{h.escape(r["industry"][:20])}</td><td {td}>{r["close"]}</td>'
-                     f'<td {td}>{mo["date"]:%m-%d} <b style="color:#2E7D32;">+{mo["size"]*100:.0f}%</b><br><span style="color:#888;font-size:11px;">量 {mo["vr"]:.1f}x{"，业绩" if r["catalyst"] else ""}</span></td>'
+                     f'<td {td}>{mo["date"]:%m-%d} <b style="color:#2E7D32;">{"3 日 " if mo.get("is3") else ""}+{mo["size"]*100:.0f}%</b><br><span style="color:#888;font-size:11px;">量 {mo["vr"]:.1f}x{"，业绩" if r["catalyst"] else ""}</span></td>'
                      f'<td {td}>{m["pb"]}%</td><td {td}><b>{m["breakout"]}</b></td><td {td}>{m["stop"]}</td>'
                      f'<td {td}><span style="color:{rc};">{m["risk"]}%</span></td><td {td}>{m["rr"]}R</td>'
                      f'<td {td}><b>{m["n_edges"]}/8</b></td><td {td}>{shares_per_100k(r["close"], m["stop"])}</td><td {td}>{er(r)}</td>'
@@ -757,7 +814,7 @@ def build_html(today, state, ms, s, n_univ, n_mom, n_vcp, meta_ready, vcp_ready,
             body += (f'<tr><td {td}>{name(r)}</td><td {td}>{h.escape(r["industry"][:20])}</td><td {td}><b>{c}</b></td>'
                      f'<td {td}><b style="color:#C62828;">{c * (1 - BEST_CLOSE_STOP):.2f}</b></td><td {td}>{c * (1 - BEST_HARD_STOP):.2f}</td>'
                      f'<td {td}>{best_exit_date(today)}</td><td {td}>{er(r)}</td>'
-                     f'<td {tdw}>META 优势 {r["meta"]["n_edges"]}/8，J Law 原止损 {r["meta"]["stop"]}（{r["meta"]["risk"]}%）</td></tr>')
+                     f'<td {tdw}>回测算的优势 {r["meta"]["n_bt"]}/7（J Law 8 项里 {r["meta"]["n_edges"]} 项），J Law 原止损 {r["meta"]["stop"]}（{r["meta"]["risk"]}%）</td></tr>')
         return wrap(("股票", "行业", "今天收盘", "收盘跌破就卖<br>（≈收盘 −8%）", "预挂保护单<br>（≈收盘 −12%）", "最迟卖出（约）", "业绩", "参考"), body)
 
     b = BEST_BT
@@ -775,13 +832,13 @@ def build_html(today, state, ms, s, n_univ, n_mom, n_vcp, meta_ready, vcp_ready,
 <b>怎么做：</b>
 <ol style="margin:4px 0 6px;padding-left:20px;">
 <li><b>买（新，推荐）：</b>名单出来后 5 个交易日内，等 <b>2 小时K线收盘重新站上 2 小时 20 EMA</b>（前一根在 20 EMA 下面）才买，收盘价就是你的「买价」；
-5 天内一直没出现就不买。Telegram 会在盘中提醒（「盘中买点提醒」）。3 年回测（{MTF_BT['a0_n']} 笔）每笔比 SPY 多赚 {MTF_BT['a0_2h']:+.2f}%（次日开盘买 {MTF_BT['a0_d0']:+.2f}%），
+5 天内一直没出现就不买。Telegram 会在盘中提醒（「盘中买点提醒」）。3 年回测：{MTF_BT['a0_n']} 个信号里有 {MTF_BT['a0_2h_n']} 个等到这个买点，每笔比 SPY 多赚 {MTF_BT['a0_2h']:+.2f}%（{MTF_BT['a0_n']} 个全部次日开盘买是 {MTF_BT['a0_d0']:+.2f}%），
 少买约 20%（多数是会亏的），但笔数少、统计上还不算可靠。<a href="img/mtf/a0_lite.png" target="_blank">看图例</a> · <a href="img/mtf/a0_coin.png" target="_blank">没出现就不买的例子</a><br>
 <span style="color:#666;">不方便看盘：照旧做法，名单出来的第二天开盘买（开盘价就是买价），20 年回测有效。</span></li>
 <li><b>马上挂一张止损单：</b>买价 × 0.88（−12%）。这张单是防大跌的保险，平时不会碰到。</li>
 <li><b>每天收盘后看一次：</b>收盘价比买价低 8% 以上 → 第二天开盘卖掉。盘中跌超过 8% 但收盘回到 −8% 以内，不用卖。</li>
 <li><b>没被止损的话：</b>拿满 {BEST_HOLD} 个交易日（约 3 个月），第 {BEST_HOLD} 天收盘卖。中途涨很多也不提早卖。</li>
-<li><b>买多少：</b>每只约账户的 12.5%（= 每笔最多亏账户 1% ÷ 8%），最多同时 10 只；没持股的钱放 QQQ（或 SPY）。</li>
+<li><b>买多少：</b>每只约账户的 12.5%（= 每笔最多亏账户 1% ÷ 8%），最多同时 8 只（8 × 12.5% = 100%）；没持股的钱放 QQQ（或 SPY）。</li>
 <li><b>SPY 跌破 200 天线时不开新仓</b>（名单照样显示，只看不买）。</li>
 <li><b>持有期间有财报：照拿，不用提前卖</b>（回测：财报前一天全卖，账户每年少赚约 3 个百分点，最大回落也没变小）。还没买、几天后有财报也照样可以买。</li></ol>
 表里的 −8% / −12% 价位按<b>今天收盘</b>估算，明天开盘买了之后请用<b>你的买价</b>重算。
@@ -789,11 +846,13 @@ def build_html(today, state, ms, s, n_univ, n_mom, n_vcp, meta_ready, vcp_ready,
 <b>20 年回测（{b['n']:,} 笔，2006–2026，全市场平均每年约 {b['per_year']} 笔）：</b>
 每笔平均比同期买 SPY 多赚 <b>{b['ex']:+.2f}%</b>（每投入 $1 万约多 ${b['ex'] * 100:.0f}；加了 −12% 保护单是 {b['ex_hard']:+.2f}%）。
 胜率只有约 {b['win']}%：大部分笔小亏，靠少数大涨赚钱，所以一定要守规则、不挑。
-放进账户：每年平均 <b>{b['cagr']:+.1f}%</b>，一直拿 SPY {b['spy_cagr']:+.1f}%；2006–2015 {b['h1']:+.1f}%（SPY {b['h1_spy']:+.1f}%）、2016–2026 {b['h2']:+.1f}%（SPY {b['h2_spy']:+.1f}%），两段随机挑 10 次都赢。
+放进账户（这一段是<b>没有</b>「SPY 跌破 200 天线不买」、闲钱放 SPY 的原版；加上这条规则、闲钱放 QQQ 是每年 +19.3%，一直拿 QQQ +14.4%）：每年平均 <b>{b['cagr']:+.1f}%</b>，一直拿 SPY {b['spy_cagr']:+.1f}%；2006–2015 {b['h1']:+.1f}%（SPY {b['h1_spy']:+.1f}%）、2016–2026 {b['h2']:+.1f}%（SPY {b['h2_spy']:+.1f}%），两段随机挑 10 次都赢。
 最大回落 {b['maxdd']}%（SPY {b['spy_maxdd']}%），一样会跌一半。
 RS 门槛放宽到 80，2016–2026 就 10 次全输 SPY，所以只买 ≥ {BEST_RS_MIN}。
 回测只有今天还在交易的股票（幸存者偏差），真实结果会差一些；小账户每张单 $1 手续费会吃掉不少（$2,000 账户要注意）。</div></div>"""
 
+    best_drop_note = (f'<p style="margin:4px 0 8px;color:#666;font-size:12px;">没列入：{"、".join(link(x) for x in best_dropped)}（RS ≥ {BEST_RS_MIN}，'
+                      '但不算「业绩/催化剂」只有 3 项优势。20 年回测没有这一项，所以 A0 不算它；这些仍在下面的 META 回调就绪名单）。</p>') if best_dropped else ""
     best_head, best_body = best_rules.split('<div style="margin:0 0 8px;padding:10px 14px;background:#F1F8E9;', 1)
     best_body = '<div style="margin:0 0 8px;padding:10px 14px;background:#F1F8E9;' + best_body
 
@@ -949,10 +1008,10 @@ RS 门槛放宽到 80，2016–2026 就 10 次全输 SPY，所以只买 ≥ {BES
 <div style="padding:16px 18px;font-size:14px;line-height:1.6;">
 <p style="margin:0;"><b>股票池：</b>第二阶段 + 日均成交额 ≥ 1 亿美元 <b>{n_univ}</b> 只 · 有动能事件 <b>{n_mom}</b> 只 · VCP 相对强度层 <b>{n_vcp}</b> 只
 <span style="color:#777;font-size:12px;">（1M ≥{s['min1m']:.1f}%、6M ≥{s['min6m']:.1f}%；标普 1M {s['spy1m']:+.1f}%、6M {s['spy6m']:+.1f}%）</span></p>{new_line}{rs_stale(rs)}{deal_note}
-{sec(f"A0. ⭐ 回测最佳：META 就绪 + RS Rating ≥ {BEST_RS_MIN}（{len(best)} 只）", "#1B5E20")}{best_head}{best_tbl(best)}{fold("📖 怎么买、怎么卖、回测结果（规则每天一样，点开看）", best_body)}
+{sec(f"A0. ⭐ 回测最佳：META 就绪 + RS Rating ≥ {BEST_RS_MIN}（{len(best)} 只）", "#1B5E20")}{best_head}{best_tbl(best)}{best_drop_note}{fold("📖 怎么买、怎么卖、回测结果（规则每天一样，点开看）", best_body)}
 {sec(f"A3. 放量突破 50 日高 · 等 2 小时买点（{len(brk)} 只）", "#1B5E20")}{brk_tbl(brk)}{fold("📖 怎么买、怎么卖、回测结果（规则每天一样，点开看）", brk_rules)}
 {sec(f"A4. 即将突破 · 等放量（{len(pre)} 只" + (f"，符合条件 {pre_total} 只里 RS 最高的" if pre_total > len(pre) else "") + "）", "#1B5E20")}{red_line}{pre_tbl(pre)}{fold("📖 怎么买、怎么卖、回测结果（规则每天一样，点开看）", pre_rules)}
-{sec("A1. META 回调就绪（动能后低量回调到均线 / 突破位，止损 ≤5%，优势 ≥4）", "#2E7D32")}{meta_tbl(meta_ready[:15])}
+{sec("A1. META 回调就绪（动能后低量回调 2–15% 到均线 / 突破位、守在 50 天线上，止损 ≤5%，优势 ≥4）", "#2E7D32")}{meta_tbl(meta_ready[:15])}
 {sec("A2. VCP 突破就绪（得分 ≥6、接近突破点、止损 ≤8%）", "#2E7D32")}{vcp_tbl(vcp_ready[:15])}
 {sec(f"B. 观察名单（还没到买点：META {len(meta_watch[:10])} 只 · VCP {len(vcp_watch[:10])} 只）", "#B26A00")}
 {fold(f"展开 META 观察名单（优势 ≥3，{len(meta_watch[:10])} 只）", meta_tbl(meta_watch[:10]), "#B26A00")}

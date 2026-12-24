@@ -31,9 +31,13 @@ def sma(s, n):
 
 
 spy = px["SPY"]
+# 趋势信号用没有除息调整的价格（和大盘报告、A0、模拟交易同一个算法）；算回报的地方仍用调整价
+_rawp = os.path.join(DATA, "macro_raw.pkl")
+_raw = pd.read_pickle(_rawp).reindex(px.index).ffill() if os.path.exists(_rawp) else px
+spy_raw, qqq_raw = _raw["SPY"], _raw["QQQ"]
 sig = pd.DataFrame(index=px.index)
-sig["趋势：SPY 在 200 日线上"] = (spy > sma(spy, 200)).astype(float)
-sig["趋势：50 日线 > 200 日线"] = (sma(spy, 50) > sma(spy, 200)).astype(float)
+sig["趋势：SPY 在 200 日线上"] = (spy_raw > sma(spy_raw, 200)).astype(float)
+sig["趋势：50 日线 > 200 日线"] = (sma(spy_raw, 50) > sma(spy_raw, 200)).astype(float)
 sig["动量：SPY 12 个月涨幅 > 现金"] = ((spy / spy.shift(252) - 1) > (1 + cash).rolling(252).apply(np.prod, raw=True) - 1).astype(float)
 sec_above = pd.concat([(px[s] > sma(px[s], 200)) for s in SECTORS], axis=1).mean(axis=1)
 sig["宽度：≥6/9 板块在 200 日线上"] = (sec_above >= 6 / 9).astype(float)
@@ -235,7 +239,7 @@ for h in [21, 63]:
     f = (1 + spy_r).rolling(h).apply(np.prod, raw=True).shift(-h) - 1
     fwd[h] = f
 sc = score[score.index >= START]
-buckets = pd.cut(sc, [-1, 25, 45, 60, 75, 101], labels=["0–25", "25–45", "45–60", "60–75", "75–100"])
+buckets = pd.cut(sc, [0, 25, 45, 60, 75, 101], right=False, labels=["0–25", "25–45", "45–60", "60–75", "75–100"])   # 左闭右开：刚好 75 分算进「≥75」，和「≥75 进攻」一致
 fv = (spy_r.rolling(21).std().shift(-21) * np.sqrt(252))
 dd_fwd = pd.Series(index=sc.index, dtype=float)
 eqspy = (1 + spy_r).cumprod()
@@ -326,13 +330,13 @@ stock_runs["s_eq"] = dict(name="全股票池等权（幸存者偏差基准）", 
 last = score.index[-1]
 now = dict(date=str(last.date()), score=float(score.iloc[-1]), regime=regime_of(score.iloc[-1]),
            signals={c: (None if pd.isna(valid[c].iloc[-1]) else bool(valid[c].iloc[-1])) for c in valid.columns},
-           spy=float(spy.iloc[-1]), spy_ma200=float(sma(spy, 200).iloc[-1]), spy_ma50=float(sma(spy, 50).iloc[-1]),
+           spy=float(spy_raw.iloc[-1]), spy_ma200=float(sma(spy_raw, 200).iloc[-1]), spy_ma50=float(sma(spy_raw, 50).iloc[-1]),
            vix=float(vix.iloc[-1]), vix_ts=float(ts.iloc[-1]), rv20=float(rv.iloc[-1]),
            sector_above=float(sec_above.iloc[-1]),
            breadth200=float(breadth200.iloc[-1]), breadth50=float(breadth50.iloc[-1]), breadth_date=str(C.index[-1].date()),
            expo_regime=float(expo_regime.iloc[-1]), expo_vt=float(vt.iloc[-1]),
            qqq_rv20=float(R["QQQ"].rolling(20).std().iloc[-1] * np.sqrt(252)),
-           qqq_above200=bool(px["QQQ"].iloc[-1] > sma(px["QQQ"], 200).iloc[-1]))
+           qqq_above200=bool(qqq_raw.iloc[-1] > sma(qqq_raw, 200).iloc[-1]))
 sec_now = mom_sec.iloc[-1].sort_values(ascending=False)
 now["sectors"] = [dict(t=t, mom=float(v), r1m=float(px[t].pct_change(21).iloc[-1]), above200=bool(px[t].iloc[-1] > sma(px[t], 200).iloc[-1])) for t, v in sec_now.items()]
 now["rot_picks"] = [t for t in sec_now.index[:3]]

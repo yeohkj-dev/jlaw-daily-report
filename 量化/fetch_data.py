@@ -49,6 +49,12 @@ if df is not None and not df.empty:
     px = df["Close"]
     px = px[px.index.date <= cutoff]
     px.to_pickle(os.path.join(DATA, "macro.pkl"))
+# 没有除息调整的 SPY / QQQ：只用来判断「在不在 200 / 50 日线上」。
+# 网站其他地方（大盘报告、每日选股 A0、模拟交易）和 A0 回测都用没调整的价格；用调整价会在贴近 200 日线时得出相反的结论（2026-12-23）。
+raw = dl(["SPY", "QQQ"], start="1998-01-01", auto_adjust=False)
+if raw is not None and not raw.empty:
+    rc = raw["Close"]
+    rc[rc.index.date <= cutoff].to_pickle(os.path.join(DATA, "macro_raw.pkl"))
 px = pd.read_pickle(os.path.join(DATA, "macro.pkl"))
 last = px["SPY"].dropna().index[-1].date()
 age = (cutoff - last).days

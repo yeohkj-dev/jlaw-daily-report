@@ -13,8 +13,12 @@ import datetime as dt
 import json
 import os
 import sys
+import time
 import urllib.parse
 import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import missing_sessions      # noqa: E402
 
 OUT_DIR = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPORT_DIR = os.path.join(OUT_DIR, "大盘报告")
@@ -53,11 +57,17 @@ def http_json(url, body=None):
 
 
 def daily(sym):
-    d = http_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=2y&interval=1d")["chart"]["result"][0]
-    q = d["indicators"]["quote"][0]
-    rows = [dict(date=dt.date.fromtimestamp(t), o=o, h=h, l=l, c=c, v=v)
-            for t, o, h, l, c, v in zip(d["timestamp"], q["open"], q["high"], q["low"], q["close"], q["volume"])
-            if None not in (o, h, l, c, v)]
+    """Yahoo 2 年日线。最近 15 天缺了某个交易日就再取（最多 3 次）；还是缺，main() 的数据核对会列为严重问题。"""
+    rows = []
+    for k in range(3):
+        d = http_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=2y&interval=1d")["chart"]["result"][0]
+        q = d["indicators"]["quote"][0]
+        rows = [dict(date=dt.date.fromtimestamp(t), o=o, h=h, l=l, c=c, v=v)
+                for t, o, h, l, c, v in zip(d["timestamp"], q["open"], q["high"], q["low"], q["close"], q["volume"])
+                if None not in (o, h, l, c, v)]
+        if not missing_sessions([r["date"] for r in rows]):
+            break
+        time.sleep(20 * (k + 1))
     return rows
 
 
@@ -717,7 +727,7 @@ def build_html(today, state, prev_state, advice, spy, qqq, n, b50, b200, s2, pre
 <p style="margin:14px 0 0;font-size:12px;color:#555;">📈 点指数、行业 ETF 或股票代码会在新分页打开 TradingView 日线图；「RS 图」打开该行业 ÷ SPY 的相对强弱图。</p>
 </div>
 <div style="padding:12px 18px;background:#fafafa;border-top:1px solid #eee;font-size:11px;color:#888;line-height:1.5;">
-规则：🔴 = 指数在 50 天线下且 50 天线向下 / 跌破 200 天线 / 50 天线 &lt; 200 天线 / 宽度 &lt; 40%；🟡 = 近 20 日 ≥4 个出货日、突兀大跌或跳空低开、3 个月最大跌幅、跌破 20 或 50 天线、宽度 &lt; 50%、宽度背驰。出货日 = 下跌 ≥0.2% 且成交量高于前一日（排除四巫日）。宽度为大型股近似值。<br>仅供学习，不构成投资建议。</div>
+规则（本站自己定的程序近似，参考 J Law 课程；他本人没有给这些具体门槛）：🔴 = 指数在 50 天线下且 50 天线向下 / 跌破 200 天线 / 50 天线 &lt; 200 天线 / 宽度 &lt; 40%；🟡 = 近 20 日 ≥4 个出货日、突兀大跌或跳空低开、3 个月最大跌幅、跌破 20 或 50 天线、宽度 &lt; 50%、宽度背驰。出货日 = 下跌 ≥0.2% 且成交量高于前一日（排除四巫日）。宽度为大型股近似值。<br>仅供学习，不构成投资建议。</div>
 </div></div></body></html>"""
 
 
@@ -782,7 +792,7 @@ def main():
               "🟢 躺赚": "积极操作：按检查清单 D 在突破点买入领导股，顺手时逐步加大仓位。"}[state]
 
     # 见底 / 转强信号（血汗钱或警戒时参考）
-    bottom = [("SPY 自 3 个月低点反弹 ≥ 10%（大力反弹）", spy["rebound"] >= 0.10),
+    bottom = [("SPY 自 3 个月低点反弹 ≥ 10%（J Law 说的是短时间急弹；这里不限时间）", spy["rebound"] >= 0.10),
               ("SPY 50 天线在 200 天线之上（10 周 > 40 周）", spy["cross"]),
               ("SPY 200 天线向上（40 周线走平或向上）", spy["sma200_up"]),
               ("≥ 70% 大型股在 50 天线之上（广泛参与）", b50 >= 70),
@@ -822,7 +832,7 @@ def main():
                   "| 股票 | 收盘 | 6个月涨幅 | 板块 |", "|---|---|---|---|"]
         lines += [f"| {r[0]} | {r[1]:.2f} | {r[3]:.0f}% | {r[4]} |" for r in near]
         lines.append("")
-    lines += ["---", "规则：🔴 = 指数在 50 天线下且 50 天线向下 / 跌破 200 天线 / 50 天线 < 200 天线 / 宽度 < 40%；"
+    lines += ["---", "规则（本站自己定的程序近似，参考 J Law 课程；他本人没有给这些具体门槛）：🔴 = 指数在 50 天线下且 50 天线向下 / 跌破 200 天线 / 50 天线 < 200 天线 / 宽度 < 40%；"
               "🟡 = 近 20 日 ≥4 个出货日、突兀大跌或跳空低开、3 个月最大跌幅、跌破 20 或 50 天线、宽度 < 50%、宽度背驰。",
               "出货日 = 下跌 ≥0.2% 且成交量高于前一日（排除四巫日）。宽度为大型股近似值。仅供学习，不构成投资建议。"]
     path = os.path.join(REPORT_DIR, f"{today}.md")
@@ -837,14 +847,16 @@ def main():
         save_credit_hist(spy["date"], cr, chist)
     save_sector_hist(sec, shist)
 
-    new = not os.path.exists(HIST)
-    if not any(h["date"] == str(today) for h in hist):
-        with open(HIST, "a", newline="", encoding="utf-8-sig") as f:
-            w = csv.writer(f)
-            if new:
-                w.writerow(["date", "state", "spy", "qqq", "above50", "above200", "spy_dist", "qqq_dist", "stage2"])
-            w.writerow([today, state, round(spy["close"], 2), round(qqq["close"], 2), round(b50, 1), round(b200, 1),
-                        len(spy["dist"]), len(qqq["dist"]), s2])
+    # 同一天重跑时改写那一行（以前只在没有那天时才加，早跑的错数字会一直留着；这份 CSV 是最终灯号、背驰信号的来源）
+    HEAD = ["date", "state", "spy", "qqq", "above50", "above200", "spy_dist", "qqq_dist", "stage2"]
+    row = [str(today), state, round(spy["close"], 2), round(qqq["close"], 2), round(b50, 1), round(b200, 1),
+           len(spy["dist"]), len(qqq["dist"]), s2]
+    keep = [[h.get(k, "") for k in HEAD] for h in hist if h["date"] != str(today)]
+    with open(HIST, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f)
+        w.writerow(HEAD)
+        w.writerows(sorted(keep + [row], key=lambda r: str(r[0])))
+    gaps = sorted(set(missing_sessions([r["date"] for r in spy["rows"]])) | set(missing_sessions([r["date"] for r in qqq["rows"]])))
     # 各段的数据日期（每日报告在每段标题下显示「数据：… · 取得：…」）
     et5 = dt.timezone(dt.timedelta(hours=-5))
     qd = sorted({r["qdate"] for r in cr["rows"] if r.get("qdate")}) if cr else []
@@ -857,7 +869,10 @@ def main():
                       "red": red, "yellow": yellow, "above50": round(b50, 1), "stage2": s2,
                       "sectors": [x["sym"] for x in sec], "sector_check": check,
                       "fear": round(fng["score"]) if fng else None, "vix": round(vix["close"], 2) if vix else None,
-                      "checks": [dict(name="行业 ETF 收盘价（Yahoo vs TradingView）", ok=check_ok, critical=False, detail=check),
+                      "checks": [dict(name="SPY / QQQ 日线有没有缺一天", ok=not gaps, critical=bool(gaps),
+                                      detail=(f"Yahoo 缺 {'、'.join(str(d) for d in gaps)} 那一天，均线和灯号会算错，这次不更新网站" if gaps
+                                              else "最近 15 天的交易日都齐全")),
+                                 dict(name="行业 ETF 收盘价（Yahoo vs TradingView）", ok=check_ok, critical=False, detail=check),
                                  dict(name="科技 / AI 债券报价", ok=bool(cr) and not cr.get("stale") and bond_ok(cr["rows"]), critical=False,
                                       detail=("取不到" if not cr else f'今天取不到，页面沿用 {cr["stale"]} 的数据' if cr.get("stale") else
                                               f'{sum(1 for r in cr["rows"] if r.get("y"))}/{len(cr["rows"])} 家取到；' + bond_check_txt(cr["rows"]))),

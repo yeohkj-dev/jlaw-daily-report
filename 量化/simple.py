@@ -74,19 +74,20 @@ def build(o, S, site=None):
 {qa("买新股票？", BUY[gate])}
 {qa("手上的股票？", "每天收盘看一次：<b>收盘价跌破 50 日均线 → 第二天卖掉</b>；没跌破就继续拿，不用管涨跌。")}
 {qa("杠杆 ETF？<div style='font-size:12px;font-weight:400;color:#666'>TQQQ、QLD 等</div>", lev)}
-{qa("股票放多少？", f"总资金的 <b>{expo}</b> 放股票，其余放现金或短期国债。")}
+{qa("股票放多少？", f"状态分 {now['score']:.0f} 分对应总资金的 <b>{expo}</b> 放股票，其余放现金或短期国债。" + ("" if gate == "进攻" or now["regime"] != "进攻" else f"但买新股票的灯是黄的（见下面），<b>新买的先减半</b>。"))}
 </div>
 <div {card}><b>今天可以买的股票</b><div style="margin-top:6px">{buy_html}</div></div>
-<div {card}><b>为什么是这个灯？</b> 系统每天检查 8 件事，今天 <b>{ok} 件</b>是好的：
+<div {card}><b>为什么是这个灯？</b> 灯看两样：① 下面 8 件事的状态分（今天 {now["score"]:.0f} 分）；② 多少股票在 200 日线上（今天 {sn["breadth"]:.0%}）。
+绿灯要 ≥75 分<b>而且</b> ≥50% 的股票在线上；黄灯要 ≥45 分而且 ≥40%；其余红灯。8 件事今天 <b>{ok} 件</b>是好的：
 <ul style="list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 12px">{checks}</ul>
 <div style="font-size:13px;color:#555;margin-top:6px">这些检查<b>不是预测会涨还是跌</b>，是看<b>风险大不大</b>：历史上检查大多不通过时，3 个月内大跌 10% 以上的机会约 {p0["crash63"]:.0%}；大多通过时只有 {p1["crash63"]:.0%}。</div></div>
 <div {card}><b>整套方法就 3 条规则</b>
 <ol style="margin:6px 0 0;padding-left:22px">
 <li><b>看灯：</b>绿灯正常买，黄灯少买，红灯不买。</li>
-<li><b>只买最强的股：</b>过去一年涨得最稳的前 100 名里，等它<b>创 52 周新高、成交量放大</b>那天才买。</li>
+<li><b>只买最强的股：</b>过去一年涨得最稳的股票里，等买点出现才买。上面的名单有三种买点：<b>创 52 周新高 + 成交量放大</b>（回测最好，下面的数字是这一种）、收窄后突破、回踩 20 日线。名单是今天排名前 40 只；回测用的是每周五排的前 100 只，两者不完全一样。</li>
 <li><b>亏小钱就走：</b>买了马上设止损；收盘跌破 50 日均线就卖。</li>
 </ol>
-<div style="font-size:13px;color:#555;margin-top:6px">用过去 3 年 2,250 只美股测试：大约 {g["win"]:.0%} 的交易赚钱，看起来不高 —— 但赚的平均 <b>+{g["avg_win"]:.0%}</b>，亏的平均只 <b>{g["avg_loss"]:.0%}</b>。靠的是「赚大亏小」，不是每次都对。</div>
+<div style="font-size:13px;color:#555;margin-top:6px">用 {S["period"][0][:7]} 到 {S["period"][1][:7]}（约 {(int(S["period"][1][:4]) - int(S["period"][0][:4])) + (int(S["period"][1][5:7]) - int(S["period"][0][5:7])) / 12:.0f} 年）2,250 只美股测试：大约 {g["win"]:.0%} 的交易赚钱，看起来不高 —— 但赚的平均 <b>+{g["avg_win"]:.0%}</b>，亏的平均只 <b>{g["avg_loss"]:.0%}</b>。靠的是「赚大亏小」，不是每次都对。</div>
 {link}</div>
 <div style="font-size:12px;color:#888">规则自动计算，不是 AI 猜的。回测不代表未来，仅供学习，不构成投资建议。</div>
 </div>"""

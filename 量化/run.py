@@ -61,7 +61,7 @@ sys.path.insert(0, HERE)
 from simple import build as simple_build
 tab = ('<div style="max-width:820px;margin:0 auto;padding:4px 16px 24px">'
        '<div style="margin:12px 0 0;padding:8px 12px;background:#E3F2FD;border-radius:8px;font-size:13px;color:#0D47A1">'
-       '这一页只看量化。<b>最终今天怎么做，看「综合名单」分页</b>：它同时看量化红绿灯和 J Law 大盘灯（取较严的），再加上 J Law / Luk 名单和K线形态。</div>'
+       '这一页只看量化。<b>最终今天怎么做，看「综合名单」分页</b>：它同时看量化红绿灯和 J Law 大盘灯（取较严的），再加上 J Law / Luk 名单。</div>'
        + simple_build(o, S, SITE) + "</div>")
 open(os.path.join(DATA, "tab.html"), "w", encoding="utf-8").write(tab)
 summary = dict(date=now["date"], score=now["score"], regime=reg, gate=gate, buys=[c["t"] for c in buys])

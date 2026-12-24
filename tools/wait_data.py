@@ -13,7 +13,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import yahoo_chart
+from common import yahoo_chart, missing_sessions
 
 SYMS = ["SPY", "QQQ", "AAPL", "MSFT", "JPM", "XLE"]
 ET = dt.timezone(dt.timedelta(hours=-5))      # 冬令时；夏令时差 1 小时不影响「日期」判断（收盘 16:00 美东）
@@ -24,7 +24,7 @@ def status():
     lag = []
     for s in SYMS:
         try:
-            bars, meta = yahoo_chart(s, "5d", "1d")
+            bars, meta = yahoo_chart(s, "1mo", "1d")
         except Exception as e:
             lag.append(f"{s} 取不到（{type(e).__name__}）")
             continue
@@ -33,6 +33,10 @@ def status():
         cur = dt.datetime.fromtimestamp(mt, dt.timezone.utc).astimezone(ET).date() if mt else None
         if cur and last and last < cur:
             lag.append(f"{s} 日线到 {last}，现价是 {cur}")
+        # 中间缺一天（2026-12-23：12-22 那一根整个市场都是空的，名单算错）
+        gap = missing_sessions([dt.datetime.fromtimestamp(b["t"], dt.timezone.utc).astimezone(ET).date() for b in bars])
+        if gap:
+            lag.append(f"{s} 日线缺 {'、'.join(str(d) for d in gap)}")
     return (not lag), "；".join(lag) or "日线都已更新到最新交易日"
 
 

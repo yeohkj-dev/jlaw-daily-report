@@ -153,7 +153,7 @@ tr.grp td{{background:var(--soft);font-weight:700;font-size:13px}}tr.pick td{{ba
 <li><b>单纯择时会少赚：</b>200 日线择时把最大回撤从 {pct(b["mdd"],0)} 降到 {pct(S["ma200"]["stats"]["mdd"],0)}，但年化也从 {pct(b["cagr"])} 降到 {pct(S["ma200"]["stats"]["cagr"])}（踏空反弹）。</li>
 <li><b>提高回报的正确方法 = 先用量化把回撤砍掉，再把省下来的风险拿去「多承担一点」</b>：板块动量轮动、适度杠杆、动量个股。进取组合年化 {pct(g["cagr"])}，高过 SPY 的 {pct(b["cagr"])}，而最大回撤只有 {pct(g["mdd"],0)}（SPY {pct(b["mdd"],0)}）。</li>
 <li><b>2 倍杠杆 ETF 最需要量化规则。</b>死拿 2x 纳指历史最大回撤 {pct(l2["mdd"],0)}（2000–2002、2008 那种跌法要 10 年以上才回本）；只加一条「纳指跌破 200 日线就清仓」，回撤减到 {pct(l2m["mdd"],0)}。</li>
-<li><b>今天的读数：状态分 {now["score"]:.0f}（{reg}）。</b>趋势还在（SPY 在 200 日线上），但 VIX {now["vix"]:.1f}、期限结构倒挂、信用和风险偏好走弱 —— 典型「涨势中出现压力」。建议总仓位 {expo_txt}，{lev_txt}。</li>
+<li><b>今天的读数：状态分 {now["score"]:.0f}（{reg}）。</b>8 项里通过 {sum(1 for v in now["signals"].values() if v)} 项；没通过的：{"、".join(k for k, v in now["signals"].items() if v is False) or "没有"}。VIX {now["vix"]:.1f}。建议总仓位 {expo_txt}，{lev_txt}。</li>
 </ol></div>
 
 <h2 id="now">二、今天的市场读数（{now["date"]}）</h2>
@@ -234,7 +234,7 @@ tr.grp td{{background:var(--soft);font-weight:700;font-size:13px}}tr.pick td{{ba
 <div class="card"><ul>
 <li><b>回测 ≠ 未来。</b>23 年里美股是全球最强市场，QQQ 尤其如此；选纳指做杠杆本身带有「事后知道它会赢」的偏差。</li>
 <li><b>趋势规则会被打脸：</b>2011、2015–16、2018 年底这种「跌破又收回」的行情会连续小亏。坚持规则是最难的部分。</li>
-<li><b>个股结果有幸存者偏差</b>，只有 3 年；ETF 部分没有这个问题。</li>
+<li><b>个股结果有幸存者偏差</b>，只有约 4 年；ETF 部分没有这个问题。</li>
 <li><b>没算税和汇率</b>；马来西亚/新加坡账户买美股 ETF 有 30% 股息预扣税，对高股息资产影响更大。</li>
 <li><b>杠杆 ETF 的模拟</b>用 2× 日回报 − 融资成本 − 0.95% 费率，跟真实 QLD/TQQQ 接近，但单一个股 2x ETF 波动更大，规则应该更严。</li>
 <li>这是研究工具，不是投资建议。所有决定和风险由你自己承担。</li>

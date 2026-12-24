@@ -41,7 +41,7 @@ ORDER = ["进行中", "刚转强", "接近中", "转弱中", "没有信号"]
 COLOR = {"进行中": "#1B5E20", "刚转强": "#1565C0", "接近中": "#F57C00", "转弱中": "#C62828", "没有信号": "#777"}
 TITLE = {"进行中": "① 进行中的主题", "刚转强": "② 刚转强（最近才进前 10%）", "接近中": "③ 接近中（往上爬，还没进前 10%）", "转弱中": "④ 转弱中（之前的主题在退潮）"}
 # 回测数字（回测/主题/data/results.json，2006–2026；重跑回测后要人工同步）
-BT = dict(top12=0.047, top24=0.032, persist12=0.19, per_year=20, big=0.12, base_big=0.11)
+BT = dict(top12=0.047, top24=0.032, persist12=0.19, per_year=16, big=0.14, base_big=0.11)      # per_year / big 用「组 RS 排名」这个指标的数字（15.8 次、14.3%）；以前误用了综合分的 20 次、12%
 TD = 'style="padding:6px 8px;border-bottom:1px solid #eee;vertical-align:top;"'
 TH = 'style="padding:6px 8px;background:#f5f5f5;text-align:left;font-weight:600;border-bottom:1px solid #ddd;vertical-align:bottom;"'
 IND_CN = {"Packaged Software": "套装软件", "Real Estate Investment Trusts": "房地产信托 REIT", "Pharmaceuticals: Major": "大型制药", "Biotechnology": "生物科技", "Medical Specialties": "医疗器材",
@@ -197,7 +197,7 @@ def build(repo):
         m12 = int(sum(x >= TOP for x in prev if x == x))
         p3 = prev[-3] if len(prev) >= 3 and prev[-3] == prev[-3] else None
         streak = 0
-        for x in ps[::-1]:
+        for x in prev[::-1]:               # 只数已经过完的月底（不含今天这个读数；以前把今天也算 1 个月，多了 1）
             if x == x and x >= TOP:
                 streak += 1
             else:
@@ -257,7 +257,7 @@ def render(b, hold):
     def etf_table(st):
         out = []
         for _, r in df[df["st"] == st].iterrows():
-            out.append([f'<b>{r["name"]}</b>', tv_link(r["etf"]), f'<b>{r["p"]*100:.0f}%</b>', "—" if r["p3"] is None or r["p3"] != r["p3"] else f'{r["p3"]*100:.0f}%', f'{r["m12"]} / 12', f'{r["streak"]} 个月' if r["streak"] else "—",
+            out.append([f'<b>{r["name"]}</b>', tv_link(r["etf"]), f'<b>{r["p"]*100:.0f}%</b>', "—" if r["p3"] is None or r["p3"] != r["p3"] else f'{r["p3"]*100:.0f}%', f'{r["m12"]} / 12', f'{r["streak"]} 个月底' if r["streak"] else "—",
                         pct(r["r3"]), f'{pct(r["r12"])}<br><span style="color:#888;font-size:11px;">每 $1 万比 SPY {"多" if r["r12"] >= b["spy12"] else "少"} ${abs(r["r12"]-b["spy12"])*10000:,.0f}</span>',
                         pct(r["from_hi"]), ("上方 " if r["above200"] else '<span style="color:#C62828;">下方</span> ') + pct(r["to200"])])
         return table(["主题", "ETF", "现在赢过多少行业组", "3 个月前", "之前 12 个月有几个月在前 10%", "已连续在前 10%", "近 3 个月", "近 12 个月", "距 52 周高", "对 200 天线"], out)
@@ -297,7 +297,7 @@ def render(b, hold):
     [f'<b style="color:{COLOR["刚转强"]};">刚转强</b>', "现在赢过 ≥90% 的行业组，但之前 12 个月底里不到 6 个月是（也可能只是短暂反弹）"],
     [f'<b style="color:{COLOR["接近中"]};">接近中</b>', "现在赢过 75%–90%，比 3 个月前上升 ≥15 个百分位，而且 ETF 在 200 天线上"],
     [f'<b style="color:{COLOR["转弱中"]};">转弱中</b>', "之前 12 个月底里至少 6 个月在前 10%，现在掉到 75% 以下"],
-    ["★ 符合", "RS Rating ≥ 90 且 Stage 2（收盘 > 50 天线 > 200 天线、200 天线向上、离 52 周高 ≤25%、离 52 周低 ≥25%）；被收购、股价钉住的股票排除"]])}
+    ["★ 符合", "RS Rating ≥ 90 且 Stage 2（收盘 > 50 天线 > 200 天线、200 天线和 50 天线都向上、离 52 周高 ≤25%、离 52 周低 ≥25%）；被收购、股价钉住的股票排除"]])}
 <ul style="line-height:1.8;font-size:13px;padding-left:20px;margin:8px 0;">
 <li>RS 分数 = 2×(收盘 ÷ 63 天前) + 收盘 ÷ 126 天前 + ÷ 189 天前 + ÷ 252 天前，和网站 RS Rating 同一条公式。行业组 = 股票池（{b["n_stocks"]:,} 只）按 TradingView 行业分，成员 ≥5 只，今天 {b["n_groups"]} 组，成员等权。</li>
 <li><b>回测（2006–2026）</b>：组 RS 排名在前 10% 的行业组，之后 12 个月平均比「全部股票平均」多 {BT["top12"]*100:.1f}%（每 $1 万约多 ${BT["top12"]*10000:,.0f}），24 个月后 {BT["top24"]*100:+.1f}% 且统计上不可靠；

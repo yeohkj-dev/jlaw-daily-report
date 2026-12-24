@@ -15,8 +15,12 @@ for h in [5, 20, 60]:
     fwd = C.shift(-h) / C - 1
     mn = C[::-1].rolling(h, min_periods=1).min()[::-1].shift(-1) / C - 1
     mx = C[::-1].rolling(h, min_periods=1).max()[::-1].shift(-1) / C - 1
-    v, lo, hi = fwd[first].stack(), mn[first].stack(), mx[first].stack()
+    # 只留「真的出现信号」的格子。新版 pandas 的 stack() 不再自动丢掉空格，会变成几百万行空值、算出 0%（2026-12 网站出现过）
+    v = fwd.where(first).stack().dropna()
+    lo, hi = mn.where(first).stack().reindex(v.index), mx.where(first).stack().reindex(v.index)
     out[h] = dict(n=int(v.size), avg=float(v.mean()), med=float(v.median()), up=float((v > 0).mean()),
                   worse10=float((lo < -0.10).mean()), bounce10=float((hi > 0.10).mean()))
     print(h, out[h])
+if any(x["n"] > 100000 or x["n"] == 0 for x in out.values()):
+    raise SystemExit(f"深跌统计的笔数不合理：{[x['n'] for x in out.values()]}，不写出")
 json.dump(out, open(os.path.join(DATA, "oversold.json"), "w"))

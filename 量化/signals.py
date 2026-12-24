@@ -176,7 +176,7 @@ tr = pd.DataFrame(trades, columns=["entry", "exit", "univ", "sym", "e", "ret", "
 tr["date"] = dates[tr["e"].values]
 tr["score"] = score.values[tr["e"].values]
 tr["breadth"] = breadth.values[tr["e"].values]
-tr["regime"] = pd.cut(tr["score"], [-1, 45, 75, 101], labels=["防守 <45", "中性 45–75", "进攻 ≥75"])
+tr["regime"] = pd.cut(tr["score"], [0, 45, 75, 101], right=False, labels=["防守 <45", "中性 45–75", "进攻 ≥75"])   # 左闭右开：刚好 75 分 = 进攻
 tr["bgrp"] = pd.cut(tr["breadth"], [-1, 0.4, 0.6, 1.01], labels=["宽度 <40%", "宽度 40–60%", "宽度 >60%"])
 tr["rr_clip"] = tr["R"].clip(-3, 20)          # 防止极端值主导平均
 # 进场当天的特征 → 找哪些条件提高胜率
