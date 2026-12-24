@@ -710,13 +710,13 @@ def build_html(today, state, prev_state, advice, spy, qqq, n, b50, b200, s2, pre
 <div style="background:{col[1]};border-left:6px solid {col[0]};padding:16px 18px;">
 <div style="font-size:13px;color:#555;">J Law 大盘体温计 · 美股收盘 {today}</div>
 <div style="font-size:26px;font-weight:700;color:{col[0]};margin-top:4px;">{state}</div>{change}
-<div style="margin-top:8px;font-size:14px;line-height:1.6;"><b>建议：</b>{advice}</div>{bt_html}</div>
+<div style="margin-top:6px;font-size:13px;line-height:1.6;color:#444;">这是 J Law 大盘灯（分项）。今天买不买看页面最上面的最终灯号。</div></div>
 <div style="padding:16px 18px;font-size:14px;line-height:1.6;">
 <table style="width:100%;border-collapse:collapse;font-size:13px;">
 <tr><th {th}>指数</th><th {th}>收盘</th><th {th}>当日</th><th {th}>近1月</th><th {th}>20天</th><th {th}>50天</th><th {th}>200天</th><th {th}>50线</th><th {th}>出货日</th></tr>
 {rows}</table>
 <p style="margin:14px 0 4px;"><b>市场宽度</b>（{n} 只市值 ≥100 亿美元的美股）：<b>{b50:.1f}%</b> 在 50 天线之上{delta(b50, "above50", ".1f")}，{b200:.1f}% 在 200 天线之上</p>
-<p style="margin:4px 0;"><b>JLaw Stage 2 筛出</b>：<b>{s2}</b> 只{delta(s2, "stage2", ".0f")} <span style="color:#777;font-size:12px;">（个股名单在「每日选股」的 C2）</span></p>
+<p style="margin:4px 0;"><b>JLaw Stage 2 筛出</b>：<b>{s2}</b> 只{delta(s2, "stage2", ".0f")} <span style="color:#777;font-size:12px;">（个股名单在「每日选股」第 8 段）</span></p>
 {sig}
 <h3 style="margin:18px 0 6px;">见底 / 转强信号</h3><ul style="margin:0;padding-left:20px;list-style:none;">{bot}</ul>
 <!--POS-->
@@ -867,6 +867,8 @@ def main():
             "行业指数追踪": f"美股收盘 {today}（TradingView 核对）"}
     print(json.dumps({"date": str(today), "asof": asof, "state": state, "changed": bool(changed), "report": path, "html": html_path,
                       "red": red, "yellow": yellow, "above50": round(b50, 1), "stage2": s2,
+                      "spy": dict(close=round(spy["close"], 2), sma200=round(spy["sma"][200], 2), chg=round(spy["chg1d"] * 100, 2)),
+                      "qqq": dict(close=round(qqq["close"], 2), sma200=round(qqq["sma"][200], 2), chg=round(qqq["chg1d"] * 100, 2)),
                       "sectors": [x["sym"] for x in sec], "sector_check": check,
                       "fear": round(fng["score"]) if fng else None, "vix": round(vix["close"], 2) if vix else None,
                       "checks": [dict(name="SPY / QQQ 日线有没有缺一天", ok=not gaps, critical=bool(gaps),

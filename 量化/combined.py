@@ -163,14 +163,15 @@ def table(rs, action):
         stop = f'{r["stop"]:.2f}<small>（比收盘低 {1 - r["stop"] / r["close"]:.0%}）</small>' if r["stop"] and r["stop"] < r["close"] else "—"
         body += (f'<tr><td>{tv_link(r["t"], RS)}{rs_badge(RS, r["t"])}<div class="sub">{html.escape(str(r["name"])[:22])}</div></td>'
                  f'<td>{chips(r)}<div class="sub">{html.escape(r["why"])}</div></td>'
-                 f'<td class="num">{r["close"]:.2f}</td><td class="num">{stop}</td><td>{action(r)}</td></tr>')
-    return ('<div class="tw"><table><tr><th>股票</th><th>哪些系统看好 / 原因</th><th class="num">收盘</th>'
-            f'<th class="num">止损</th><th>怎么做</th></tr>{body}</table></div>')
+                 f'<td class="num">{r["close"]:.2f}</td><td class="num">{stop}</td></tr>')
+    return (f'<div class="do"><b>怎么做：</b>{action(None)}</div>'
+            '<div class="tw"><table><tr><th>股票</th><th>哪些系统看好 / 原因</th><th class="num">收盘</th>'
+            f'<th class="num">止损</th></tr>{body}</table></div>')
 
 
-actA = (lambda r: "明天开盘买，" + ("半仓" if gate == "谨慎" else "正常仓位") + "，马上设止损") if gate != "现金" else (lambda r: "红灯：先不买，放进观察；转黄灯再买")
-actB = lambda r: "放进观察，等买点出现"
-actC = lambda r: "有持有的话：照你那笔的卖出规则，别加码；没有就别买"
+actA = (lambda r: "明天开盘买，" + ("半仓" if gate == "谨慎" else "正常仓位") + "，马上设止损") if gate != "现金" else (lambda r: "今天红灯，先不买，放进观察；转黄灯再买。")
+actB = lambda r: "放进观察，等买点出现（出现了会自动移到上面）。"
+actC = lambda r: "有持有的话，照你那笔的卖出规则，别加码；没有就别买。"
 
 TAB = f"""<style>
 .cw{{max-width:1080px;margin:0 auto;padding:4px 16px 24px;font-size:14px;line-height:1.65;color:#222}}
@@ -182,30 +183,28 @@ TAB = f"""<style>
 .cw .ch{{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:99px;margin:1px 2px 1px 0;white-space:nowrap}}
 .cw .jl{{background:#E3F2FD;color:#0D47A1}}.cw .q{{background:#EDE7F6;color:#4527A0}}.cw .ch-lk{{background:#FFF3E0;color:#E65100}}
 .cw .up{{background:#E8F5E9;color:#1B5E20}}.cw .dn{{background:#FDECEA;color:#B71C1C}}
+.cw .do{{background:#f6f7f9;border-radius:8px;padding:6px 10px;margin:6px 0 4px;font-size:13.5px}}.cw td small{{color:#666;font-size:12px}}
 </style>
 <div class="cw">
-<div class="card" style="border:2px solid {fg}">
-<div class="sub">综合观察名单（{date} 收盘）· 量化红绿灯 + J Law + Luk</div>
-<div style="font-size:22px;font-weight:800;color:{fg}">{light} · {"今天不买新股票，只观察" if gate == "现金" else "今天可以买，用" + size}</div>
-<div style="margin-top:2px;font-size:13px">量化红绿灯：<b>{LIGHT[qgate][1]}</b> · J Law 大盘：<b>{html.escape(jstate or "未知")}</b>{"" if not jdate or jdate == date else f'<span style="color:#C62828">（大盘是 {jdate} 的，量化是 {date} 的，日期不同）</span>'} → 两个取较严的</div>
-<div style="margin-top:4px">买点出现 <b>{len(A)}</b> 只 · 等买点 <b>{len(B)}</b> 只 · 要小心 <b>{len(C_all)}</b> 只</div>
-{rs_stale(RS)}<div class="sub" style="margin-top:4px">怎么排出来的：① 最终灯号（量化和 J Law 大盘取较严的）决定买不买 → ② J Law / 量化动量 / Luk 名单选股（已排除被收购的股票），每组按 RS Rating 由高到低排 → ③ 收盘跌破 50 日线的放进「要小心」。
-仓位：各系统用自己的规则（每日选股 A0 = 每只约账户 12.5%、最多 8 只；J Law 原版 = 每笔最多亏账户 0.35%；Luk = 每笔 0.5–1%）；黄灯时减半。{f"<br>有 {len(skipped)} 只在名单里、但量化股票池没有它的日线（或上市不到 1 年），没有列出：{'、'.join(skipped[:12])}{'…' if len(skipped) > 12 else ''}。" if skipped else ""}</div>
-</div>
-<div class="card"><h3 style="color:#2E7D32">🟢 买点已经出现{"（今天红灯：先观察，不买）" if gate == "现金" else ""}</h3>
-<div class="sub">J Law META 回调就绪、VCP 当天带量站上突破点（量 ≥ 50 日均量 {VCP_VOL} 倍），或量化买点（52 周新高放量 / 收窄突破 / 回踩 20 日线）；而且收盘在 50 日线上。</div>
-{table(A, actA)}</div>
-<div class="card"><h3 style="color:#B26A00">🟡 等买点（VCP 等突破，或 2 个以上系统看好）</h3>
-<div class="sub">好股票但今天还不是买点。VCP 要等收盘带量站上突破点才买（高于突破点 5% 不追）。每天看一次，出现买点会自动移到上面。</div>
-{table(B, actB)}</div>
-<div class="card"><h3 style="color:#C62828">🔴 要小心（名单里的股票出现卖出信号）</h3>
-<div class="sub">J Law / 量化名单里的股票收盘跌破 50 日线{f"。共 {len(C_all)} 只，这里显示 RS 最高的 15 只" if len(C_all) > 15 else ""}。</div>
-{table(C, actC)}</div>
-<div class="card sub">
-<b>各标签是什么：</b><span class="ch jl">J Law</span>每日选股的 META 回调 / VCP 突破（就绪 = 可以买，观察 = 快了）
+<div class="card">
+<div style="font-size:15px">买点出现 <b>{len(A)}</b> 只 · 等买点 <b>{len(B)}</b> 只 · 要小心 <b>{len(C_all)}</b> 只
+<span class="sub">　最终灯号 {light} = 量化 <b>{LIGHT[qgate][1]}</b> 和 J Law 大盘 <b>{html.escape(jstate or "未知")}</b> 取较严的{"" if not jdate or jdate == date else f'<span style="color:#C62828">（大盘是 {jdate} 的，量化是 {date} 的，日期不同）</span>'}</span></div>
+{rs_stale(RS)}<details class="fold"><summary>名单怎么排出来的、仓位多大</summary><div class="sub" style="margin-top:4px">① 最终灯号（量化和 J Law 大盘取较严的）决定买不买 → ② J Law / 量化动量 / Luk 名单选股（已排除被收购的股票），每组按 RS Rating 由高到低排 → ③ 收盘跌破 50 日线的放进「要小心」。<br>
+仓位：各系统用自己的规则（每日选股 A0 = 每只约账户 12.5%、最多 8 只；J Law 原版 = 每笔最多亏账户 0.35%；Luk = 每笔 0.5–1%）；黄灯时减半。{f"<br>有 {len(skipped)} 只在名单里、但量化股票池没有它的日线（或上市不到 1 年），没有列出：{'、'.join(skipped[:12])}{'…' if len(skipped) > 12 else ''}。" if skipped else ""}<br>
+<b>各标签是什么：</b><span class="ch jl">J Law</span>每日选股的 META 回调 / VCP 突破（就绪 = 条件齐了，观察 = 快了）
 <span class="ch q">量化动量 #</span>2,250 只美股按「一年涨幅 ÷ 波动」排名
 <span class="ch ch-lk">Luk</span>Luk 选股名单。K线形态已拿掉（20 年回测没有一种有效）。<br>
-数据：J Law {os.path.basename(csv)[:-4]} · Luk {os.path.basename(lj[-1])[:-5] if lj else "—"} · 量化与K线 {date}。规则计算，不是 AI 生成；回测有幸存者偏差，仅供学习，不构成投资建议。
-</div></div>"""
+数据：J Law {os.path.basename(csv)[:-4]} · Luk {os.path.basename(lj[-1])[:-5] if lj else "—"} · 量化 {date}。规则计算，不是 AI 生成；回测有幸存者偏差，仅供学习，不构成投资建议。</div></details>
+</div>
+<div class="card"><h3 style="color:#2E7D32">买点已经出现</h3>
+<div class="sub">J Law META 回调就绪、VCP 当天带量站上突破点（量 ≥ 50 日均量 {VCP_VOL} 倍），或量化买点（52 周新高放量 / 收窄突破 / 回踩 20 日线）；而且收盘在 50 日线上。</div>
+{table(A, actA)}</div>
+<div class="card"><h3 style="color:#B26A00">等买点（VCP 等突破，或 2 个以上系统看好）</h3>
+<div class="sub">好股票但今天还不是买点。VCP 要等收盘带量站上突破点才买（高于突破点 5% 不追）。每天看一次，出现买点会自动移到上面。</div>
+{table(B, actB)}</div>
+<div class="card"><h3 style="color:#C62828">要小心（名单里的股票跌破 50 日线）</h3>
+<div class="sub">J Law / 量化名单里的股票收盘跌破 50 日线{f"。共 {len(C_all)} 只，这里显示 RS 最高的 15 只" if len(C_all) > 15 else ""}。</div>
+{table(C, actC)}</div>
+</div>"""
 open(os.path.join(DATA, "combined.html"), "w", encoding="utf-8").write(TAB)
 print(json.dumps(dict(A=[r["t"] for r in A], B=[r["t"] for r in B], C=[r["t"] for r in C], gate=gate, qgate=qgate, jstate=jstate), ensure_ascii=False))

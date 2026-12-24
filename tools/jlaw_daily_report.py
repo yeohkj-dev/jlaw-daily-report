@@ -172,9 +172,10 @@ def risk_tab(state):
     return ("risk", "风险计算", f"{light[1]} {light[2]}" if light else "仓位计算器", body)
 # 4 大类分页（顺序 = 显示顺序；每类第一个是默认小分页）
 GROUPS = [("today", "今天怎么做", ["combo", "paper", "brief", "risk"]),
-          ("mkt", "大盘", ["mkt", "quant", "wk"]),
+          ("mkt", "大盘", ["mkt", "wk"]),
           ("pick", "选股", ["scr", "theme", "luk"]),
-          ("news", "新闻·业绩", ["news", "ev"])]
+          ("news", "新闻·业绩", ["news", "ev"]),
+          ("bt", "回测", ["bt", "quant"])]          # 2026-12 改版：量化系统搬到「回测」（它的灯照样进最终灯号）
 QUANT = os.path.join(OUT_DIR, "量化", "data")      # 量化/run.py 的输出（GitHub 上由 daily.yml 在本程序之前运行）
 
 
@@ -209,13 +210,99 @@ def with_final(body, what):
             f'下面的内容只当分项参考。</div></div><!--/FL-->') + body
 
 
+def kpi_tiles(res, state):
+    """每个分页最上面的重点数字（2026-12 改版）。只用这次真的算出来的数字；没有就不放（周末沿用的分页不放旧数字）。
+    每一格都写「跟什么比」。回传 {分页 key: html}。"""
+    def tile(k, v, n="", cls=""):
+        return f'<div class="kp"><div class="k">{k}</div><div class="v {cls}">{v}</div><div class="n">{n}</div></div>'
+
+    def pc(x, d=1):
+        return ("▲ " if x > 0 else "▼ " if x < 0 else "") + f"{x:+.{d}f}%", ("up" if x > 0 else "down" if x < 0 else "")
+    mkt, scr, luk, th, paper, brief, news, we, ev, wk = (res.get(k) or {} for k in ("mkt", "scr", "luk", "theme", "paper", "brief", "news", "we", "ev", "wk"))
+    T = {}
+    spy = mkt.get("spy")
+    if spy:
+        d = (spy["close"] / spy["sma200"] - 1) * 100
+        T["spy200"] = tile("SPY 对 200 天线", *pc(d)[:1], f'{spy["close"]:.2f} / {spy["sma200"]:.2f} · {"线上" if d > 0 else "线下：A0 不开新仓"}', pc(d)[1])
+        T["spy"] = tile("标普 SPY 昨晚", pc(spy["chg"])[0], f'收 {spy["close"]:.2f}，比前一天收盘', pc(spy["chg"])[1])
+        T["qqq"] = tile("纳指 QQQ 昨晚", pc(mkt["qqq"]["chg"])[0], f'收 {mkt["qqq"]["close"]:.2f}，比前一天收盘', pc(mkt["qqq"]["chg"])[1])
+    if mkt.get("above50") is not None:
+        b = mkt["above50"]
+        T["breadth"] = tile("站上 50 天线的大型股", f"{b:.0f}%", "低于 40% 红 · 低于 50% 黄", "down" if b < 40 else "warn" if b < 50 else "up")
+        T["state"] = tile("大盘状态", html.escape(state), f'红色信号 {len(mkt.get("red") or [])} 个 · 黄色 {len(mkt.get("yellow") or [])} 个')
+        T["stage2"] = tile("Stage 2 股票数", f'{mkt.get("stage2", 0)}', "越多市况越好；熊市只有几十只")
+    if mkt.get("fear") is not None:
+        f = mkt["fear"]
+        T["fear"] = tile("恐惧贪婪（CNN）", f"{f}", ("极度恐惧" if f < 25 else "恐惧" if f < 45 else "中性" if f <= 55 else "贪婪" if f <= 75 else "极度贪婪") + (f' · VIX {mkt["vix"]}' if mkt.get("vix") else ""))
+    try:
+        with open(os.path.join(OUT_DIR, "模拟交易", "state.json"), encoding="utf-8") as fh:
+            st = json.load(fh)
+        if paper:
+            b = (st.get("bench_ret") or {}).get("QQQM")
+            T["paper"] = tile("模拟账户", pc(st["ret"] * 100)[0], f'${st["equity"]:,.2f}' + (f" · 全拿 QQQM {b * 100:+.1f}%" if b is not None else ""), pc(st["ret"] * 100)[1])
+    except (OSError, ValueError, KeyError):
+        pass
+    if scr:
+        T["a0"] = tile("A0 回测最佳", f'{len(scr.get("best") or [])} 只', "META 就绪 + RS ≥ 90")
+        T["meta"] = tile("META 回调就绪", f'{len(scr.get("meta_ready") or [])}{"+" if len(scr.get("meta_ready") or []) >= 10 else ""} 只', "动能后低量回调到支撑")
+        T["vcp"] = tile("VCP 就绪", f'{len(scr.get("vcp_ready") or [])}{"+" if len(scr.get("vcp_ready") or []) >= 10 else ""} 只', "快到突破点，等带量突破")
+        T["univ"] = tile("股票池", f'{scr.get("universe", 0)} 只', "第二阶段 + 日均成交额 ≥ 1 亿美元")
+    if luk.get("totals"):
+        t = luk["totals"]
+        T["l1"] = tile("Strong Day 当日强势", f'{t.get("strong", 0)} 只', "符合条件的总数")
+        T["l2"] = tile("Gappers 跳空", f'{t.get("gap", 0)} 只', "开盘跳空 ≥ 3%")
+        T["l3"] = tile("Leaders 领导股", f'{t.get("leader", 0)} 只', "取 1 个月涨幅最高的 50 只")
+    if we.get("spy_week") is not None:
+        T["wkspy"] = tile("本周 SPY", pc(we["spy_week"])[0], "比上周五收盘", pc(we["spy_week"])[1])
+    if news.get("stories") is not None:
+        T["stories"] = tile("今天的新闻", f'{news["stories"]} 条', "只显示原标题和来源")
+    if ev.get("recent") is not None:
+        T["ev"] = tile("最近 14 天公布业绩", f'{len(ev["recent"])} 家', "各板块前 10 大公司里")
+    if wk.get("verdict"):
+        T["wk"] = tile("下周方向", html.escape(wk["verdict"]), f'9 个因素合计 {wk["total"]:+d} 分')
+    lay = {"combo": ["spy200", "breadth", "fear", "paper"], "brief": ["spy", "qqq", "fear", "spy200"], "mkt": ["state", "spy200", "breadth", "fear"],
+           "scr": ["a0", "meta", "vcp", "univ"], "luk": ["l1", "l2", "l3"], "news": ["wkspy", "stories"], "ev": ["ev"], "wk": ["wk", "spy200", "breadth", "fear"]}
+    out = {}
+    for k, keys in lay.items():
+        got = [T[x] for x in keys if x in T]
+        if len(got) >= 2 or (got and k in ("ev",)):
+            out[k] = '<!--KP--><div class="kpis">' + "".join(got) + "</div><!--/KP-->"
+    return out
+
+
+def tidy(body):
+    """2026-12 改版（C3）：每天都一样的长说明收起来，让当天的数据排前面。
+    规则：小灰字（11–12px、#777/#888/#666）的 <p>，或卡片最下面的灰底说明栏，纯文字超过 90 字 → 包进 <details class="fold">。
+    已经在 fold 里的、沿用上一份已经处理过的（有 data-tidy 记号）不重复包。"""
+    if not body or "data-tidy" in body:
+        return body
+
+    def length(x):
+        return len(re.sub(r"<[^>]+>|\s+", "", x))
+
+    def p_one(m):
+        if length(m.group(0)) < 90:
+            return m.group(0)
+        txt = re.sub(r"<[^>]+>", "", m.group(2)).strip()
+        head = "数据核对和说明" if txt.startswith("数据核对") else "说明：这些数字怎么算、怎么看"
+        return f'<details class="fold" data-tidy="1"><summary>{head}</summary>{m.group(0)}</details>'
+    body = re.sub(r'(<p style="[^"]*font-size:1[12]px;color:#(?:777|888|666)[^"]*">)((?:(?!</?p\b|<table|<details|<div).)*?)</p>', p_one, body, flags=re.S)
+
+    def d_one(m):
+        if length(m.group(0)) < 90:
+            return m.group(0)
+        return f'<details class="fold" data-tidy="1" style="margin:10px 12px 12px;"><summary>规则和说明（每天一样）</summary>{m.group(0)}</details>'
+    body = re.sub(r'<div style="padding:12px 18px;background:#fafafa;border-top:1px solid #eee;font-size:11px;color:#888;line-height:1\.5;">(?:(?!<div|</div>).)*</div>', d_one, body, flags=re.S)
+    return body
+
+
 GMT8 = dt.timezone(dt.timedelta(hours=8))
 DONE_AT = {}       # 每个模块跑完（= 取得数据）的时间
 
 
 def asof_pill(label, got):
     t = f" · 取得 {got.astimezone(GMT8):%m-%d %H:%M}（GMT+8）" if got else ""
-    return f'<div class="asof" title="数据日期：这一段用的是哪一天的数据；取得：网站抓数据的时间">📅 数据：{html.escape(label)}{t}</div>'
+    return f'<div class="asof" title="数据日期：这一段用的是哪一天的数据；取得：网站抓数据的时间">数据：{html.escape(label)}{t}</div>'
 
 
 def stamp(body, label, got=None, overrides=None):
@@ -326,7 +413,7 @@ def update_html(now):
     stale = int((nxt + dt.timedelta(hours=3)).timestamp() * 1000) if nxt else 0
     return (f'<span class="meta" id="upd" data-gen="{int(now.timestamp() * 1000)}" data-stale="{stale}">'
             f'🕒 更新于 <b style="color:#fff;">{gen:%m-%d %H:%M}</b>（GMT+8）<span id="ago"></span>'
-            f' · 下次约 <b style="color:#fff;">{nxt_txt}</b></span>'
+            f' · 下次 <b style="color:#fff;">{nxt_txt}</b></span>'
             '<details class="chk"><summary style="color:#555;">更新时间表</summary><ul>'
             '<li>📅 <b>平日版</b>：每周二至周六早上 <b>06:35</b>（GMT+8），即美股周一至周五收盘后约 1.5 小时。'
             '包含早报、大盘报告、每日选股、Luk 选股、今日新闻、业绩与估值、本周重大事件。</li>'
@@ -410,7 +497,9 @@ def main():
     tabs.append(("news", "周末新闻" if weekend else "今日新闻",
                  (f"本周 SPY {we['spy_week']:+.1f}% · " if we and we.get("spy_week") is not None else "")
                  + (f"{news['stories']} 条新闻" if news else "新闻失败"),
-                 we_body + (body_of(news["html"]) if news else error_box("新闻", errs["news"]))))
+                 # 平日：今天的新闻排前面，本周累计在后面（2026-12 改版 C9）；周末：本周回顾排前面
+                 (we_body + (body_of(news["html"]) if news else error_box("新闻", errs["news"]))) if weekend else
+                 ((body_of(news["html"]) if news else error_box("新闻", errs["news"])) + we_body)))
     ev = res.get("ev")
     # 业绩与估值有严重问题（例如 Yahoo 一时只取到不到 70% 公司）时，不要因为这一页挡住整个网站：
     # 这一页沿用网站上一份，并把它的严重问题降成提醒（2026-11-17 22:30 那次就是因为「公司数据」整个网站没更新）
@@ -453,6 +542,13 @@ def main():
     qk, qt, qs, qb = quant_tab()
     tabs.append((qk, qt, qs, with_final(qb, "量化系统")))
     tabs.append(risk_tab(state))
+    try:
+        import backtest_tab
+        bt_sub, bt_body = backtest_tab.build(OUT_DIR)
+        tabs.append(("bt", "回测总览", bt_sub, bt_body))
+    except Exception as e:                                  # 这一页出错不影响其他分页
+        print("回测分页失败：", e, flush=True)
+        tabs.append(("bt", "回测总览", "失败", error_box("回测总览", str(e))))
 
     # ---- 早报：放在第一个分页（周末沿用最近一个交易日的）----
     brief, wbrief = res.get("brief"), res.get("wbrief")
@@ -519,7 +615,7 @@ def main():
         "mkt": (close, g("mkt"), dict(mk.get("asof") or {}, **{"大资金在哪里买卖": (pos_.get("asof") or close, g("pos")),
                                                               "主题动向": (f"美股收盘 {th['date']}" if th.get("date") else close, g("theme"))})),
         "scr": (f"美股收盘 {(scr or {}).get('data_date') or mkt_date}", g("scr"),
-                {"D. RS Rating": f"RS 排名用 {rso['date']} 收盘" if rso else close}),
+                {"9 · RS Rating": f"RS 排名用 {rso['date']} 收盘" if rso else close}),
         "luk": (f"TradingView 选股器 · {close}", g("luk"), {}),
         "theme": (f"美股收盘 {th['date']}" if th.get("date") else None, g("theme"), {}),
         "news": (f"新闻 {news_.get('window')}" if news_.get("window") else None, g("news"),
@@ -533,8 +629,11 @@ def main():
         "paper": (f"美股收盘 {(res.get('paper') or {}).get('date')}" if (res.get("paper") or {}).get("date") else None, g("paper"), {}),
         "combo": (f"美股收盘 {qsum.get('date')}" if qsum.get("date") else None, qgot, {}),
         "quant": (f"美股收盘 {qsum.get('date')}" if qsum.get("date") else None, qgot, {}),
+        "bt": ("各回测最后一次跑的日期写在表里；量化、模拟交易两行每天重算", dt.datetime.now(dt.timezone.utc), {}),
     }
     tabs = [(k, t, sub, stamp(body, *labels[k]) if k in labels else body) for k, t, sub, body in tabs]
+    kp = kpi_tiles(res, state)
+    tabs = [(k, t, sub, kp.get(k, "") + tidy(re.sub(r"<!--KP-->.*?<!--/KP-->", "", body, flags=re.S))) for k, t, sub, body in tabs]
     panels = "".join(f'<div class="panel{" on" if k == first else ""}" id="p-{k}" role="tabpanel" aria-labelledby="t-{k}">{body}</div>'
                      for k, _, _, body in tabs)
     today = et.date()
@@ -544,101 +643,25 @@ def main():
         us_txt = f"美股 {md:%m-%d}（周{WEEK_ZH[md.weekday()]}）收盘"
     except (TypeError, ValueError):
         us_txt = f"美股 {today:%m-%d}"
+    with open(os.path.join(TOOLS, "site.css"), encoding="utf-8") as fh:
+        SITE_CSS = fh.read()
+    with open(os.path.join(TOOLS, "site.js"), encoding="utf-8") as fh:
+        SITE_JS = fh.read()
     page = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>每日报告 · {us_txt}</title>
 {APP_HEAD}
 <style>
-body{{margin:0;background:#eef1f5;font-family:'Segoe UI',-apple-system,'PingFang SC','Microsoft YaHei',Arial,sans-serif;color:#1f2933;-webkit-font-smoothing:antialiased}}
-.bar{{position:sticky;top:0;z-index:10;background:linear-gradient(135deg,#111827,#1e3a5f);color:#fff;padding:10px 16px 0;box-shadow:0 2px 10px rgba(0,0,0,.18)}}
-.top{{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}}
-.title{{font-size:18px;font-weight:800;letter-spacing:.3px}}
-.meta{{font-size:12px;color:#cbd5e1}}
-.chk{{font-size:12px;background:#fff;border-radius:4px;padding:1px 8px}}
-details.chk{{position:relative}} details.chk summary{{cursor:pointer}}
-details.chk ul{{position:absolute;z-index:20;left:0;margin:4px 0 0;padding:8px 12px 8px 24px;background:#fff;color:#333;
-border:1px solid #ddd;border-radius:6px;width:min(560px,88vw);max-height:60vh;overflow:auto;box-shadow:0 4px 12px rgba(0,0,0,.15);
-list-style:none;line-height:1.7}}
-.tabs{{max-width:1080px;margin:8px auto 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}}
-.tab{{flex:0 0 auto;border:0;cursor:pointer;padding:9px 16px;border-radius:10px 10px 0 0;background:rgba(255,255,255,.10);color:#e5e7eb;transition:background .15s;
-font:inherit;font-size:14px;text-align:left;line-height:1.3}}
-.tab small{{display:block;font-size:11px;color:#cbd5e1}}
-.tab:hover{{background:rgba(255,255,255,.2)}}.tab[aria-selected=true]{{background:#eef1f5;color:#111;font-weight:700}}
-.tab[aria-selected=true] small{{color:#555}}
-.panel{{display:none}}.panel.on{{display:block}}
-.subs{{display:none;max-width:1080px;margin:0 auto;padding:8px 16px 0;gap:6px;overflow-x:auto;scrollbar-width:none}}.subs.on{{display:flex}}.subs.one{{display:none!important}}
-.stab{{flex:0 0 auto;border:1px solid #d6d9de;background:#fff;color:#333;border-radius:99px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px;line-height:1.25;text-align:left}}
-.stab small{{display:block;font-size:10.5px;color:#777}}
-.stab[aria-selected=true]{{background:#1F2937;border-color:#1F2937;color:#fff;font-weight:700}}.stab[aria-selected=true] small{{color:#cbd5e1}}
-@media (max-width:600px){{.tab{{padding:8px 10px;font-size:13px}}}}
-.stab{{box-shadow:0 1px 2px rgba(0,0,0,.05);transition:all .15s}}.stab:hover{{border-color:#1e3a5f}}
-.fl{{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 2px;padding:7px 12px;background:rgba(255,255,255,.10);border-left:5px solid #888;border-radius:8px;width:100%;box-sizing:border-box}}
-.fl-k{{font-size:12px;color:#cbd5e1}}.fl-v{{color:#fff;font-size:15px;padding:2px 12px;border-radius:99px;white-space:nowrap}}
-.fl-t{{font-size:14px;font-weight:700}}.fl-s{{font-size:11.5px;color:#cbd5e1}}
-/* 分页内容的统一外观（各模块自己是内联样式，这里只加不冲突的东西） */
-.panel{{font-variant-numeric:tabular-nums}}
-.panel>div>div{{box-shadow:0 1px 3px rgba(16,24,40,.08),0 4px 14px rgba(16,24,40,.04);border-radius:12px!important}}
-.panel h3{{scroll-margin-top:190px;padding-left:10px;border-left:4px solid currentColor;font-size:16px;line-height:1.35}}
-.panel table tr:hover td{{background:#f3f7fd}}
-.panel table th{{position:relative;font-size:12px;letter-spacing:.2px}}
-.panel a:hover{{text-decoration:underline!important}}
-.panel details>summary{{list-style:none;user-select:none}}.panel details>summary::-webkit-details-marker{{display:none}}
-.panel details>summary::before{{content:"▸";display:inline-block;width:1.1em;color:#64748b;transition:transform .15s}}
-.panel details[open]>summary::before{{transform:rotate(90deg)}}
-.panel details.fold{{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px 12px}}
-.panel details.fold[open]{{background:#fff}}
-.panel details.chk>summary::before{{content:none}}
-.asof{{display:inline-block;font-size:11.5px;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:99px;padding:1px 10px;margin:0 0 8px;line-height:1.6}}
-.asof-top{{max-width:1080px;margin:10px auto 0;padding:0 16px}}.asof-top .asof{{margin:0;background:#fff}}
-.toc{{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:1080px;margin:10px auto 0;padding:0 16px}}
-.toc a{{flex:0 0 auto;font-size:12px;color:#1e3a5f;background:#fff;border:1px solid #d6dde6;border-radius:99px;padding:4px 10px;text-decoration:none;white-space:nowrap}}
-.toc a:hover{{background:#1e3a5f;color:#fff;text-decoration:none!important}}
-.subwrap{{position:sticky;top:0;z-index:9;background:#eef1f5;padding-bottom:8px;box-shadow:0 6px 8px -8px rgba(0,0,0,.25)}}
-#reload{{display:none;border:0;border-radius:6px;background:rgba(255,255,255,.14);color:#fff;font-size:12px;padding:2px 9px;cursor:pointer}}
-@media (display-mode:standalone){{#reload{{display:inline-block}}}}
-#totop{{position:fixed;right:14px;bottom:16px;z-index:11;display:none;border:0;border-radius:99px;background:#1e3a5f;color:#fff;font-size:13px;padding:8px 12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}}
-@media (max-width:900px){{.fl-s{{display:none}}}}
-@media (max-width:600px){{.fl{{padding:5px 10px}}.fl-t{{font-size:13px}}.panel h3{{scroll-margin-top:230px}}}}
+{SITE_CSS}
 </style></head><body>
-<div class="bar"><div class="top"><span class="title">每日报告 · {us_txt}{"（周末版）" if weekend else ""}</span>
-{chk_html}{update_html(dt.datetime.now(dt.timezone.utc))}<!--NAV--><button id="reload" title="重新载入最新报告">↻ 刷新</button></div>
-<div class="top">{final_light(state)}</div>
+<div class="hd"><div class="top"><span class="title">每日报告 · {us_txt}{"（周末版）" if weekend else ""}</span>
+{chk_html}{update_html(dt.datetime.now(dt.timezone.utc))}<!--NAV--><button id="reload" title="重新载入最新报告">↻ 刷新</button></div></div>
+<div class="nav" id="nav"><div class="top">{final_light(state)}</div>
 <div class="tabs" role="tablist">{btns}</div></div>
 <div class="subwrap" id="subwrap">{subs}</div>
 {panels}
-<button id="totop" title="回到最上面">↑ 顶部</button>
+<button id="totop" title="回到最上面">↑</button>
 <script>
-/* 每个分页最上面的「本页目录」：按 h3 标题自动生成，点了跳到那一段 */
-document.querySelectorAll('.panel').forEach(function(p){{var hs=p.querySelectorAll('h3');if(hs.length<4)return;
-var nav=document.createElement('div');nav.className='toc';
-hs.forEach(function(h,i){{if(h.closest('details'))return;var t=h.textContent.trim().split(/[（(：:]/)[0].replace(/ *·.*$/,'').replace(/ 详情.*$/,'').slice(0,18);if(!t)return;
-h.id=h.id||(p.id+'-h'+i);var a=document.createElement('a');a.href='#'+h.id;a.textContent=t;
-a.addEventListener('click',function(e){{e.preventDefault();h.scrollIntoView({{behavior:'smooth',block:'start'}});}});nav.appendChild(a);}});
-if(nav.children.length>=3)p.insertBefore(nav,p.firstChild);}});
-/* 小分页那一排固定在页头下面（页头高度会随画面宽度变，所以用 JS 量） */
-(function(){{var bar=document.querySelector('.bar'),w=document.getElementById('subwrap');
-function fit(){{w.style.top=bar.offsetHeight+'px';document.querySelectorAll('.panel h3').forEach(function(h){{h.style.scrollMarginTop=(bar.offsetHeight+w.offsetHeight+8)+'px';}});}}
-fit();window.addEventListener('resize',fit);document.querySelectorAll('.tab,.stab').forEach(function(x){{x.addEventListener('click',function(){{setTimeout(fit,0);}});}});}})();
-(function(){{var b=document.getElementById('totop');window.addEventListener('scroll',function(){{b.style.display=window.scrollY>200?'block':'none';}},{{passive:true}});
-b.addEventListener('click',function(){{window.scrollTo({{top:0,behavior:'smooth'}});}});}})();
-var tabs=document.querySelectorAll('.tab'),subs=document.querySelectorAll('.stab'),last={{}};
-function show(id){{var b=document.getElementById(id);if(!b)return;var g=b.dataset.group||'';
-document.querySelectorAll('.panel').forEach(function(p){{p.classList.toggle('on',p.id===b.getAttribute('aria-controls'));}});
-subs.forEach(function(x){{if(x.dataset.group===g)x.setAttribute('aria-selected',x.id===id);}});
-tabs.forEach(function(t){{t.setAttribute('aria-selected',t.id==='g-'+g);}});
-document.querySelectorAll('.subs').forEach(function(x){{x.classList.toggle('on',x.id==='s-'+g);}});
-last[g]=id;try{{localStorage.setItem('jlaw-tab2',id);}}catch(e){{}}window.scrollTo(0,0);}}
-tabs.forEach(function(t){{t.addEventListener('click',function(){{show(last[t.id.slice(2)]||'t-'+t.dataset.first);}});}});
-subs.forEach(function(x){{x.addEventListener('click',function(){{show(x.id);}});}});
-(function(){{var u=document.getElementById('upd');if(!u)return;var g=+u.dataset.gen,st=+u.dataset.stale,n=Date.now();
-var m=Math.round((n-g)/60000),txt=m<60?m+' 分钟前':m<2880?Math.round(m/60)+' 小时前':Math.round(m/1440)+' 天前';
-document.getElementById('ago').textContent='，'+txt;
-/* 已过「下次更新」3 小时才提示；20 小时内刚更新过就一定不提示（2026-12-04：早跑的那天曾误报） */
-if(st&&n>st&&(n-g)>20*3600000&&location.pathname.indexOf("/archive/")<0){{var w=document.createElement('b');w.style.cssText='color:#fff;background:#C62828;padding:1px 6px;border-radius:4px;margin-left:6px;';
-w.textContent='⚠ 已过预定更新时间，可能更新失败';u.appendChild(w);}}}})();
-try{{var s=localStorage.getItem('jlaw-tab2');if(s&&document.getElementById(s))show(s);}}catch(e){{}}
-/* 手机 App（加到主画面）：没有浏览器的刷新键，所以有「↻ 刷新」按钮；离开超过 30 分钟再打开就自动载入最新一份 */
-(function(){{var r=document.getElementById('reload'),t0=Date.now();if(r)r.addEventListener('click',function(){{location.reload();}});
-document.addEventListener('visibilitychange',function(){{if(document.visibilityState==='visible'&&Date.now()-t0>30*60000)location.reload();}});}})();
+{SITE_JS}
 </script></body></html>"""
 
     dated = os.path.join(REPORT_DIR, f"{today}.html")

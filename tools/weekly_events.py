@@ -327,7 +327,9 @@ def build_html(weekend, monday, friday, et, idx, cal, stories, raw, done, todo, 
                 f'{esc(s["title"])}</a> {badge}{more}<div style="color:#888;font-size:11px;">{dtxt} · {esc("、".join(s["sources"][:5]))}</div></li>')
     today = et.date()
     earlier = [s for s in stories if weekend or set(s["days"]) != {today}]
-    news_html = ('<ol style="margin:0;padding-left:22px;">' + "".join(li(s) for s in earlier[:10]) + "</ol>") if earlier else \
+    news_html = ('<ol style="margin:0;padding-left:22px;">' + "".join(li(s) for s in earlier[:5]) + "</ol>"
+                 + (f'<details class="fold"><summary>展开第 6–{len(earlier[:10])} 条</summary><ol start="6" style="margin:6px 0 0;padding-left:22px;">'
+                    + "".join(li(s) for s in earlier[5:10]) + "</ol></details>" if len(earlier) > 5 else "")) if earlier else \
         '<p style="color:#888;">本周之前几天还没有新闻记录。</p>'
     news_note = ("（合并本周每日新闻）" if weekend else "（本周之前几天的，今天的新闻在下面）") if n_days else ""
 

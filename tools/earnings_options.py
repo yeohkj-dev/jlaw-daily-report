@@ -139,9 +139,12 @@ def fragment(rows, today):
            f'<th {th}>股票</th><th {th}>财报日</th><th {th}>现价</th><th {th}>期权预期波动<br>（财报后到期）</th><th {th}>看涨未平仓最多<br>（上方压力）</th>'
            f'<th {th}>看跌未平仓最多<br>（下方支撑）</th><th {th}>最大痛点</th><th {th}>看跌/看涨<br>未平仓比</th><th {th}>用的到期日<br>（隐含波动率）</th></tr>{body}</table></div>'
            if body else '<p style="color:#888;">未来 14 天没有要公布业绩的公司，或取不到期权数据。</p>')
+    if not body:        # 2026-12 改版（C10）：没有数据时只占一行，不要长说明挡在最上面
+        return ('<div style="max-width:1080px;margin:16px auto 0;padding:0 16px;"><div style="background:#fff;border:1px solid #e3e3e3;border-radius:8px;padding:10px 18px;font-size:13.5px;">'
+                '<h3 style="margin:0 0 4px;color:#1F4E78;">财报前的期权</h3><p style="margin:0;color:#667085;">今天没有：未来 14 天没有要公布业绩的公司，或取不到期权数据。</p></div></div>')
     return f"""<div style="max-width:1080px;margin:16px auto 0;padding:0 16px;"><div style="background:#fff;border:1px solid #e3e3e3;border-radius:8px;padding:14px 18px;font-size:13.5px;line-height:1.6;">
 <h3 style="margin:0 0 6px;color:#1F4E78;">财报前的期权：预期涨跌多少、大单堆在哪里</h3>
-<p style="margin:0 0 8px;font-size:12.5px;color:#555;">「预期波动」= 财报后最近到期的平值跨式（同时买看涨和看跌）的价钱 ÷ 现价，是期权市场估计财报后大约会涨或跌多少（不分方向）。
+<p style="margin:0 0 8px;font-size:12px;color:#666;">「预期波动」= 财报后最近到期的平值跨式（同时买看涨和看跌）的价钱 ÷ 现价，是期权市场估计财报后大约会涨或跌多少（不分方向）。
 看涨未平仓最多的价位常被当成上方压力，看跌未平仓最多的价位常被当成下方支撑；最大痛点 = 到期时期权买方合计最亏的价位。看跌 / 看涨未平仓比 &gt; 1 代表买保护（看跌）的人较多。</p>
 {tbl}
 <p style="margin:6px 0 0;font-size:11px;color:#777;">数据来自 Yahoo 期权链（免费，收盘后可能没有买卖价，就用最后成交价），并用隐含波动率另算一次核对；财报日和业绩估值的日期核对。期权价位只是市场的仓位分布，不保证会守住。仅供学习，不构成投资建议。</p></div></div>"""

@@ -826,8 +826,7 @@ def build_html(today, state, ms, s, n_univ, n_mom, n_vcp, meta_ready, vcp_ready,
                     + ("" if up else "<b style=\"color:#C62828;\">现在不开新仓（已买的照规则卖）：账户回测里「SPY 跌破 200 天线就不买」比照买好（没持股的钱放 QQQ：每年 +19.3% vs +15.2%）。</b>") + "</div>")
     else:
         spy_line = ""
-    red_line = ('<div style="margin:0 0 8px;padding:8px 12px;border-left:4px solid #C62828;background:#FDECEA;font-size:13px;line-height:1.6;">'
-                '<b style="color:#C62828;">今天大盘是红灯（血汗钱）：名单只观察，先不买。</b>最终灯号看页面最上面。</div>') if key == "🔴" else ""
+    red_line = ""          # 2026-12 改版：红灯只在页头说一次（以前每段都重复）
     best_rules = red_line + spy_line + f"""<div style="margin:0 0 8px;padding:10px 14px;background:#F1F8E9;border:1px solid #C5E1A5;border-radius:6px;font-size:13px;line-height:1.7;">
 <b>怎么做：</b>
 <ol style="margin:4px 0 6px;padding-left:20px;">
@@ -906,10 +905,10 @@ RS 门槛放宽到 80，2016–2026 就 10 次全输 SPY，所以只买 ≥ {BES
 最近 10 天振幅比之前 30 天小（&lt;80%），最近 5 天成交量低于 50 日均量；SPY 在 200 天线上。符合的按 RS Rating 取前 {PRE_SHOW} 只。</li>
 <li><b>买点（盘中）：</b>之后 5 个交易日内，价格穿过<b>突破价</b>，而且到那时的累计成交量 ≥ 这只股票「平常到这个时候」的 <b>2 倍</b>
 （Telegram「盘中买点提醒」每 30 分钟检查一次，用已收完的 60 分钟K线）。提醒到了才买；<b>只穿过、量没跟上不要买</b>。</li>
-<li><b>卖：</b>和 A3 一样：收盘比买价跌 15% → 第二天开盘卖；否则拿满 {BRK_HOLD} 个交易日。</li></ol>
+<li><b>卖：</b>和上面第 2 段「放量突破 50 日高」一样：收盘比买价跌 15% → 第二天开盘卖；否则拿满 {BRK_HOLD} 个交易日。</li></ol>
 <div style="margin-top:6px;color:#555;font-size:12px;">
 <b>回测：</b>3 年 60 分钟数据（2023-12 至 2026-10，{q['r1_n']:,} 次提醒）提醒到了就买，每笔比同期买 SPY 多赚 <b>{q['r1']:+.2f}%</b>（每投入 $1 万约多 ${q['r1'] * 100:.0f}）；
-同一期间 A3「第二天开盘买」{q['a3_same']:+.2f}%、名单股「收盘确认后第二天开盘买」{q['n_same']:+.2f}%。<b>但 3 年样本统计上还不算可靠</b>（t = {q['r1_t']}，一般要 ≥2）。
+同一期间放量突破 50 日高「第二天开盘买」{q['a3_same']:+.2f}%、名单股「收盘确认后第二天开盘买」{q['n_same']:+.2f}%。<b>但 3 年样本统计上还不算可靠</b>（t = {q['r1_t']}，一般要 ≥2）。
 20 年日线近似版 {q['iv20']:+.2f}%（偏乐观：用了收盘才知道的全天成交量）；不看成交量一穿过就买只有 {q['i20']:+.2f}%，因为假突破（收盘跌回突破价下）平均 {q['fake']:+.2f}%。
 提醒大多在开盘第一小时出现；约 {q['fail_pct']}% 的提醒当天收盘会跌回突破价下面，事先分不出来，照规则卖就好。
 每天符合名单条件的股票里，5 天内真的放量突破的只有约 {q['hit_vol']}%，所以多数股票不会触发。回测只有今天还在交易的股票，真实结果会差一些。
@@ -995,34 +994,29 @@ RS 门槛放宽到 80，2016–2026 就 10 次全输 SPY，所以只买 ≥ {BES
                  + (f'已排除 {len(DEALS)} 只被收购的股票（宣布收购后跳涨、之后股价钉在收购价附近，不是真的强势）：'
                     + "、".join(f'<span title="{h.escape(v["reason"])}">{h.escape(k)}</span>' for k, v in sorted(DEALS.items())) if DEALS else "")
                  + '</p>')
+    STAGE12_P = f"""<p style="margin:0 0 6px;font-size:12px;color:#666;line-height:1.6;">底部整理后、快要进入上升阶段的股票：200 天线走平，近 6 个月底部振幅 ≤{BASE_DEPTH}%，股价站上 50 天线且 50 天线转上，RS 近 1 个月转强，股价在底部高点 −8% 至 +10% 之内。得分看 5 项：已突破底部高点、上涨日放量 ≥1.5 倍、站上 200 天线、50 天线接近或高于 200 天线、RS 线接近新高。程序分不清底部（Stage 1）和顶部横盘（Stage 3），两者都是 200 天线走平，请点图看之前是下跌还是上涨。</p>"""
+    STAGE2_P = """<p style="margin:0 0 6px;font-size:12px;color:#666;line-height:1.6;">已确认的上升阶段：收盘 &gt; 50 天线 &gt; 200 天线，50 和 200 天线都向上，距 52 周高 25% 以内，比 52 周低点高 ≥25%。阶段按 50 天线上穿 200 天线后的天数：早期 ≤60、中段 ≤180、后段 &gt;180。距 50 天线 &gt;25% 标「远离」，不宜追高。这是强势股名单，不是买点，买点仍看上面的 META / VCP。</p>"""
     return f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>J Law 每日选股 {today}</title></head>
 <body style="margin:0;padding:0;background:#f4f5f7;font-family:Arial,'Microsoft YaHei',sans-serif;color:#222;">
 <div style="max-width:1080px;margin:0 auto;padding:16px;">
 <div style="background:#fff;border-radius:8px;overflow:hidden;border:1px solid #e3e3e3;">
-<div style="background:{col[1]};border-left:6px solid {col[0]};padding:16px 18px;">
-<div style="font-size:13px;color:#555;">J Law 每日选股 · {today}</div>
-<div style="font-size:24px;font-weight:700;margin-top:4px;">META 回调 <span style="color:#2E7D32;">{len(meta_ready)}</span> · VCP 突破 <span style="color:#2E7D32;">{len(vcp_ready)}</span> · 观察 <span style="color:#B26A00;">{len(meta_watch) + len(vcp_watch)}</span></div>
-<div style="margin-top:6px;font-size:15px;"><b>大盘：</b><span style="color:{col[0]};font-weight:700;">{h.escape(state)}</span> <span style="color:#777;font-size:12px;">{ms_date}</span></div>
-<div style="margin-top:6px;font-size:14px;line-height:1.6;"><b>建议：</b>{advice}</div></div>
 <div style="padding:16px 18px;font-size:14px;line-height:1.6;">
 <p style="margin:0;"><b>股票池：</b>第二阶段 + 日均成交额 ≥ 1 亿美元 <b>{n_univ}</b> 只 · 有动能事件 <b>{n_mom}</b> 只 · VCP 相对强度层 <b>{n_vcp}</b> 只
 <span style="color:#777;font-size:12px;">（1M ≥{s['min1m']:.1f}%、6M ≥{s['min6m']:.1f}%；标普 1M {s['spy1m']:+.1f}%、6M {s['spy6m']:+.1f}%）</span></p>{new_line}{rs_stale(rs)}{deal_note}
-{sec(f"A0. ⭐ 回测最佳：META 就绪 + RS Rating ≥ {BEST_RS_MIN}（{len(best)} 只）", "#1B5E20")}{best_head}{best_tbl(best)}{best_drop_note}{fold("📖 怎么买、怎么卖、回测结果（规则每天一样，点开看）", best_body)}
-{sec(f"A3. 放量突破 50 日高 · 等 2 小时买点（{len(brk)} 只）", "#1B5E20")}{brk_tbl(brk)}{fold("📖 怎么买、怎么卖、回测结果（规则每天一样，点开看）", brk_rules)}
-{sec(f"A4. 即将突破 · 等放量（{len(pre)} 只" + (f"，符合条件 {pre_total} 只里 RS 最高的" if pre_total > len(pre) else "") + "）", "#1B5E20")}{red_line}{pre_tbl(pre)}{fold("📖 怎么买、怎么卖、回测结果（规则每天一样，点开看）", pre_rules)}
-{sec("A1. META 回调就绪（动能后低量回调 2–15% 到均线 / 突破位、守在 50 天线上，止损 ≤5%，优势 ≥4）", "#2E7D32")}{meta_tbl(meta_ready[:15])}
-{sec("A2. VCP 突破就绪（得分 ≥6、接近突破点、止损 ≤8%）", "#2E7D32")}{vcp_tbl(vcp_ready[:15])}
-{sec(f"B. 观察名单（还没到买点：META {len(meta_watch[:10])} 只 · VCP {len(vcp_watch[:10])} 只）", "#B26A00")}
+{sec(f"1 · ⭐ A0 回测最佳：META 就绪 + RS Rating ≥ {BEST_RS_MIN}（{len(best)} 只）", "#1B5E20")}{best_head}{best_tbl(best)}{best_drop_note}{fold("📖 怎么买、怎么卖、回测结果（规则每天一样，点开看）", best_body)}
+{sec(f"2 · 放量突破 50 日高 · 等 2 小时买点（{len(brk)} 只）", "#1B5E20")}{brk_tbl(brk)}{fold("📖 怎么买、怎么卖、回测结果（规则每天一样，点开看）", brk_rules)}
+{sec(f"3 · 即将突破 · 等放量（{len(pre)} 只" + (f"，符合条件 {pre_total} 只里 RS 最高的" if pre_total > len(pre) else "") + "）", "#1B5E20")}{red_line}{pre_tbl(pre)}{fold("📖 怎么买、怎么卖、回测结果（规则每天一样，点开看）", pre_rules)}
+{sec(f"4 · META 回调就绪（{len(meta_ready[:15])} 只）", "#2E7D32")}<p style="margin:0 0 6px;font-size:12px;color:#666;line-height:1.6;">动能后低量回调 2–15% 到均线 / 突破位、守在 50 天线上，止损 ≤5%，优势 ≥4。</p>{meta_tbl(meta_ready[:15])}
+{sec(f"5 · VCP 突破就绪（{len(vcp_ready[:15])} 只）", "#2E7D32")}<p style="margin:0 0 6px;font-size:12px;color:#666;line-height:1.6;">得分 ≥6、接近突破点、止损 ≤8%。J Law：收盘带量站上突破点才买，高于突破点 5% 不追。</p>{vcp_tbl(vcp_ready[:15])}
+{sec(f"6 · 观察名单（还没到买点：META {len(meta_watch[:10])} 只 · VCP {len(vcp_watch[:10])} 只）", "#B26A00")}
 {fold(f"展开 META 观察名单（优势 ≥3，{len(meta_watch[:10])} 只）", meta_tbl(meta_watch[:10]), "#B26A00")}
 {fold(f"展开 VCP 观察名单（得分 ≥5，{len(vcp_watch[:10])} 只）", vcp_tbl(vcp_watch[:10]), "#B26A00")}
-{st_css}{sec(f"C1. Stage 1 → 2 转换候选（{len(stage12)} 只，先显示前 {STAGE_SHOW} 只）", "#6A1B9A")}
-<p style="margin:0 0 6px;font-size:12px;color:#666;line-height:1.6;">底部整理后、快要进入上升阶段的股票：200 天线走平，近 6 个月底部振幅 ≤{BASE_DEPTH}%，股价站上 50 天线且 50 天线转上，RS 近 1 个月转强，股价在底部高点 −8% 至 +10% 之内。得分看 5 项：已突破底部高点、上涨日放量 ≥1.5 倍、站上 200 天线、50 天线接近或高于 200 天线、RS 线接近新高。程序分不清底部（Stage 1）和顶部横盘（Stage 3），两者都是 200 天线走平，请点图看之前是下跌还是上涨。</p>
-{more(stage12, s12_tbl)}
-{sec(f"C2. Stage 2 名单（{len(stage2)} 只，按 RS Rating 排，先显示前 {STAGE_SHOW} 只）", "#6A1B9A")}
-<p style="margin:0 0 6px;font-size:12px;color:#666;line-height:1.6;">已确认的上升阶段：收盘 &gt; 50 天线 &gt; 200 天线，50 和 200 天线都向上，距 52 周高 25% 以内，比 52 周低点高 ≥25%。阶段按 50 天线上穿 200 天线后的天数：早期 ≤60、中段 ≤180、后段 &gt;180。距 50 天线 &gt;25% 标「远离」，不宜追高。这是强势股名单，不是买点，买点仍看上面的 META / VCP。</p>
-{more(stage2, s2_tbl)}
-{sec(f"D. RS Rating 前 30（{rs['date'] if rs else '—'}，共 {rs['n'] if rs else 0} 只美股排名）", "#1B5E20")}
+{st_css}{sec(f"7 · Stage 1 → 2 转换候选（{len(stage12)} 只）", "#6A1B9A")}
+{fold(f"展开名单（先显示前 {STAGE_SHOW} 只）和条件。回测：Stage 名单本身没有优势，只当强势股清单", STAGE12_P + more(stage12, s12_tbl), "#6A1B9A")}
+{sec(f"8 · Stage 2 名单（{len(stage2)} 只，按 RS Rating 排）", "#6A1B9A")}
+{fold(f"展开名单（先显示前 {STAGE_SHOW} 只）和条件。这是强势股名单，不是买点", STAGE2_P + more(stage2, s2_tbl), "#6A1B9A")}
+{sec(f"9 · RS Rating 前 30（{rs['date'] if rs else '—'}，共 {rs['n'] if rs else 0} 只美股排名）", "#1B5E20")}
 <p style="margin:0 0 6px;font-size:12px;color:#666;line-height:1.6;">RS Rating（1–99，IBD 式）= 过去一年涨幅（最近一季权重加倍）在约 2,250 只美股里的排名，99 = 赢过 99% 的股票。各名单股票代码旁的 <b>RS</b> 标记是同一个数字：<b style="color:#1B5E20;">≥90</b> 最强、<b style="color:#2E7D32;">≥80</b> 强（Minervini / O'Neil 的门槛）、<b style="color:#C62828;">&lt;50</b> 弱。股票池只含市值 ≥3 亿、日成交额 ≥1,000 万美元的股票，比 IBD 全市场严格，数字可能比 IBD 低几分。这是强势排名，不是买点。</p>
 {fold("展开 RS Rating 前 30 名", rs_stale(rs) + rs_top(rs, 30, exclude=DEALS), "#1B5E20")}
 <div style="display:flex;flex-wrap:wrap;gap:16px;">
