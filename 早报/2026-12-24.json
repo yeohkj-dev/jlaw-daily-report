@@ -156,7 +156,7 @@
   },
   {
    "item": "NOW 市值 ≥500 亿",
-   "brief": 81,
+   "brief": 83,
    "check": null,
    "source": "TradingView",
    "ok": true
@@ -170,7 +170,7 @@
   },
   {
    "item": "ANT 市值 ≥500 亿",
-   "brief": 2044,
+   "brief": 2099,
    "check": null,
    "source": "TradingView",
    "ok": true
@@ -184,7 +184,7 @@
   },
   {
    "item": "DELL 市值 ≥500 亿",
-   "brief": 225,
+   "brief": 231,
    "check": null,
    "source": "TradingView",
    "ok": true
@@ -198,7 +198,7 @@
   },
   {
    "item": "MRVL 市值 ≥500 亿",
-   "brief": 145,
+   "brief": 141,
    "check": null,
    "source": "TradingView",
    "ok": true
@@ -212,7 +212,7 @@
   },
   {
    "item": "BE 市值 ≥500 亿",
-   "brief": 64,
+   "brief": 63,
    "check": null,
    "source": "TradingView",
    "ok": true
@@ -226,7 +226,7 @@
   },
   {
    "item": "GLW 市值 ≥500 亿",
-   "brief": 94,
+   "brief": 92,
    "check": null,
    "source": "TradingView",
    "ok": true
