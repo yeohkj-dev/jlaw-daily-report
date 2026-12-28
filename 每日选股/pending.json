@@ -3,9 +3,9 @@
   "sym": "BOX",
   "ex": "NYSE",
   "kind": "A0",
-  "sig": "2026-12-24",
-  "close": 46.01,
-  "high": 46.73,
+  "sig": "2026-12-28",
+  "close": 45.08,
+  "high": 46.11,
   "stop_pct": 0.08,
   "hard_pct": 0.12,
   "rs": 95
@@ -14,9 +14,20 @@
   "sym": "FROG",
   "ex": "NASDAQ",
   "kind": "A0",
-  "sig": "2026-12-24",
-  "close": 117.46,
-  "high": 119.7,
+  "sig": "2026-12-28",
+  "close": 116.29,
+  "high": 117.54,
+  "stop_pct": 0.08,
+  "hard_pct": 0.12,
+  "rs": 96
+ },
+ {
+  "sym": "GTLB",
+  "ex": "NASDAQ",
+  "kind": "A0",
+  "sig": "2026-12-28",
+  "close": 52.87,
+  "high": 52.95,
   "stop_pct": 0.08,
   "hard_pct": 0.12,
   "rs": 95
@@ -25,9 +36,9 @@
   "sym": "LFST",
   "ex": "NASDAQ",
   "kind": "A0",
-  "sig": "2026-12-24",
-  "close": 14.85,
-  "high": 15.24,
+  "sig": "2026-12-28",
+  "close": 14.52,
+  "high": 14.87,
   "stop_pct": 0.08,
   "hard_pct": 0.12,
   "rs": 95
@@ -55,6 +66,18 @@
   "stop_pct": 0.15,
   "hard_pct": null,
   "rs": 75
+ },
+ {
+  "sym": "ANET",
+  "ex": "NYSE",
+  "kind": "PRE",
+  "sig": "2026-12-28",
+  "close": 234.69,
+  "level": 236.23,
+  "avgv": 7563737,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 93
  },
  {
   "sym": "APG",
@@ -117,6 +140,30 @@
   "rs": 85
  },
  {
+  "sym": "BIIB",
+  "ex": "NASDAQ",
+  "kind": "PRE",
+  "sig": "2026-12-28",
+  "close": 303.62,
+  "level": 310.84,
+  "avgv": 1590309,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 93
+ },
+ {
+  "sym": "BIP",
+  "ex": "NYSE",
+  "kind": "PRE",
+  "sig": "2026-12-28",
+  "close": 51.1,
+  "level": 51.82,
+  "avgv": 3142857,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 92
+ },
+ {
   "sym": "CCI",
   "ex": "NYSE",
   "kind": "PRE",
@@ -127,6 +174,42 @@
   "stop_pct": 0.15,
   "hard_pct": null,
   "rs": 79
+ },
+ {
+  "sym": "CDW",
+  "ex": "NASDAQ",
+  "kind": "PRE",
+  "sig": "2026-12-28",
+  "close": 188.68,
+  "level": 191.35,
+  "avgv": 1292295,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 92
+ },
+ {
+  "sym": "CRL",
+  "ex": "NYSE",
+  "kind": "PRE",
+  "sig": "2026-12-28",
+  "close": 361.4,
+  "level": 379.63,
+  "avgv": 869173,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 95
+ },
+ {
+  "sym": "CVLT",
+  "ex": "NASDAQ",
+  "kind": "PRE",
+  "sig": "2026-12-28",
+  "close": 187.38,
+  "level": 188.29,
+  "avgv": 717486,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 94
  },
  {
   "sym": "CVNA",
@@ -177,6 +260,30 @@
   "rs": 93
  },
  {
+  "sym": "HNGE",
+  "ex": "NYSE",
+  "kind": "PRE",
+  "sig": "2026-12-28",
+  "close": 130.76,
+  "level": 133.97,
+  "avgv": 1413670,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 99
+ },
+ {
+  "sym": "HUM",
+  "ex": "NYSE",
+  "kind": "PRE",
+  "sig": "2026-12-28",
+  "close": 439.91,
+  "level": 462.87,
+  "avgv": 1303715,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 94
+ },
+ {
   "sym": "KNTK",
   "ex": "NYSE",
   "kind": "PRE",
@@ -199,6 +306,54 @@
   "stop_pct": 0.15,
   "hard_pct": null,
   "rs": 86
+ },
+ {
+  "sym": "NET",
+  "ex": "NYSE",
+  "kind": "PRE",
+  "sig": "2026-12-28",
+  "close": 393.82,
+  "level": 400.31,
+  "avgv": 6086089,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 94
+ },
+ {
+  "sym": "NUE",
+  "ex": "NYSE",
+  "kind": "PRE",
+  "sig": "2026-12-28",
+  "close": 278.66,
+  "level": 287.7,
+  "avgv": 1497883,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 90
+ },
+ {
+  "sym": "RBRK",
+  "ex": "NYSE",
+  "kind": "PRE",
+  "sig": "2026-12-28",
+  "close": 143.73,
+  "level": 144.15,
+  "avgv": 4930953,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 97
+ },
+ {
+  "sym": "REGN",
+  "ex": "NASDAQ",
+  "kind": "PRE",
+  "sig": "2026-12-28",
+  "close": 1040.0,
+  "level": 1068.0,
+  "avgv": 818717,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 92
  },
  {
   "sym": "RYTM",
@@ -247,6 +402,18 @@
   "stop_pct": 0.15,
   "hard_pct": null,
   "rs": 90
+ },
+ {
+  "sym": "TLN",
+  "ex": "NASDAQ",
+  "kind": "PRE",
+  "sig": "2026-12-28",
+  "close": 444.7,
+  "level": 444.96,
+  "avgv": 915703,
+  "stop_pct": 0.15,
+  "hard_pct": null,
+  "rs": 87
  },
  {
   "sym": "TSN",
