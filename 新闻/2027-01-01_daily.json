@@ -1,0 +1,826 @@
+{
+ "mode": "daily",
+ "generated": "2027-01-01T22:40:40.359369+00:00",
+ "window_start": "2026-12-31T22:40:40.359369+00:00",
+ "stories": [
+  {
+   "topic": "政策 / 关税",
+   "title": "Trump’s Higher Auto Tariffs Create New Trade Dilemma for Carney",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNMDRXSDI1STY3OTVqa0NIaUxtSDU4UDRMWC1zRXZzTWc3bzQ2WDF2RG1LdEl3V3MzdUNxb1V2Vl83TG9sc3c4N1pSX0RIejFjX2N4eFh5WkFua0F1YUQxaGctN0ZPelRnRUpmb0FGOURmZUhCVXZnMWlJNXl5VlNBRG9XXzZsTlFFeHJ3eUljNHBqTWVZMnZERzg0Uy1TS1RtVktxanBVQWU1T3lSb3ZBN3dPTXZJdXQ3aHE3ZGEtbEItZlcweDBRSTN3?oc=5",
+   "source": "Bloomberg",
+   "sources": [
+    "AP News",
+    "BBC",
+    "Bloomberg",
+    "CNBC",
+    "Financial Times",
+    "Fox Business",
+    "Reuters",
+    "The New York Times",
+    "WSJ",
+    "Yahoo Finance Australia"
+   ],
+   "when": "2026-12-31T22:50:49+00:00",
+   "latest": "2027-01-01T22:19:20+00:00",
+   "desc": "The White House said Trump's latest tariff action against Canada was taken in response to Canadian actions that undermine U.S. national security.",
+   "n_sources": 10,
+   "score": 59
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "US 10-Year Yields Set to End Year Above 5% for First Time in Quarter Century",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQZzZwLXVqeExfR09OOEFBcWJYcjRaT2xEWk5lLXNkLU9XR2tBNXY2RUJ5TGdRcHo2Y3dJN2ttUUQ4aHB2TjZsQWlWZzBiYmxkaTRTN2pfSHVpdGd1UDh2aDdxLWFYNk5rU1BCYm1GdmtSWGFHd2U2Vkc0dXBhd1JSRmVlZnJJVDB2RmRKYzg1MEZJWkE3b1c1NUx1ZFJpYV9tOHNORnJHblQtaEZ4Mk9OcWYzXzlYZFBVdF9OMEZLam5Vd0pHMVVXZXRMNA?oc=5",
+   "source": "Bloomberg",
+   "sources": [
+    "Bloomberg",
+    "Nasdaq",
+    "Reuters",
+    "Yahoo Finance"
+   ],
+   "when": "2026-12-31T22:43:10+00:00",
+   "latest": "2027-01-01T22:06:45+00:00",
+   "desc": "",
+   "n_sources": 4,
+   "score": 40
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Carney Weighs Pushing Back, as Trump Escalates Trade War With Canada",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQNU5kOUNMM1htcVdMRkF5RFRJd0cxU3NpdlRTZTZoNTFLc1pvN2tjRHNfcHFiZ2VOZHpVSnA1U1NqdWdCS0YtMHU5Yks4ZTZvODJibmw3cVZhYnRPLWotTE9fSjRwWGZULXJOMkhlMjU0cXpOV0I3WVYwRmtNZVR3aW1oMVhJbktVMVE?oc=5",
+   "source": "The New York Times",
+   "sources": [
+    "Axios",
+    "The New York Times"
+   ],
+   "when": "2027-01-01T17:00:16+00:00",
+   "latest": "2027-01-01T19:19:33+00:00",
+   "desc": "",
+   "n_sources": 2,
+   "score": 19
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "3 U.S. Industrial Stocks Retail Investors Are Watching As Copper Tariffs Bite",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNOTYwLW92MWpPdXZyS1NFM0xJdXFDZy1pYWF1aDdMdFc3azFJZUVUYkhMUzBLeXJLM0JZb2p1SUc4NlFhTU91SmV5eXhsNDlhVUgzOTJYVWM5dTZJdzRJQ3JpcW9pdm9TTHQ1aVozY3RiOHc2elBLWlBEX29xcmZ3ZUZQcVlTdWdheHI4NGxyTmdrRWxhRnF0WA?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T19:07:39+00:00",
+   "latest": "2027-01-01T19:07:39+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 19
+  },
+  {
+   "topic": "地缘政治",
+   "title": "Stocks Settle Lower as Crude Oil Surges on Iran War Fears",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOUnk1YklweERtaWo1WDI1MS1ycE1DWkRhamJwRFBDTmtKaFAwU0ZEbkVMWWlETXd0MkpSU0k5ZEpDLWJ5dWxhZDdqV0ZvWEpOX2RpWnNrTkstN3BlUzRrSU1DRm5HZVktb2dVVm9WZDZwVm1CUEt3NTM3YVd0dS1adVRIWFdkamhYckpB?oc=5",
+   "source": "Nasdaq",
+   "sources": [
+    "Nasdaq"
+   ],
+   "when": "2027-01-01T04:48:00+00:00",
+   "latest": "2027-01-01T04:48:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 18
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Trump threat to boost auto tariffs on Canada has ‘no upside’ for United States: Volpe",
+   "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOV0RwWjVXaXBkUTZ0ajNVRENOMkp3Wmt5ZDcxUU1LblU1eGNHZkNDbEh6N3V2aGVUanF0V21YWVo2Sl9MNTJfMEl1VFNES3ZSVTNoQWtKbmpOOURBYnNfZDl0N25qc21WQ0pBVUtEY0t0QVNzQTBzSll4ejM5MEJ0d29SbEM0ZFFzNjI1M1pua1d5cVZWbDd1UloydkIxZjFNNlQ4Zm11Rmd2UmhGZXpWaGVJMU03SkY2U2FDQlpTa3hxQU9zc1hrWG9KbFpmMmViN0d2TkxMbkszaWdVSVhHYzlHcmJsZXF3Z1VGNkhydGVfeTBXYW1SYVpneFE?oc=5",
+   "source": "Toronto Star",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T16:30:58+00:00",
+   "latest": "2027-01-01T21:40:01+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "UK withdraws embassy staff from Iran as Trump weighs major military strikes",
+   "link": "https://www.cnbc.com/2027/01/01/iran-war-uk-embassy-trump-strait-hormuz-oil.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2027-01-01T21:01:48+00:00",
+   "latest": "2027-01-01T21:01:48+00:00",
+   "desc": "President Donald Trump is expected to meet with his national security team Friday to discuss Iran, a U.S. official told Axios.",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Will the Iran war end in 2027? Why experts see a prolonged standoff",
+   "link": "https://www.cnbc.com/2027/01/01/will-the-iran-war-end-in-2027.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2027-01-01T08:05:30+00:00",
+   "latest": "2027-01-01T08:05:30+00:00",
+   "desc": "A June deal unraveled. The U.S. and Iran are at odds over sanctions and a naval blockade, and analysts differ on the prospects for a ceasefire in 2027",
+   "n_sources": 1,
+   "score": 15
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "2027 could see tariff rates rise to pre-Supreme Court levels — unless Democrats intervene first",
+   "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxORXpfT3VmZTkzOGhtUXZaeW9CNGVNSUQ0WmgwV1dEYmhweko2TEJWR3pSREpNVW9jLVlUR3RvdmIzOVN3dVlQTkotWnNYX3NGV0FycFBIUzh2MWxIVG9QZzhQaTVXYkFDaDNnemhDcEswbTB0R3N0MUh1RktSd2xuczROYWotRTFGSTVNSFhqelpEdXl4YlVvR1B4dFNGQzMtakZubHRyTjlPX0NNWE9UZ1pPR0NsRXlTMnh6WUR5c2xOYkg3RVFYcnlQTi1rSnp6SHBDU2M5Q0paWEJNZnlyekZUb3J4UQ?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T09:24:00+00:00",
+   "latest": "2027-01-01T15:52:15+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 14
+  },
+  {
+   "topic": "经济数据",
+   "title": "If a Recession Is Coming in 2027, History Says There's a Silver Lining for Patient Investors",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUTlmOEpuMHF3WDFvLWo1eW5nekppT1NhWlRlanQySndTSGp3a2xBX3pmYUc2OTRjRHhwUGRKLTlQTi1zNHF4XzNJbTFRcmZOMDBYSS1pdTF4SnpkYk5TT1luT1l1dVNYRmlpSk1FVGs4TkowV0ZpMnlDTHBxa180OVY0YWFoVFRfZ19sSk15bDhNVHlUZDlUTUpJMWRZWnJJNG5nUVlveWk3Ym9s?oc=5",
+   "source": "Nasdaq",
+   "sources": [
+    "Nasdaq"
+   ],
+   "when": "2027-01-01T17:35:00+00:00",
+   "latest": "2027-01-01T17:35:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 13
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1",
+   "link": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
+   "source": "CNBC",
+   "sources": [
+    "CNBC"
+   ],
+   "when": "2027-01-01T17:22:10+00:00",
+   "latest": "2027-01-01T17:22:10+00:00",
+   "desc": "The RAISE Act, an AI safety law passed in 2025, went into effect on Friday. Six major AI labs will have stricter safety incident reporting requirements.",
+   "n_sources": 1,
+   "score": 13
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Tariffs Are Reshaping Steel Stocks and Nucor Stock Is Right At The Center",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOcEpNQmgzRThlYjVUY3h4dnp0My14M3IzTDd4Z014T1VCeUdXQXdUMVk3TXpReWZhYzg4dy1UczNzVENKZVlvMGdLX0pGRDk0MWZlbnJHMWQ1ZGJ3RlFZbXhodWZlVFRJSGU1Sy00enVxOEhDYmRPeHVfcjJVZDVTUjF3WlNSdXU0X0JTZEh2ZFJrZ1ViOFBxZFRIYmUtNGwzbTlv?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T14:10:25+00:00",
+   "latest": "2027-01-01T14:10:25+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 13
+  },
+  {
+   "topic": "地缘政治",
+   "title": "Why Critical Metals Stock Rocketed 27% Higher This Week",
+   "link": "https://www.fool.com/coverage/market-movers/2027/01/01/why-critical-metals-stock-rocketed-27-higher-this-week/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T21:00:02+00:00",
+   "latest": "2027-01-01T21:20:02+00:00",
+   "desc": "As U.S. trade tensions with China escalate, investors found rare-earth stocks especially alluring.",
+   "n_sources": 1,
+   "score": 12
+  },
+  {
+   "topic": "地缘政治",
+   "title": "3 Rare Earth Stocks as US Supply Chains Shift Away From China",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOU3B6bWk0eHlNQTF3VXRWcWZxNWZpV1pqWkt4SU5WNTRVVEhObnVzcE1FRVY5YnZHSEVLNmg5NW1SLTRyVHB0R29Oa0tCc2QzX1NBMEtaWkt6ZkZ0NUV5NEt5MDZPY1A5QW1TdlRUMXludWhkLVIxc0I1RHV0LV9ZellQY2gyWXlWTXg5SE54dFI?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T17:08:58+00:00",
+   "latest": "2027-01-01T17:08:58+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 12
+  },
+  {
+   "topic": "地缘政治",
+   "title": "If a Bear Market Strikes in 2027, Avoid Making This Costly Mistake",
+   "link": "https://www.fool.com/investing/2027/01/01/if-a-bear-market-strikes-in-2027-avoid-making-this-costly-mistake/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T16:45:01+00:00",
+   "latest": "2027-01-01T17:05:01+00:00",
+   "desc": "If we find ourselves in a bear market in 2027, there's one move every investor can avoid making.",
+   "n_sources": 1,
+   "score": 12
+  },
+  {
+   "topic": "能源 / 大宗",
+   "title": "Every major Wall Street S&P 500 price target for 2027",
+   "link": "https://www.thestreet.com/investing/wall-street-sp-500-price-targets-2027-goldman-sachs-jp-morgan-morgan-stanley-more?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T21:50:35+00:00",
+   "latest": "2027-01-01T21:50:35+00:00",
+   "desc": "Goldman sees 8,700 and JPMorgan sees 7,700. Here’s where 16 other Wall Street targets land after a rough end to 2026.",
+   "n_sources": 1,
+   "score": 11
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "Meta (META) Stock Looks Like A Bargain On Earnings",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNcXNiYTRaVE9LaXpzbUhiT2dKREJnc0MxMEN2ekZ4WXBSbHNMRjNEZ0V2UExKdjl6b0NBV0FVRnBVeUNLNjlMWFdXS25aaWN0TnJIRnNqcGxYaFdwZ2VqNzFabDBuNFN5ejVvbVZZU09PdVlQcFhnUkxNVGlXZVRxMi1CQVpQaVJNdFdROUJ5YlBJNVdhNFlOVmt3?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T20:06:49+00:00",
+   "latest": "2027-01-01T21:07:55+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 11
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "Opinion: Broadcom, Micron and Nvidia “Should Do Very Well Next Year,” per Bryn Talkington. The Market’s Earnings Growth Lives There",
+   "link": "https://www.tikr.com/blog/opinion-broadcom-micron-and-nvidia-should-do-very-well-next-year-per-bryn-talkington-the-markets-earnings-growth-lives-there?ref=yahoofinance&tlnk=yf-270101-64jr3rxq&.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T18:36:24+00:00",
+   "latest": "2027-01-01T18:36:24+00:00",
+   "desc": "Key TakeawaysBryn Talkington says Broadcom, Micron and Nvidia should do very well in 2027 because that’s where the market’s earnings growth is. Analysts expect Micron’s EPS to more than double in fiscal 2027, and Nvidia’s and Broadcom’s to rise about 70%.",
+   "n_sources": 1,
+   "score": 11
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "You’re About to Pull Out Your W-2s. $1,000 in H&R Block Five Years Ago Has More Than Doubled",
+   "link": "https://247wallst.com/investing/2027/01/01/youre-about-to-pull-out-your-w-2s-1000-in-hr-block-five-years-ago-has-more-than-doubled/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T21:33:45+00:00",
+   "latest": "2027-01-01T21:33:45+00:00",
+   "desc": "H&R Block's stock swung from a spring slump driven by AI fears to a November high, yet one window of returns stands out. Can a tax-prep giant trading at a bargain multiple keep outrunning the market while robots eye its simplest returns?",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "Wall Street Is Entering 2027 With a $1.5 Trillion Bubble (No, Not AI) Possibly Bursting Before Our Eyes",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNUDlrQjNzTmZHSTYyS3pBSWY3dWUxY2Ywc0luNEp6T3NLWFU0Rm45a0lHenBqWlotbmFFNE9UOHZibERrTGFpZ2hhQlZkd0NSWVVhNFplQ245WUk3ZENtMkF4MHk0UlFuM0VoSXZJTk9zaTZVVE1yYzlmRWsyZlRJNlVJcGJWRHZtUDVabFR6S0pwUjFWLU05dTlrZklacHZqWGFfQzg3bUlxUVQzcTJoSmNxVQ?oc=5",
+   "source": "Nasdaq",
+   "sources": [
+    "Nasdaq"
+   ],
+   "when": "2027-01-01T16:26:00+00:00",
+   "latest": "2027-01-01T16:26:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "The High-Yield Bloodbath Is Creating Some Bargains",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOS2l0N1ZibzkzaC12b1pzU0xqTjBlNkZWTUsySHBBODVzZF9YTVpHd2UxLWthUl9kMXFWem1aNHkydXF0LVZsQUl2aHgzZWMybEVwcG9oc3k3V3JQMkttUkc0bF83amNMMXlJWWRkbTJpRm9xa3lWb2hCeGtvVkp6RUV3ejl5NG9JbTZlSw?oc=5",
+   "source": "Seeking Alpha",
+   "sources": [
+    "Seeking Alpha"
+   ],
+   "when": "2027-01-01T13:44:12+00:00",
+   "latest": "2027-01-01T13:44:12+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "美联储 / 利率",
+   "title": "Long-Term Treasury Yields Spike, 20-Year Treasury Yield To 5.62%, 10-Year To 5.21%",
+   "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOTW9Ld00xd3R5d1dncEMyR0lPOVR3VmhhdElKS1FhM3o3WnV6cGNKeV8zQVRRMy1hQnh5YUJDRFdFdG5GR3h4Q0hmV1VPbTA2a2dmNFRTakktQ21BRW9Ha182VG5RZzF1RWx1aWhlalFfNW1Ud3ROdVk4X01Nc2pUdkhwQ1NCMHlYN2xUQlVOXzRTTXFkYTB2TTh4OFpGM2ttaUxtZlhuNWpPcnNfZlFuN25iYk5tODNGRm8xemhwSkRNenM5bl9LcjVrckFBNXRUeThmdXY2TVExRVRXbFo0dDczNmZVakhSNkZUX2tQYVMyQ2NqaG92aTFVUm9Cdw?oc=5",
+   "source": "Seeking Alpha",
+   "sources": [
+    "Seeking Alpha"
+   ],
+   "when": "2027-01-01T07:40:00+00:00",
+   "latest": "2027-01-01T07:40:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 10
+  },
+  {
+   "topic": "市场动态",
+   "title": "Worried That the Market Is Overvalued? History Says This Is the Smartest Long-Term Move.",
+   "link": "https://www.fool.com/investing/2027/01/01/worried-that-the-market-is-overvalued-history-says-this-is-the-smartest-long-term-move/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Nasdaq",
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T18:05:00+00:00",
+   "latest": "2027-01-01T18:05:02+00:00",
+   "desc": "If you’re investing for the long-term future, “today” is almost always a good day to buy the S&P 500.",
+   "n_sources": 2,
+   "score": 9
+  },
+  {
+   "topic": "市场动态",
+   "title": "The Stock Market Is Showing Something It Has Shown Only 4 Other Times in Almost a Century. History Says How Stocks Fared From There.",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPdmZ5VkZJU1pUQkhrWnhFQ3U5cXFBYnJHYUNhT1FIaVVjQThzWHF1RTY0TzJhU2lDa2pyalFSTExQZDMtZ1F0NkRDM09NME5hcGlJWFlxTUZtM0hGejlVdU5hUkh5QVFCUUNrRUV1QjNoV1RFRlJvbnJlcjg2a0Z6YTE2MzI5dHgwbjFJbjNwVHhGQWJaZDNsMFZ6WW8zbU0zM3Jwb2I2YzNielFFXzlGTkx0RHQyYndQTVBIYWtsaw?oc=5",
+   "source": "Nasdaq",
+   "sources": [
+    "Nasdaq",
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T02:57:00+00:00",
+   "latest": "2027-01-01T02:57:00+00:00",
+   "desc": "",
+   "n_sources": 2,
+   "score": 9
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Where the tariff refund billions are going",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5tQzdPVTl4NC1NOElVN1JQUEM0UWZOajdvelRaN3FNWHluMENTWFY3WnhyckQ4bXE5WktRNS1nbDluQ1dpM0JCV1RSQVBfQ0VBN3ZublNsbGVDZElWcXNvVl9ySHNadzhET1FwN2l1NGw?oc=5",
+   "source": "Axios",
+   "sources": [
+    "Axios"
+   ],
+   "when": "2027-01-01T12:53:52+00:00",
+   "latest": "2027-01-01T12:53:52+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "政策 / 关税",
+   "title": "Trump Set to Double Kitchen Cabinet and Vanity Tariffs to 50%",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZ1VGOUhuVVRZblhiLTJIRGx6ckRyRjZtTmxlQkhZSEtIck9hZUlEbzh2N0pBMFpZdmFtT2x1Wl9xd0FKalc1dUlFOU9PTlBLeDJGbkl1dTBDWEN1ZzVuTndTRi1saHdhYlFZTF9yOTBrM3dVUWlfQzd6YjFtamRGZGdOdTZ1bFJybkFfLWlfdzF2clQ0X0dTM2NjZ3BUWmxnaEJxS0tZbnM?oc=5",
+   "source": "Bloomberg",
+   "sources": [
+    "Bloomberg"
+   ],
+   "when": "2027-01-01T05:04:00+00:00",
+   "latest": "2027-01-01T05:04:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 8
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "Stay Ahead of the Game With Lamb Weston (LW) Q2 Earnings: Wall Street's Insights on Key Metrics",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPTzEyYjQta3k3VllsV3VkdXVCN0xON184ZWlxd0l4UHZoWnFKSjk5SDFsNDBCS0ZmR09OQzdUdEZDX2kzOXdIZE1RbnJ5M1dENWd0cWNVVGhVRmdVRU92cXdPVEtoNjJ2cVljU09IcXlEWUNTM0h5TUZ1TkVGYk9VUXRn?oc=5",
+   "source": "Yahoo Finance Singapore",
+   "sources": [
+    "Yahoo Finance Singapore"
+   ],
+   "when": "2027-01-01T13:15:01+00:00",
+   "latest": "2027-01-01T13:15:01+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 7
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "Ten Winning Years in a Row Have Turned $1,000 in Eli Lilly Into More Than $18,000",
+   "link": "https://247wallst.com/investing/2027/01/01/ten-winning-years-in-a-row-have-turned-1000-in-eli-lilly-into-more-than-18000/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T17:01:02+00:00",
+   "latest": "2027-01-01T17:01:02+00:00",
+   "desc": "The last time Lilly strung together ten straight winning years, the eleventh one brought a brutal reversal and the company's first quarterly loss. Now the streak is back, and so are the questions about what could break it.",
+   "n_sources": 1,
+   "score": 6
+  },
+  {
+   "topic": "能源 / 大宗",
+   "title": "Should Iraq Oil Expansion Require Action From Chevron (CVX) Investors?",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOR0Q3WkUxOFl0TjdZNlh4cE9vQzVSRmZ1aVpfajM4SHlRUF9fbG5PXzJEVG96M3kxRWJnOXlEdGFSelVwRmRraWpydXNIS3plSkZjcVByV29WbXB4U1NWbHJ1M2lIYTdHZWlnc2IwZHdxZm9QbUFJa1R2LXBVSk1LUjlwVzBwbDlHbUhqMGFqYUt3YXRm?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T14:09:06+00:00",
+   "latest": "2027-01-01T14:09:06+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 6
+  },
+  {
+   "topic": "能源 / 大宗",
+   "title": "Rupee starts 2027 on the defensive, slips on oil and dollar worries",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVFlLbzBYa2V1a25GSjNMR21EeXdaVHRkMkFnQnRfYTdWd1Z4YmZlWGlFWUtLemF4QXNrTFg2dmh5U08wNHljejd4eUw4aGhHRjBlQTRTZW94SlFqRGR4WUFqT0FKRmI1Z3FRRm0tcENQVUg2VF9HQ3c1a1JGX1ZCMlNGa1ltQlI2aDh3QTFiZ3kwV3BuZUdrSUg3dlJiLTFnZHFjNVlzdVZ2VUdzaE13akQ3ek8?oc=5",
+   "source": "Reuters",
+   "sources": [
+    "Reuters"
+   ],
+   "when": "2027-01-01T10:05:23+00:00",
+   "latest": "2027-01-01T10:05:23+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 6
+  },
+  {
+   "topic": "市场动态",
+   "title": "Has Madison Square Garden Entertainment (MSGE) Stock Run Ahead Of Cash Flow?",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQQ3VseWRqd0ZsME1Nb3Vrb3pCOGVGVHNmWHdjbUNUY2djRjFIcjl2enR2azN2Z0ZXdk80ZDZ4VUdKV3J3V09SYjlDU3JHWGM3blpuN1ZxaDA2ei1mZlpuaHNfTzZEaUhJUkQyWmdDSy1KRHl2SmU5cGlyYlVBLUZhUHJOWXFDQTQ1RGlqdXZ6VW1PWmVRWFBwNF9FZmQ0STNLcHNFbGV2TTk?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T22:05:45+00:00",
+   "latest": "2027-01-01T22:05:45+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "Laugh at the Shoes All You Want. $1,000 in Crocs a Decade Ago Is Now Worth More Than $17,000",
+   "link": "https://247wallst.com/investing/2027/01/01/laugh-at-the-shoes-all-you-want-1000-in-crocs-a-decade-ago-is-now-worth-more-than-17000/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T21:55:40+00:00",
+   "latest": "2027-01-01T21:55:40+00:00",
+   "desc": "Crocs turned a mocked foam clog into one of the market's great comeback stories, yet a closer look at the timeline reveals a stretch where investors barely gained. Where did the momentum go, and is the stock cheap or a trap?",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "What Warren Buffett's Investing Philosophy Can Teach Stock Buyers in 2027",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMnFkelVmVnVMOUJUM1huTWxBRm16N0FXakxjSl9OcVNCcTBoRm0xaFdCLWVfV09VLWQ3b3NnTlJsZ1F1cVZ6andSYjFfSjJpcjc0emFTMUJYVXdEbk96SXNmQmUwOVFzQzN5VVhxVFhESHIzTUFaUDFLZnFJQllmNFhKeTJBTTI5cFRvSXk3ZHJwYjhueW5fMHZJdUI5VDFQVmREcEc5cHhJZU0?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T21:35:01+00:00",
+   "latest": "2027-01-01T21:35:01+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "Prediction: The Dow Will More Than Double Its 1,457-Point Gain in 2027. Here's What History and Wall Street Say",
+   "link": "https://www.fool.com/investing/2027/01/01/prediction-the-dow-will-more-than-double-its-1-457-point-gain-in-2027-here-s-what-history-and-wall-street-say/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T21:05:41+00:00",
+   "latest": "2027-01-01T21:25:41+00:00",
+   "desc": "The Dow just posted its smallest annual gain since 1994. History and Wall Street both suggest 2027 could be better.",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "TJX (TJX) Stock Looks Above Fair Value On Current Cash Flow",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQN25wQzkySTdpZ1ZMVnBSTnY5U1VQbjBTQkp0RTJaRzdCUWRoTDlGMzdsdGg5aTEyRC0yZXdoMHk5OXp6ZTdUaEhMYUU1UU1TakljVUppSzZaSVJqMjhpUmViOXkyR2VNZGFYZzJTdVRtRENEOXdEMUlNbnpBbndsZGlwUmdyQ0E5eEFNbkJ4WUZzbHRQ?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T21:07:31+00:00",
+   "latest": "2027-01-01T21:07:31+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "Apple (AAPL) Stock Could Be 31% Overvalued After Memory Cost Warning",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQU0V6cGl3dkFpbWJmdFpWeFpEUlczUm1lLVNGMzlhU2VWbVZfZ1Q2MkJEcDFSTG9sV0lXa3RqTURuTHUxRzB3Vm1QeUpQaE5FbktzR1E3aG5rd3ZHRDJ0aHMtQktYNHFTdjNYc1YyWUQwZ3dtVTMtSVNJZ1VwMm4ya3J3YjZpSDF5VFA1QTNMMUd6cjFi?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T21:06:45+00:00",
+   "latest": "2027-01-01T21:06:45+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "Billionaire Bill Gates’ Foundation Dumped 6.2 Million Shares of This Dividend Stock but Still Has $4.2 Billion Invested",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOeEpLZEFmMXprT18zOVVBanA0d01NNDh5SldJNUZkdFVXLS0wZ1RsQmlUOWg1SUl3N3daWDdZd01lNVFrOWpEaDAzSlJYa2RBeXdiVUxCVUgxbE1hdDgwN0tHVjlJUDZkeVNQMVFINGxBUFNmc05ON3UxM2xSb19IVHd3TndGRUpINkduRVFBLUxuZ0ZHeFpfRnJOZWFhSzg2akhVc2FoeVM?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T21:03:00+00:00",
+   "latest": "2027-01-01T21:03:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "1 Reason to Buy Amazon Stock for the New Year",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNVHJGX0dsNG9iUmtSX29ObHd1TEh2NU1HSzcydWx3c1E2WlE2R0NWelBTOHhVbUtyd091ZHlUaEtfQVpITGRrRERMYzQ1RVAxYzVPUGx1alZ6b2JYdVRrRlNCVWtjdDBEYmhYYlVkMUt6LU1tYmwyV3AzUGJteW01Z0tjTnZuME5ZN0Q5VkFCNzhuSTF2?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T20:30:01+00:00",
+   "latest": "2027-01-01T20:50:01+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "The Dow Kicked Out Exxon in 2020 and Verizon in 2026. Both Beat Their Replacements",
+   "link": "https://247wallst.com/investing/2027/01/01/the-dow-kicked-out-exxon-in-2020-and-verizon-in-2026-both-beat-their-replacements/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T20:32:13+00:00",
+   "latest": "2027-01-01T20:32:13+00:00",
+   "desc": "Alphabet looked like the obvious winner the day it took Verizon's Dow seat, but six months later the scoreboard flipped. Price weighting hides why, and the real test is whether Verizon's turnaround can last.",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "The S&P 500 Just Fell 4 Months in a Row to End the Year. That Hasn't Happened Since 1941",
+   "link": "https://www.fool.com/investing/2027/01/01/the-s-and-p-500-just-fell-4-months-in-a-row-to-end-the-year-that-hasn-t-happened-since-1941/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T19:52:24+00:00",
+   "latest": "2027-01-01T20:12:24+00:00",
+   "desc": "Stocks still finished 2026 with a gain, but a rare losing streak has investors wondering what 2027 will bring.",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "Why Rubrik Stock Surged 17.6% This Week",
+   "link": "https://www.fool.com/coverage/market-movers/2027/01/01/why-rubrik-stock-surged-17-6-this-week/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T17:45:01+00:00",
+   "latest": "2027-01-01T19:38:13+00:00",
+   "desc": "It wasn't only cyber breaches that drew investors to this cybersecurity specialist.",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "The Dow’s 10 Highest Yielders Beat the Magnificent Seven by 18 Points",
+   "link": "https://247wallst.com/investing/2027/01/01/the-dows-10-highest-yielders-beat-the-magnificent-seven-by-18-points/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T19:32:54+00:00",
+   "latest": "2027-01-01T19:32:54+00:00",
+   "desc": "One brutal Nike collapse nearly sank an old-school Wall Street strategy, yet the boring stocks still humbled the market's most celebrated giants. The real surprise is which megacap dragged the leaders down and what the Dogs' next list looks like.",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "Is Sensient Technologies (SXT) Stock Now Too Rich To Look Reasonable?",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbHhwbVFEbzFqOXhCNVoydWRIMTc0cUVRQW9aSmxLaW1DVnJrcGhaYTNtcWZUV1F1WDMyUjFSZENGY2l0cDR5anJBSVNfR1luZ1RGTHFZeWwyNkEwd2VSRHpCUjRvdWZ0a2YwOVhXY2VtajJYNU1RNzZYdk8yOXY1aDVHb3VDWVdramdmRDZSbjRtYmg3dlVvaUdWYkpKWk1zLXc?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T19:06:26+00:00",
+   "latest": "2027-01-01T19:06:26+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "Stock Market Week Ahead: Putting Some Early Spin On 2027",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNXzFfdmkwXy1yWWl5VjhaSy1iWTE5SWk3cDRUUy1rUVRrRnJmaUptYjNFeEhOTmgtd2t5ZDFJa19BbS03Rjc1cXZtbm9tNVhDWW9QbUNacThhOGljUnZLTG50amlGUUszWllSaEgxM1JjZmZGZk81T2VyTUN2TUZrV0JDOVRHMHlhZXRDNVRWaW80Z21ZVTBncGMta3hvTm5FMXd4MDdHNUtONE9fM0RQTmRIZw?oc=5",
+   "source": "Investor's Business Daily",
+   "sources": [
+    "Investor's Business Daily"
+   ],
+   "when": "2027-01-01T18:12:00+00:00",
+   "latest": "2027-01-01T18:12:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "Real Estate Stocks Beat the Market in 2026. Why They Could Outperform Again.",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOR1RTRnJLVUM5dUVGSVlxcFVLb0dRUTBIdzlBWm9KeTlNVHl0akNoLXhOeVhUWXVjYWlDeGZBdEl6TUgwLWFTNXZGbzMwYnN4TExMVDJxZDRaTXZPajU1NFNFMkEtV2xvU3hTQmdaOW00UVJMZTdXM1g3X0k4eE9PUlVXSVY3Q1lrUEhxQ3VRLVN2QQ?oc=5",
+   "source": "Barron's",
+   "sources": [
+    "Barron's"
+   ],
+   "when": "2027-01-01T18:06:00+00:00",
+   "latest": "2027-01-01T18:06:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "6 stocks that look attractive because they are beaten down by tax-loss selling",
+   "link": "https://www.marketwatch.com/story/6-stocks-that-look-attractive-because-they-are-beaten-down-by-tax-loss-selling-4012b457?mod=mw_rss_topstories",
+   "source": "MarketWatch",
+   "sources": [
+    "MarketWatch"
+   ],
+   "when": "2027-01-01T18:04:00+00:00",
+   "latest": "2027-01-01T18:04:00+00:00",
+   "desc": "January can be a good time for investors to get healthy discounts on quality stocks",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "“Safe” Treasury Bonds Lost More Than Cathie Wood’s ARK Fund Over 5 Years",
+   "link": "https://247wallst.com/investing/2027/01/01/safe-treasury-bonds-lost-more-than-cathie-woods-ark-fund-over-5-years/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T18:02:00+00:00",
+   "latest": "2027-01-01T18:02:45+00:00",
+   "desc": "The bond fund built for safety has stumbled worse than a fund of wild growth stocks since 2021. Change the starting date, though, and the verdict flips, which reveals what risk actually means for your portfolio.",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "科技 / AI",
+   "title": "How Much Risk is AI Market Concentration Posing?",
+   "link": "https://www.kiplinger.com/investing/tech-stocks/how-much-risk-is-ai-market-concentration-posing?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T18:00:00+00:00",
+   "latest": "2027-01-01T18:00:00+00:00",
+   "desc": "In this excerpt from his new book, \"Investing Through the Storm,\" Martin Pelletier discusses market concentration and emerging valuation risk.",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "COIN Stock Is at the Center of a Bigger Crypto Market Story",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQU53OGh2bERwbWRKNFowdkstZ2ZuOUp6RlMyQnZ1MTNIOHZ1OGFhLWRIeUEyWVRQckJsVmRGZlZ4ZjBDb19MM1VpX0lIQ19SaW1jTy14c3ZVak4zVHc2TFVtNTRBOVVtY21tNGhsV3A4X0ZxV08zTW94QWRJX1JwcU9WQkFGaFZtUklUY3RxcXdTYUkwR3VWZmFHQlE?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T17:04:26+00:00",
+   "latest": "2027-01-01T17:04:26+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "Wall Street Sees 84% Upside in ServiceNow, One of 2026’s Worst Stocks",
+   "link": "https://247wallst.com/investing/2027/01/01/wall-street-sees-84-upside-in-servicenow-one-of-2026s-worst-stocks/?.tsrc=rss",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T16:57:18+00:00",
+   "latest": "2027-01-01T16:57:18+00:00",
+   "desc": "ServiceNow suffered its worst year since going public, yet nearly every analyst covering it still says buy. Three missteps explain the collapse, and one December target suggests the bulls may have to swallow another cut.",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "Dow Jones Futures: Stock Market Breaks Key Levels; Meta, SpaceX, Amazon, Tesla Near Buy Points To Start 2027",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZHdnRHEta1lkU1J3NWZRcTRiT1lpSGphcGtxQ3VrNkFKYm12WGhGbHFzQWVoVkU2Q0lFeS01TThES1VrdXJlVlgyeTd0Y01CZTJia3lFaUI5ZzNYVTdZLTd5anBwTHBRaVNWNEtfaWF2RFlOTF9jSkVEMlM4b0QzZXhlY1pIOE5qaE5MY0tzeG1lVkFuc0xWeFMtQzhpd1lEVE0tczdVUWFmTl9ueHRmYU1DazFnc21P?oc=5",
+   "source": "Investor's Business Daily",
+   "sources": [
+    "Investor's Business Daily"
+   ],
+   "when": "2027-01-01T14:48:00+00:00",
+   "latest": "2027-01-01T14:48:00+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "The Stock Market Is Flashing a Rare Warning Heading Into 2027. Here's What History Says Could Happen Next.",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPaXNYMlZrcndqUFJVLWdsM1RkNGJobWZkMVRBb182aDlGaTgyLTZ1SnNzT016OC1PQldCQTlzQkhIZGpGMHhPWWtCc1FJM1NmMzFTTzZZTDQ1a1JsNGg4dFlZcWpiSHVUQ3RYcGI2U3BqekNrejBTXzhiamQ1ZVV1ZGlYS0dTWGFuN2hDc2FfcnRyVlc1dTExZFpGM2xRTXFa?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T13:40:02+00:00",
+   "latest": "2027-01-01T13:40:02+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "Breakfast News: The 2026 Stock Market in 9 Charts",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOdldxTFRvS1BiVnNPbXcxOUNsY0lydGZpbW9nNTJqekV3WnNJMnZ2dF95bEg2Sk9OWGJ3c3QwR01FRGgxajg5SVpkR1ZkN281RUlNUnpjNUthV25kcEtDZVFoUFc1LUVrMklqMXlwVWFleGNGeEVIMVA0QnVpd3k1RHFWUnktYzB6QlphYS11NHJ1SWptYlM2aS1iSVdMQQ?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T12:30:02+00:00",
+   "latest": "2027-01-01T12:50:02+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "市场动态",
+   "title": "Watch How the Stock Market Crash in ’87 Led to a Marriage Proposal",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOaDZmWlNvTm05TU9pcUNaSURHcktnLWV0bTA2Mi1pekNUVHNwTENIa2F2LVFEckxjS2lDenZ3WndxUVROSkp6ZHBqNUhZd1NTdVBpRGF4Tkc4dnZTMkR5WExQSk82d0g2MFFXLUlwZ2g2Q0tFdGVvclFCdDhObTVZcUtSM2h4cklzbW82NzE3S1drUDZLRHNEQ29NV0tGWGtIR1dfb3EwMjB4MVp6?oc=5",
+   "source": "Bloomberg",
+   "sources": [
+    "Bloomberg"
+   ],
+   "when": "2026-12-31T23:02:56+00:00",
+   "latest": "2026-12-31T23:02:56+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 5
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "Donaldson (DCI) Down 7% Since Last Earnings Report: Can It Rebound?",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNZVVFZ0dMc0dyeUJ5NmpSR0l5Q18xR3ZKTGNOa2FXRFZ5RjhFVjBjRVp0NVFrU0VYYl9OYVAzUUJMdDhrSHhyUlMxLS1HY2ZfR3VWTFVCSXZkd1ctMnJ1aVYzcTlXNTEwMEZUd2NBaUI0TFZYVkU4TkwtZ3lKVUZkWlU3elZsOEU1OWxQVlRRT0FrS21kVVE?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T15:30:03+00:00",
+   "latest": "2027-01-01T15:30:03+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 2
+  },
+  {
+   "topic": "财报 / 公司",
+   "title": "How Investors Are Reacting To MongoDB (MDB) Raised Full Year Guidance",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNb3VlNzNwQ1VFbFlXZEhQVmhhSnlaN2ZIQkNlWjVSSFZHMWZsWWkwR1NVTmVMM3lkdUZPQUNRTWhiYlpJNko2MzlURzBrM2VtdjA1QlJxUC0xVWFzYTllMHlWem96SjRRdkhMSTgxUGExR3hERFVDdFRhcUZ5d0lvVnE5aU1ScU5FUk5FUVFzX3o5YkJnYkZQcHlDYXZkM2FjSW03Yg?oc=5",
+   "source": "Yahoo Finance",
+   "sources": [
+    "Yahoo Finance"
+   ],
+   "when": "2027-01-01T11:06:22+00:00",
+   "latest": "2027-01-01T11:06:22+00:00",
+   "desc": "",
+   "n_sources": 1,
+   "score": 2
+  }
+ ],
+ "checks": [
+  {
+   "name": "新闻来源",
+   "ok": true,
+   "critical": false,
+   "detail": "16/16 个 RSS 成功"
+  },
+  {
+   "name": "新闻数量",
+   "ok": true,
+   "critical": false,
+   "detail": "窗口内 328 条标题，合并后 56 个事件"
+  },
+  {
+   "name": "多来源确认",
+   "ok": true,
+   "critical": false,
+   "detail": "5 个事件有 ≥2 家媒体报道"
+  }
+ ]
+}

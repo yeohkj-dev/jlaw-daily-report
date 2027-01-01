@@ -52,21 +52,21 @@
   {
    "item": "NYMEX:CL1!",
    "brief": 5.91,
-   "check": "前一天结算 76.36 vs 76.36；Yahoo 最后成交价 +5.61%",
+   "check": "前一天结算 76.36 vs 76.36；Yahoo 最后成交价 +5.91%",
    "source": "Yahoo CL=F",
    "ok": true
   },
   {
    "item": "TVC:DXY",
-   "brief": 0.44,
-   "check": 0.42,
+   "brief": 0.43,
+   "check": 0.41,
    "source": "Yahoo DX-Y.NYB",
    "ok": true
   },
   {
    "item": "COMEX:GC1!",
    "brief": 1.79,
-   "check": "前一天结算 3533.60 vs 3533.60；Yahoo 最后成交价 +1.56%",
+   "check": "前一天结算 3533.60 vs 3533.60；Yahoo 最后成交价 +1.79%",
    "source": "Yahoo GC=F",
    "ok": true
   },
@@ -156,7 +156,7 @@
   },
   {
    "item": "FCX 市值 ≥500 亿",
-   "brief": 72,
+   "brief": 81,
    "check": null,
    "source": "TradingView",
    "ok": true
@@ -170,7 +170,7 @@
   },
   {
    "item": "SCCO 市值 ≥500 亿",
-   "brief": 119,
+   "brief": 125,
    "check": null,
    "source": "TradingView",
    "ok": true
@@ -184,7 +184,7 @@
   },
   {
    "item": "PSA/PT 市值 ≥500 亿",
-   "brief": 60,
+   "brief": 59,
    "check": null,
    "source": "TradingView",
    "ok": true
@@ -198,7 +198,7 @@
   },
   {
    "item": "ANT 市值 ≥500 亿",
-   "brief": 2050,
+   "brief": 1934,
    "check": null,
    "source": "TradingView",
    "ok": true
@@ -212,7 +212,7 @@
   },
   {
    "item": "DAL 市值 ≥500 亿",
-   "brief": 56,
+   "brief": 54,
    "check": null,
    "source": "TradingView",
    "ok": true
@@ -226,7 +226,7 @@
   },
   {
    "item": "IBKR 市值 ≥500 亿",
-   "brief": 136,
+   "brief": 132,
    "check": null,
    "source": "TradingView",
    "ok": true
